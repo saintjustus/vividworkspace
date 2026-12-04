@@ -162,12 +162,13 @@ function transformShape(shape, m) {
 }
 function roundRectShape(w, h, radii, inset = 0) {
   const W = w - 2 * inset, H = h - 2 * inset;
-  // Figma (like CSS) scales all radii down by one factor when two adjacent corners don't fit a side
-  // (e.g. 14 + 64 on a 72 px tall rectangle), rather than clamping each corner to half the shorter side.
+  // When two corners don't fit along a side (e.g. 14 + 64 on a 72 px tall rectangle), Figma shrinks that pair
+  // in proportion; each corner takes the smaller factor of its two sides, so corners on sides that fit keep their
+  // radius (checked against Figma's render of BFSTEST S01 Hero_Mask, 4 Dec 2026).
   const rs = radii.map((r) => Math.max(0, r - inset));
-  const fit = (side, a, b) => (a + b > side ? side / (a + b) : 1);
-  const f = Math.min(fit(W, rs[0], rs[1]), fit(H, rs[1], rs[2]), fit(W, rs[2], rs[3]), fit(H, rs[3], rs[0]));
-  const [tl, tr, br, bl] = rs.map((r) => Math.max(0, r * f));
+  const fit = (side, a, b) => (a + b > side ? Math.max(0, side) / (a + b) : 1);
+  const top = fit(W, rs[0], rs[1]), right = fit(H, rs[1], rs[2]), bottom = fit(W, rs[2], rs[3]), left = fit(H, rs[3], rs[0]);
+  const [tl, tr, br, bl] = [rs[0] * Math.min(top, left), rs[1] * Math.min(top, right), rs[2] * Math.min(bottom, right), rs[3] * Math.min(bottom, left)];
   const s = contour();
   const p = (x, y, ix, iy, ox, oy) => { s.v.push([r4(x + inset), r4(y + inset)]); s.i.push([r4(ix), r4(iy)]); s.o.push([r4(ox), r4(oy)]); };
   p(tl, 0, -tl * KAPPA, 0, 0, 0);

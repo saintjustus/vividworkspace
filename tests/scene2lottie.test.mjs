@@ -166,12 +166,13 @@ test("size animation that clamps a corner radius is sampled per frame; one that 
   assert.equal(path("Mask14:2").length, 2, "square corners keep keyframe-for-keyframe");
 });
 
-test("radii that don't fit a side shrink together by one factor, as in Figma", () => {
+test("radii that don't fit a side shrink in proportion; corners on sides that fit keep theirs, as in Figma", () => {
   const r = { id: "15:1", name: "Short", type: "RECTANGLE", depth: 1, parent: "1:1", m: [1, 0, 0, 0, 1, 0], w: 400, h: 39, o: 1,
     fills: [{ type: "SOLID", c: [1, 1, 1, 1] }], r: [14, 14, 64, 14] };
   const v = convert(scene([r])).lottie.layers.find((x) => x.nm === "Short").shapes[0].it.find((i) => i.ty === "sh").ks.k.v;
-  // right side: 14 + 64 = 78 > 39, so every radius x0.5: top-right 7, bottom-right 32
+  // right side: 14 + 64 = 78 > 39, so its corners x0.5 (top-right 7, bottom-right 32); left side 28 fits: 14 stays
   assert.deepEqual(v[2], [400, 7]); assert.deepEqual(v[3], [400, 7]); assert.deepEqual(v[4], [368, 39]);
+  assert.deepEqual(v[5], [14, 39]); assert.deepEqual(v[0], [14, 0]);
 });
 
 test("svg path parser: relative, H/V, Q", () => {
