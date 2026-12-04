@@ -1,0 +1,6 @@
+{
+  "_readme": "Master spec per job, read by scripts/pipeline.mjs (scripts/spec.mjs). width x height in pixels, fps, optional seconds (checked at V4). The Figma frame must have the same aspect ratio; frames over 4096 px a side are built at a fraction of the size. Jobs not listed use --scale (default 2x the frame) at 30 fps.",
+  "BFSTEST": { "width": 5000, "height": 4600, "fps": 30, "seconds": 10, "note": "BFS pipeline test clip (Ian, 4 Dec 2026)" },
+  "BFSNYSE26": { "width": 5900, "height": 3480, "fps": 60, "seconds": 15, "note": "NYSE corner screen; client delivery is H.265 14 Mbps CBR BT.709, encoded from this master" },
+  "BFSNE27": { "width": 3456, "height": 1920, "fps": 30, "note": "per screen (5 screens); bumpers 3-5 s" }
+}

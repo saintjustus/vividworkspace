@@ -4,7 +4,7 @@
   "type": "module",
   "description": "Vivid motion pipeline: Figma scene -> Lottie -> Remotion master -> checks -> delivery",
   "scripts": {
-    "test": "node tests/preflight.test.mjs && node tests/scene2lottie.test.mjs",
+    "test": "node tests/preflight.test.mjs && node tests/scene2lottie.test.mjs && node tests/spec.test.mjs",
     "pipeline": "node scripts/pipeline.mjs"
   },
   "dependencies": {

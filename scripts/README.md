@@ -17,15 +17,18 @@ Names follow RULES.md: `<JOB>_S##_<ShortName>_v###`, below written `<stem>`. Fol
    `exports/<stem>.assets/<imageHash>.<png|jpg|gif>`.
 2. **Figma reference render (agent, Figma MCP).** `export_video` with `nodeId` = the shot frame, `fps` 30
    (the job rate), `quality` high, no constraint (1x). Download the URL to `v3/<stem>.figma.mp4`.
-3. **Run the pipeline:** `node scripts/pipeline.mjs <stem> [--deliver] [--log]`
+   `export_video` caps at 4096 px a side, so frames for bigger masters are built at a fraction of the size
+   (see "Deliverable size" below).
+3. **Run the pipeline:** `node scripts/pipeline.mjs <stem> [--size WxH] [--fps n] [--deliver] [--log]`
    - Stage 3: `scripts/lottie/scene2lottie.mjs` (exporter v2) writes `exports/<stem>.json` (Lottie 5.7, no
      fonts: text is outlined; images are embedded). Unsupported features are hard errors, never dropped.
    - V3: `scripts/lottie/v3check.mjs` renders the Lottie (Remotion, 1x PNG) and compares every frame with
      Figma's render: SSIM >= 0.97 on the whole frame **and** worst 32 px tile <= 6/255 mean RGB difference
      (1 px edge tolerance). Checkpoints: start, midpoint, end and every keyframe time. Writes
      `v3/<stem>.v3/report.json` and `contact.png` (Figma | Lottie | difference x4).
-   - Stage 4: `scripts/render.mjs` renders `renders/<stem>_3840x2160_30p_P4444.mov` (ProRes 4444 with alpha,
-     drawn at 2x as vectors) and `renders/<stem>_1080p_h264.mp4`.
+   - Stage 4: `scripts/render.mjs` renders `renders/<stem>_<W>x<H>_<fps>p_P4444.mov` (ProRes 4444 with alpha,
+     vectors drawn at full master resolution) and `renders/<stem>_1080p_h264.mp4` (fitted inside 1920x1080,
+     aspect kept, even dimensions).
    - V4: `scripts/v4check.mjs` (the VALIDATION.md ffprobe command, plus the file name). ffmpeg 6+ reports
      every ProRes 4444 stream as `yuva444p12le`, so 10le or 12le passes.
    - V5 (only with `--deliver`): `scripts/deliver.mjs` runs PIPELINE.md stage 5: rclone copy, rclone check
@@ -34,6 +37,20 @@ Names follow RULES.md: `<JOB>_S##_<ShortName>_v###`, below written `<stem>`. Fol
    - `--log` writes one ctx `update` (or an `issue` if a gate fails) with every gate result.
 
 Each script also runs on its own; run any of them without arguments to see its usage.
+
+## Deliverable size (any resolution and frame rate)
+`scripts/spec.mjs` picks the master size and fps, first match wins:
+1. `--size WxH` and `--fps n` on the command line;
+2. `jobs/specs.json`, keyed by JOB (`{ "width", "height", "fps", "seconds" }`; `seconds` is checked against
+   the frame's timeline and at V4);
+3. otherwise `--scale` (default 2) times the Figma frame at 30 fps, the PROJECT.md default (3840x2160 from a
+   1920x1080 frame).
+
+The master is the Figma frame scaled uniformly, so the frame must have the master's exact aspect ratio; the
+pipeline stops with the sizes that would fit if it doesn't. Build frames up to 4096 px a side at full size;
+larger ones at half (5000x4600 -> 2500x2300) or a third. Vectors are drawn at master resolution, and images are
+embedded at their native pixel size, so a photo isn't upscaled as long as its source pixels cover the area it
+fills in the master.
 
 ## What exporter v2 supports
 Checked frame by frame against Figma's own render (V3) on the test frames T01-T04 (page "Pipeline Tests").
