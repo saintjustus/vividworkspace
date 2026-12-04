@@ -1,8 +1,8 @@
 # Automated export, check, render and delivery (render machine)
 
 Built 2026-12-03 by Agent B for VALTEST. This replaces the manual LottieFiles export (stage 3), the manual
-V3 comparison and the hand-made master (stage 4) with scripts. The canonical docs still describe the manual
-flow until the doc proposal is applied; this file is only the how-to.
+V3 comparison and the hand-made master (stage 4) with scripts (docs/PIPELINE.md, adopted through proposal
+20261204T024341Z-B). This file is the how-to.
 
 One-time setup on the render machine: `npm install` at the repo root. Remotion downloads its own headless
 Chrome on first render. ffmpeg/ffprobe and rclone must already be on PATH (CLAUDE.local.md).
@@ -12,12 +12,14 @@ Names follow RULES.md: `<JOB>_S##_<ShortName>_v###`, below written `<stem>`. Fol
 `%USERPROFILE%/MotionPipeline/{exports,v3,renders}`.
 
 1. **Scene dump (agent, Figma MCP).** Run `figma/scene-dump.js` through `use_figma` with `FRAME_ID` set to
-   the shot frame (read-only). Save the returned JSON as `exports/<stem>.scene.json`.
+   the shot frame (read-only). Save the returned JSON as `exports/<stem>.scene.json`. If its `images` list isn't
+   empty, also run the Figma MCP `download_assets` on the frame and save each raw image as
+   `exports/<stem>.assets/<imageHash>.<png|jpg|gif>`.
 2. **Figma reference render (agent, Figma MCP).** `export_video` with `nodeId` = the shot frame, `fps` 30
    (the job rate), `quality` high, no constraint (1x). Download the URL to `v3/<stem>.figma.mp4`.
 3. **Run the pipeline:** `node scripts/pipeline.mjs <stem> [--deliver] [--log]`
-   - Stage 3: `scripts/lottie/scene2lottie.mjs` writes `exports/<stem>.json` (Lottie 5.7, no fonts or images:
-     text is outlined with Inter 3.19, the version Figma renders with). Unsupported features are hard errors.
+   - Stage 3: `scripts/lottie/scene2lottie.mjs` (exporter v2) writes `exports/<stem>.json` (Lottie 5.7, no
+     fonts: text is outlined; images are embedded). Unsupported features are hard errors, never dropped.
    - V3: `scripts/lottie/v3check.mjs` renders the Lottie (Remotion, 1x PNG) and compares every frame with
      Figma's render: SSIM >= 0.97 on the whole frame **and** worst 32 px tile <= 6/255 mean RGB difference
      (1 px edge tolerance). Checkpoints: start, midpoint, end and every keyframe time. Writes
@@ -33,14 +35,33 @@ Names follow RULES.md: `<JOB>_S##_<ShortName>_v###`, below written `<stem>`. Fol
 
 Each script also runs on its own; run any of them without arguments to see its usage.
 
-## What exporter v1 supports
-Rectangles (per-corner radius, inside/center/outside strokes), ellipses, vectors, lines, text (Inter, any
-weight; single style per layer; wrapping, alignment, letter spacing, line height), solid fills and strokes
-(dashes, caps, joins), frames and groups (clip -> masked precomp, group opacity, animated containers).
-Keyframes: opacity, translation X/Y/XY, rotation, scale, corner radius, trim start/end/offset; easing
-presets, custom bezier and hold.
-Not yet (hard error, never silently dropped): gradients, images, effects (blur, shadows), blend modes,
-masks, booleans without geometry, springs, animation styles, paint/effect keyframes, fonts other than Inter.
+## What exporter v2 supports
+Checked frame by frame against Figma's own render (V3) on the test frames T01-T04 (page "Pipeline Tests").
+- **Shapes:** rectangles (per-corner radius), ellipses, vectors, lines, stars, polygons, booleans (all four:
+  Figma's computed outline is used), frames and groups (clip -> masked precomp, group opacity, animated containers).
+- **Strokes:** inside, center and outside (on paths: Figma's own stroke outline), dashes, caps none/round/square,
+  all joins.
+- **Paints:** solid, linear and radial gradients (fills; linear strokes), images (fill, fit, crop, tile; rotation in
+  90 degree steps), several paints per layer.
+- **Effects:** layer blur (normal), drop shadows (offset, spread on boxes, colour; also on text).
+- **Compositing:** layer blend modes (all but linear burn/dodge), alpha, vector and luminance masks.
+- **Text:** any font Figma can use, one style per layer; wrapping, alignment, letter spacing, line height,
+  upper/lower case. Inter is bundled (3.19, Figma's version). Other families come from an installed
+  `@fontsource/<family>` package (`npm install @fontsource/roboto`; Google Fonts builds, which Figma serves), then
+  `%USERPROFILE%/MotionPipeline/fonts`, then the Windows font folders. V3 catches a wrong font version.
+- **Keyframes:** opacity, translation, rotation, scale, width/height (rectangles and ellipses), corner radius,
+  stroke weight, trim, solid fill/stroke colour, blur radius, shadow offset/colour/spread/radius. Easing: presets,
+  custom bezier, hold and springs (presets and custom; sampled every frame).
+- **Animation styles (Figma presets):** opacity, position, scale, rotation, size, path, and text stagger
+  (character, word, line, paragraph; left-right, right-left, center-out; in and out).
+
+Refused (hard error; `figma/preflight.js` v2 BLOCKs the same things): angular/diamond gradients, gradient or image
+keyframes, inner shadow, background blur, noise/texture/glass/shaders, progressive blur, paint-level blend modes,
+linear burn/dodge, video, image adjustments, image strokes, radial gradient strokes, arcs and donuts, text strokes,
+underline/strikethrough, mixed styles in one text layer, animated text content, custom animation styles,
+random-order stagger, stagger clip content, skewed layers, size keyframes on anything but rectangles/ellipses.
+Preflight also still BLOCKs what docs/FIGMA_EFFECTS.md lists as BLOCK even where the exporter copes (union,
+intersect and exclude booleans) until that doc changes through a proposal.
 
 ## Tests
 `npm test` runs the preflight and converter unit tests. The V3 checker was checked against a deliberately

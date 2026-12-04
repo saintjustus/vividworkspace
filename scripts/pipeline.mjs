@@ -5,6 +5,7 @@
 //
 // Expects in the exports folder (default %USERPROFILE%/MotionPipeline/exports):
 //   <stem>.scene.json   from figma/scene-dump.js via the Figma MCP `use_figma` tool
+//   <stem>.assets/      only if the scene lists images: the Figma MCP `download_assets` files, named <imageHash>.<ext>
 // and in the v3 folder (default %USERPROFILE%/MotionPipeline/v3):
 //   <stem>.figma.mp4    from the Figma MCP `export_video` tool (shot frame, same fps, quality high, 1x)
 // Both of those are agent steps (MCP tools), so the agent runs them first; see scripts/README.md.
@@ -50,7 +51,7 @@ export async function runPipeline(stem, { fps = 30, scale = 2, doDeliver = false
   const done = () => { fs.mkdirSync(dirs.renders, { recursive: true }); fs.writeFileSync(path.join(dirs.renders, `${stem}.pipeline.json`), JSON.stringify(res, null, 2)); return res; };
 
   log("stage 3: scene -> Lottie");
-  const { lottie, report } = convert(JSON.parse(fs.readFileSync(scenePath, "utf8")), { fps });
+  const { lottie, report } = convert(JSON.parse(fs.readFileSync(scenePath, "utf8")), { fps, assetsDir: path.join(dirs.exports, `${stem}.assets`) });
   fs.writeFileSync(lottiePath, JSON.stringify(lottie));
   res.export = { lottie: lottiePath, ...report };
 
@@ -78,7 +79,7 @@ export async function runPipeline(stem, { fps = 30, scale = 2, doDeliver = false
 export function summary(res) {
   const L = [];
   const v3 = res.gates.V3, v4 = res.gates.V4, v5 = res.gates.V5;
-  if (res.export) L.push(`Export (vivid scene2lottie v1): ${path.basename(res.export.lottie)}, ${res.export.layers} layers, ${res.export.frames} frames @ ${res.export.fps} fps.`);
+  if (res.export) L.push(`Export (vivid scene2lottie v2): ${path.basename(res.export.lottie)}, ${res.export.layers} layers, ${res.export.frames} frames @ ${res.export.fps} fps.`);
   if (v3) L.push(`V3 ${v3.verdict} (automated, vs Figma export_video): ${v3.frames} frames, mean SSIM ${v3.meanSsim}, worst SSIM ${v3.worstSsim.ssim} @f${v3.worstSsim.frame}, worst tile diff ${v3.worstTile.diff}/255 @f${v3.worstTile.frame} (limits SSIM >= ${v3.thresholds.minSsim}, tile <= ${v3.thresholds.maxTileDiff}). Checkpoints: ${v3.checkpoints.map((c) => `${c.kind} f${c.frame} ${c.pass ? "pass" : "FAIL"}`).join("; ")}.`);
   if (res.render) L.push(`Master: ${path.basename(res.render.master)}; review copy ${path.basename(res.render.review)}.`);
   if (v4) L.push(`V4 ${v4.verdict}: ${v4.summary}${v4.failures.length ? " | failures: " + v4.failures.join("; ") : ""}.`);

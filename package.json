@@ -8,6 +8,7 @@
     "pipeline": "node scripts/pipeline.mjs"
   },
   "dependencies": {
+    "@fontsource/roboto": "^5.3.0",
     "@remotion/bundler": "4.0.548",
     "@remotion/cli": "4.0.548",
     "@remotion/lottie": "4.0.548",

@@ -34,7 +34,7 @@ test("rect: centre anchor, Figma easing moves to the starting keyframe, translat
 
 test("rotation sign and scale multiply", () => {
   const c = Math.cos(Math.PI / 6), s = Math.sin(Math.PI / 6);
-  const rect = { id: "2:2", name: "Rot", type: "RECTANGLE", depth: 1, parent: "1:1", m: [c, -s, 0, s, c, 0], w: 10, h: 10, o: 1, fills: [], r: 0,
+  const rect = { id: "2:2", name: "Rot", type: "RECTANGLE", depth: 1, parent: "1:1", m: [c, -s, 0, s, c, 0], w: 10, h: 10, o: 1, fills: [{ type: "SOLID", c: [1, 1, 1, 1] }], r: 0,
     tracks: { ROTATION: [[0, "FLOAT", 0, null], [1, "FLOAT", 90, ease("LINEAR")]], SCALE: [[0, "VECTOR", { x: 1, y: 1 }, null], [1, "VECTOR", { x: 2, y: 0.5 }, ease("EASE_IN")]] } };
   const l = convert(scene([rect])).lottie.layers.find((x) => x.nm === "Rot");
   assert.ok(Math.abs(l.ks.r.k[0].s[0] - 30) < 1e-3);
@@ -61,7 +61,7 @@ test("flattened group multiplies opacity; inside stroke is inset", () => {
     fills: [{ type: "SOLID", c: [1, 1, 1, 1] }], strokes: [{ type: "SOLID", c: [1, 0, 0, 1] }], sw: 4, sa: "INSIDE", r: 0 };
   const l = convert(scene([g, r])).lottie.layers.find((x) => x.nm === "Outline");
   assert.equal(l.ks.o.k, 40);
-  assert.equal(l.shapes[0].nm, "Stroke");
+  assert.match(l.shapes[0].nm, /^stroke/i);
   assert.deepEqual(l.shapes[0].it[0].ks.k.v[0], [2, 2]);
 });
 
@@ -88,12 +88,63 @@ test("text becomes glyph outlines (no fonts needed)", () => {
 
 test("unsupported things are hard errors, all listed", () => {
   const bad = [
-    { id: "7:1", name: "Blurry", type: "RECTANGLE", depth: 1, parent: "1:1", m: [1, 0, 0, 0, 1, 0], w: 10, h: 10, o: 1, fills: [{ type: "GRADIENT_ANGULAR" }], effects: ["BACKGROUND_BLUR"], r: 0 },
-    { id: "7:2", name: "Springy", type: "RECTANGLE", depth: 1, parent: "1:1", m: [1, 0, 0, 0, 1, 0], w: 10, h: 10, o: 1, fills: [], r: 0,
-      tracks: { OPACITY: [[0, "FLOAT", 0, null], [1, "FLOAT", 1, { type: "SPRING", spring: {} }]], FILLS: { indexed: true } } },
+    { id: "7:1", name: "Glassy", type: "RECTANGLE", depth: 1, parent: "1:1", m: [1, 0, 0, 0, 1, 0], w: 10, h: 10, o: 1, fills: [{ type: "GRADIENT_ANGULAR", tf: [1, 0, 0, 0, 1, 0], stops: [] }],
+      effects: [{ type: "BACKGROUND_BLUR", radius: 4 }], r: 0 },
+    { id: "7:2", name: "Counter", type: "RECTANGLE", depth: 1, parent: "1:1", m: [1, 0, 0, 0, 1, 0], w: 10, h: 10, o: 1, fills: [], r: 0, blend: "LINEAR_BURN",
+      tracks: { OPACITY: [[0, "FLOAT", 0, null], [1, "FLOAT", 1, { type: "GENTLE" }]], CHARACTERS: [[0, "STRING", "1", null]], FILLS: { indexed: true } } },
   ];
-  assert.throws(() => convert(scene(bad)), (e) => e.errors.length === 4 && /spring/i.test(e.message) && /GRADIENT_ANGULAR/.test(e.message));
+  assert.throws(() => convert(scene(bad)), (e) => e.errors.length === 5 && /GRADIENT_ANGULAR/.test(e.message) && /BACKGROUND_BLUR/.test(e.message)
+    && /CHARACTERS/.test(e.message) && /scene-dump.js v2/.test(e.message) && /LINEAR_BURN/.test(e.message) && !/spring|GENTLE/i.test(e.message));
   assert.throws(() => convert(scene([], { duration: null })), /duration/);
+});
+
+test("spring easing is sampled every frame and settles on the end value", () => {
+  const rect = { id: "8:1", name: "Spring", type: "RECTANGLE", depth: 1, parent: "1:1", m: [1, 0, 0, 0, 1, 0], w: 10, h: 10, o: 1, fills: [{ type: "SOLID", c: [1, 1, 1, 1] }], r: 0,
+    tracks: { TRANSLATION_X: [[0, "FLOAT", 0, null], [1, "FLOAT", 100, { type: "BOUNCY" }]] } };
+  const k = convert(scene([rect])).lottie.layers.find((x) => x.nm === "Spring").ks.p.x.k;
+  assert.ok(k.length >= 30, "one keyframe per frame over the 1 s segment");
+  const vals = k.map((x) => x.s[0] - 5);
+  assert.ok(Math.max(...vals) > 100, "bouncy spring overshoots");
+  assert.ok(Math.abs(vals.at(-1) - 100) < 1e-6);
+});
+
+test("linear gradient, layer blur, blend mode and drop shadow", () => {
+  const rect = { id: "9:1", name: "Card", type: "RECTANGLE", depth: 1, parent: "1:1", m: [1, 0, 100, 0, 1, 100], w: 200, h: 100, o: 1, r: 0, blend: "SCREEN",
+    fills: [{ type: "GRADIENT_LINEAR", tf: [1, 0, 0, 0, 1, 0], stops: [[0, 1, 0, 0, 1], [1, 0, 0, 1, 1]] }],
+    effects: [{ type: "LAYER_BLUR", radius: 6 }, { type: "DROP_SHADOW", radius: 8, c: [0, 0, 0, 0.5], off: [0, 4] }] };
+  const { lottie } = convert(scene([rect]));
+  const group = lottie.layers.find((x) => x.nm === "Card + shadow");
+  assert.equal(group.ty, 0); assert.equal(group.bm, 2, "the blend mode applies to the layer and its shadow together");
+  const [card, shadow] = lottie.assets.find((a) => a.id === group.refId).layers;
+  assert.equal(card.nm, "Card"); assert.deepEqual(card.ef.map((e) => e.ty), [29]);
+  assert.ok(/"ty":"gf"/.test(JSON.stringify(card.shapes)), "gradient fill item");
+  assert.deepEqual(shadow.ef.map((e) => e.ty), [21, 29], "shadow below the card = fill + blur effects");
+});
+
+test("solid colour keyframes on fills[0] animate the fill colour", () => {
+  const rect = { id: "10:1", name: "Flash", type: "RECTANGLE", depth: 1, parent: "1:1", m: [1, 0, 0, 0, 1, 0], w: 10, h: 10, o: 1, r: 0,
+    fills: [{ type: "SOLID", c: [1, 0, 0, 1] }],
+    tracks: { "fills[0]": [[0, "COLOR", [1, 0, 0, 1], null], [1, "COLOR", [0, 0, 1, 1], { type: "LINEAR" }]] } };
+  const l = convert(scene([rect])).lottie.layers.find((x) => x.nm === "Flash");
+  const fl = JSON.parse(JSON.stringify(l)).shapes.flatMap((g) => g.it || []).find((i) => i.ty === "fl");
+  assert.equal(fl.c.a, 1);
+  assert.deepEqual(fl.c.k.at(-1).s.slice(0, 3), [0, 0, 1]);
+});
+
+test("opacity animation style compiles to keyframes in its window", () => {
+  const rect = { id: "11:1", name: "Fade", type: "RECTANGLE", depth: 1, parent: "1:1", m: [1, 0, 0, 0, 1, 0], w: 10, h: 10, o: 1, r: 0, fills: [{ type: "SOLID", c: [1, 1, 1, 1] }],
+    animationStyles: [{ name: "motion.preset_name.opacity", type: "FIGMA", duration: 0.5, offset: 0.5, props: { type: "fadeIn", amount: 0, easing: { type: "LINEAR" } } }] };
+  const o = convert(scene([rect])).lottie.layers.find((x) => x.nm === "Fade").ks.o.k;
+  assert.equal(o[0].t, 15); assert.deepEqual(o[0].s, [0]); assert.deepEqual(o.at(-1).s, [100]); assert.equal(o.at(-1).t, 30);
+});
+
+test("alpha mask becomes a track matte", () => {
+  const mask = { id: "12:1", name: "Window", type: "ELLIPSE", depth: 1, parent: "1:1", m: [1, 0, 0, 0, 1, 0], w: 100, h: 100, o: 1, isMask: true, maskType: "ALPHA", fills: [{ type: "SOLID", c: [1, 1, 1, 1] }] };
+  const img = { id: "12:2", name: "Behind", type: "RECTANGLE", depth: 1, parent: "1:1", m: [1, 0, 0, 0, 1, 0], w: 200, h: 200, o: 1, r: 0, fills: [{ type: "SOLID", c: [0, 1, 0, 1] }] };
+  const { lottie } = convert(scene([mask, img]));
+  const matte = lottie.layers.find((x) => x.td === 1), content = lottie.layers.find((x) => x.tt === 1);
+  assert.ok(matte && content);
+  assert.equal(lottie.layers.indexOf(matte) + 1, lottie.layers.indexOf(content), "matte sits directly above its content");
 });
 
 test("svg path parser: relative, H/V, Q", () => {
