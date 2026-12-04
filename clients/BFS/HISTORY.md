@@ -70,5 +70,11 @@ Known issue: JACKSON and BECKMANN need the Bold K, missing from the font subsets
 
 To edit Option 2 again, rebuild its cards from the client's `upres photos` using the Rev J numbers above (layout, gaps, timings are also in `02_projects/docs/history/NYSE_README_v3_RevG_era.md`). NE27's `ne27s.js` was rebuilt and re-verified against the delivered v02.
 
-## What was deleted from the archive, and why it's safe
-_Filled in when the deletion is done; see ASSETS.md "Archive clean-up"._
+## What was deleted from the archive, and why it's safe (4 Dec, Ian's OK)
+Sent to the Drive / Dropbox trash (recoverable for 30 days from 4 Dec):
+- **`BFS_Render_Archive` 1–5** (98 files, 1.46 GB): every NYSE iteration listed above except the finals (R0 boards and pixel maps, R1 spots 1–5, R2–R3 spots 6–14, R4 N1–N5, R5 X1–X2, R6 Y1–Y2, R7 Z/Z2/Z3, Option 2 Corridor, Script and Rev A–I); the 8 Nov source snapshot and Option 4 handoff zips (superseded by `04_pipeline_source/`, which holds newer versions of the 4 files that differed); the 8 Nov delivery README (same as `docs/history/NYSE_README_v0_8Nov_package.md`); Option 1 stills (also in `storyboards_and_stills/`). The finals it held (Rev J, Z4, NE27 photo v01 and graphic v01/v02) were byte-identical copies of `05_latest_renders/`.
+- **2 duplicate Investor Day PSDs** (271 MB), identical to the library copies.
+- **NE27 graphic v01** (line art, rejected direction) from `05_latest_renders/`. Its 4-frame sheets remain in `iteration_frames/`.
+- **Ian's Dropbox copies** of the R1 spots, R2–R3 spots, Rev F/F2 and the Round 1 concept stills (`PM/Previous Shows/'26 NYSE Video Content`). The stills are in the library; business documents there were left alone.
+
+What remains of every deleted iteration: its row in this file, its 4-frame sheet (`iteration_frames/`, R0–R3 as boards and contact sheets) and the text history in `02_projects/docs/`.
