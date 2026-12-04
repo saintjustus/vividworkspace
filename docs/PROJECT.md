@@ -49,4 +49,4 @@ Both agents run in **Claude Code**, either the **Code tab of the Claude desktop 
 | Job | Frames | Owner | Stage | Notes |
 |---|---|---|---|---|
 | _example_ | `[A] S01_Title` | A | Design | |
-| VALTEST (pipeline validation) | `[A] S01_BFS_Graph`, `[B] S02_BFS_Queue` | A, B | S02 delivered to Drive v001 (V5 Drive part PASS, Frame.io open); S01: V3 + V4 PASS, V5 waits on Isaiah's contact-sheet look | Full-pipeline test, plan in log 2026-12-03; B acked 2026-12-04 |
+| VALTEST (pipeline validation) | `[A] S01_BFS_Graph`, `[B] S02_BFS_Queue` | A, B | S01 + S02 v001 delivered to Drive (V5 Drive part PASS); Frame.io upload open | Full-pipeline test, plan in log 2026-12-03; B acked 2026-12-04 |
