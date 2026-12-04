@@ -147,6 +147,25 @@ test("alpha mask becomes a track matte", () => {
   assert.equal(lottie.layers.indexOf(matte) + 1, lottie.layers.indexOf(content), "matte sits directly above its content");
 });
 
+test("line stroke sits on the -y side of the node, as Figma draws it", () => {
+  const line = { id: "13:1", name: "Rule", type: "LINE", depth: 1, parent: "1:1", m: [1, 0, 0, 0, 1, 500], w: 800, h: 0, o: 1, fills: [],
+    strokes: [{ type: "SOLID", c: [0, 0.5, 1, 1] }], sw: 4, sa: "CENTER", cap: "NONE", paths: null };
+  const l = convert(scene([line])).lottie.layers.find((x) => x.nm === "Rule");
+  const sh = l.shapes[0].it.find((i) => i.ty === "sh");
+  assert.deepEqual(sh.ks.k.v, [[0, -2], [800, -2]]);
+});
+
+test("size animation that clamps a corner radius is sampled per frame; one that doesn't keeps two keyframes", () => {
+  const mk = (id, r) => ({ id, name: "Mask" + id, type: "RECTANGLE", depth: 1, parent: "1:1", m: [1, 0, 0, 0, 1, 0], w: 400, h: 300, o: 1,
+    fills: [{ type: "SOLID", c: [1, 1, 1, 1] }], r, tracks: { HEIGHT: [[0, "FLOAT", 2, null], [1, "FLOAT", 300, ease("EASE_OUT")]] } });
+  const layers = convert(scene([mk("14:1", [14, 14, 64, 14]), mk("14:2", 0)])).lottie.layers;
+  const path = (nm) => layers.find((x) => x.nm === nm).shapes[0].it.find((i) => i.ty === "sh").ks.k;
+  assert.ok(path("Mask14:1").length > 20, "clamped radius sampled every frame");
+  const mid = path("Mask14:1")[15].s[0].v; // HEIGHT well above 128 by frame 15: the 64 px corner is whole
+  assert.ok(Math.abs(mid[3][0] - 400) < 1e-6 && Math.abs(mid[4][0] - 336) < 1e-6, "bottom-right radius stays 64");
+  assert.equal(path("Mask14:2").length, 2, "square corners keep keyframe-for-keyframe");
+});
+
 test("svg path parser: relative, H/V, Q", () => {
   const c = parseSvgPath("M10 10 h5 v5 l-5 0 Q 0 0 10 10 Z");
   assert.deepEqual(c.map((x) => x.op), ["M", "L", "L", "L", "Q", "Z"]);

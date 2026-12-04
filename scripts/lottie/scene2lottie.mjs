@@ -582,7 +582,16 @@ export function convert(scene, opts = {}) {
       fn = (w, h, sw, sp, ...radii) => [roundRectShape(w, h, radii, (k * sw) / 2 - sp)];
     }
     const animated = inputs.some((i) => i.track);
-    return { shapes: [prop(inputs, fn, { where: n.name })], static: animated ? null : [fn(...inputs.map((i) => i.base))[0]], w: n.w, h: n.h, animatedSize: !!(wT || hT) };
+    // roundRectShape clamps each radius to [0, half the shorter side], which isn't linear in the inputs: if a
+    // clamp applies at any keyframe, Lottie's vertex interpolation between two keyframes would grow the corner
+    // with the size (Figma keeps the radius), so sample every frame instead.
+    const clamps = (w, h, sw, sp, ...radii) => {
+      const inset = (k * sw) / 2 - sp, half = Math.min(w - 2 * inset, h - 2 * inset) / 2;
+      return radii.some((r) => r - inset > half + 1e-9 || r - inset < -1e-9);
+    };
+    const affine = n.type === "ELLIPSE" || !inputs.some((inp) => inp.track && inp.track.some(([, , v]) =>
+      clamps(...inputs.map((i) => (i === inp ? v : i.base)))));
+    return { shapes: [prop(inputs, fn, { where: n.name, affine })], static: animated ? null : [fn(...inputs.map((i) => i.base))[0]], w: n.w, h: n.h, animatedSize: !!(wT || hT) };
   }
   function staticGeometry(n, shapes, rule) {
     if (tk(n, "WIDTH") || tk(n, "HEIGHT")) err(n, `size keyframes on a ${n.type} aren't supported (rectangles and ellipses only)`);
@@ -701,7 +710,11 @@ export function convert(scene, opts = {}) {
       fillGeo = boxGeometry(n, { spread });
       if (strokes.length) strokeGeo = sa === "CENTER" ? fillGeo : boxGeometry(n, { k: sa === "INSIDE" ? 1 : -1, spread });
     } else if (n.type === "LINE") {
-      fillGeo = staticGeometry(n, [{ c: false, v: [[0, 0], [r4(n.w), 0]], i: [[0, 0], [0, 0]], o: [[0, 0], [0, 0]] }]);
+      // Figma draws a line's stroke on the -y side of its axis (strokeGeometry spans y -sw..0 for a Center
+      // stroke; checked on BFSTEST S01 Rule_Line, 4 Dec 2026), so the centre line sits sw/2 above the node's y.
+      if (tk(n, "STROKE_WEIGHT")) err(n, "animated stroke weight on a line isn't supported (Figma moves the stroke with it): use a thin rectangle");
+      const y = r4(-(typeof n.sw === "number" ? n.sw : 0) / 2);
+      fillGeo = staticGeometry(n, [{ c: false, v: [[0, y], [r4(n.w), y]], i: [[0, 0], [0, 0]], o: [[0, 0], [0, 0]] }]);
       strokeGeo = fillGeo;
     } else if (n.paths && n.paths.length) {
       const rule = n.paths.some((p) => p.wind === "EVENODD") ? 2 : 1;
