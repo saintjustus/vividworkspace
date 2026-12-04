@@ -26,7 +26,8 @@ Both agents run in **Claude Code**, either the **Code tab of the Claude desktop 
 | rclone | Uploads masters to the Drive delivery folder (render machine only) | Remote `vivid-drive`, `drive.file` scope (sees only files it created). Ian signs in locally on his own PC; the token stays in rclone's config there, never in git, the log or chat. Uses our own Google OAuth client (Desktop app, published "In production"), because rclone's shared client is being retired in 2026 |
 
 ## Links
-- Figma file: https://www.figma.com/design/1hA1B8DTRGTZugTOwl9fDS/Vivid-Workspace
+- Figma file: https://www.figma.com/design/CTcVYJUV92nVf6J8hKyAXQ/Vivid-Team-Design-Space (on Ian's Pro team; both agents can write)
+- Old Figma file (empty, not used): https://www.figma.com/design/1hA1B8DTRGTZugTOwl9fDS/Vivid-Workspace
 - Frame.io project: _paste link_
 - Google Drive delivery folder (`VividWorkspace_Delivery`, created by rclone in Ian's 2 TB account): https://drive.google.com/drive/folders/1Pcd_2j0tO3bBfOBX8k4GGj9dZUruWwC4 (shared with Isaiah as Editor)
 - Old delivery folder (before rclone, not used for delivery): https://drive.google.com/drive/folders/1vhryP9AzQGtJFVd62dUDStuDHS8IzF00
