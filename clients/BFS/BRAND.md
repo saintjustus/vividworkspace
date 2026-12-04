@@ -20,9 +20,10 @@ Sources: the client's brand guide *BFHYB Branding Update V6* (BFS-26-68850, 2026
 | Job titles, supporting copy | Regular | title case | 0 |
 | ™ | Regular "TM", superscript, about 0.2× the line size | | |
 
-- **Font files:** we hold no licensed OTF/TTF, only the subsets embedded in the brand PDFs, converted to outlines in `01_brand_identity/typography/brother1816_glyphs.json` (units/em 1000, y-up; keys `bold`, `regular`, `medium`, `extrabold`, `book`). The exact lockup glyph runs are in `typography/lockup_glyphs_BUILT_FOR_HOW_YOU_BUILD.json`.
+- **Licence (4 Dec, Ian):** BFS holds the Brother 1816 licence, approves our use of it in all BFS work and takes responsibility for any licensing claim. Use it freely on BFS jobs.
+- **Font files:** we still hold no OTF/TTF (ask BFS for them), only the subsets embedded in the brand PDFs, converted to outlines in `01_brand_identity/typography/brother1816_glyphs.json` (units/em 1000, y-up; keys `bold`, `regular`, `medium`, `extrabold`, `book`). The exact lockup glyph runs are in `typography/lockup_glyphs_BUILT_FOR_HOW_YOU_BUILD.json`.
 - **Missing glyphs:** Bold K, V, X (and most digits); Medium C, J, K, P; Regular cap R. Bold U was recovered from the lockup vectors; Bold J was rebuilt from ExtraBold and needs checking. `brand_guide/BFHYB Branding Basic - V1.pdf` carries the subsets (`VTXPZC+Brother-1816-*`) with Bold K/U/X and Regular R.
-- **In Figma:** a text layer in Brother 1816 only renders if the font is installed on every machine that opens the file, and we have no licence files. Until BFS supplies the OTFs, set BFS type as **vector outlines** built from the glyph JSON (one vector per glyph or per line, named e.g. `Title_L2_YOUBUILD`). That's Lottie-safe and survives export; it rules out Figma text animation styles, so animate the glyph vectors with keyframes instead.
+- **In Figma:** a text layer in Brother 1816 only renders if the font is installed on every machine that opens the file, and the Figma MCP can't load local fonts. Until the OTFs are installed on both machines, set BFS type as **vector outlines** built from the glyph JSON (one vector per glyph or per line, named e.g. `Title_L2_YOUBUILD`). That's Lottie-safe and survives export; it rules out Figma text animation styles, so animate the glyph vectors with keyframes instead.
 
 ## 3. Colour palette (guide p3–7)
 | Name | Hex | RGB | Guide character | Role in our work |
@@ -79,7 +80,7 @@ Composition logic: the photo sits in a rounded rectangle, the headline's second 
 
 **Easing:** cubic in-out for reveals; bezier (.22, .7, .25, 1) for drops; (.45, 0, .2, 1) for glides; (.3, .55, .2, 1) for drives. Nothing snaps.
 
-**Photos at render scale:** `pipeline.mjs` renders at `--scale 2` by default, which doubles raster images. For frames with photos, build the Figma frame at the deliverable size and render at `--scale 1`, or the "never upscale" rule breaks.
+**Photos at render scale:** the vivid exporter embeds each image at its native pixel size, and Remotion draws vectors and images at the render scale, so `--scale 2` doesn't upscale a photo as long as its source has at least as many pixels as it covers in the master. Check that per photo (the "never upscale" rule). Frames can be built at half the deliverable size (Figma's `export_video` caps at 4096 px, which V3 needs) and rendered at `--scale 2`, or at full size and `--scale 1`.
 
 ## 7. Graphic-only variant (NE27 graphic v02, latest direction)
 Shapes, lines and type only, in brand colours: a Builder Blue hero panel with the title and an outlined Accent Blue monogram (SA / PJ / PB) drifting slowly; a Dark Navy panel where a big Accent Blue square rises, an outline square settles offset from it and a Limestone node pops; Limestone tiles with Builder Blue bars and Digital Blue end nodes; a line with outlined squares that pop in sequence; a Limestone square lowered on a line across the gutter (the crane drop, abstracted); the vertical logo with a huge lockup whose YOU BUILD panel rises to uncover it.

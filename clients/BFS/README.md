@@ -27,6 +27,6 @@ Look at `02_projects/approved_style_frames/` in the Drive library before designi
 5. The second headline line (YOU BUILD / surname / AWARDS) is the bigger one, about 1.4×.
 
 ## Known gaps
-- We hold only subsets of **Brother 1816** (no licensed OTFs). Bold K/V/X, Medium C/J/K/P and Regular R are missing, so JACKSON and BECKMANN can't be re-rendered correctly. The fix is in the library now: `01_brand_identity/brand_guide/BFHYB Branding Basic - V1.pdf` holds the subsets with Bold K/U/X and Regular R (see ASSETS.md).
+- **Brother 1816** is licensed by BFS and cleared for our use (4 Dec), but we hold only subsets, no OTFs. Bold K/V/X, Medium C/J/K/P and Regular R are missing, so JACKSON and BECKMANN can't be re-rendered correctly. The fix is in the library now: `01_brand_identity/brand_guide/BFHYB Branding Basic - V1.pdf` holds the subsets with Bold K/U/X and Regular R (see ASSETS.md).
 - NYSE Option 2 Rev J's source scripts and hi-res cards were lost in a cloud workspace reset on 4 Dec. The renders and every parameter survive (HISTORY.md); the cards must be rebuilt from the client's `upres photos`.
 - Our pipeline's master spec (3840×2160 ProRes 4444) doesn't match BFS venues (5900×3480 H.265 for NYSE; 3456×1920 per screen for NE27). Set the spec per job (CLIENT.md).

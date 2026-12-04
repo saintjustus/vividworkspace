@@ -148,10 +148,11 @@
       "regular": [
         "R"
       ],
-      "note": "Bold J rebuilt, Bold U recovered; request licensed OTFs"
+      "note": "Bold J rebuilt, Bold U recovered; ask BFS for the OTFs"
     },
     "glyph_source_alt": "01_brand_identity/brand_guide/BFHYB Branding Basic - V1.pdf (subsets VTXPZC+Brother-1816-*: Bold K/U/X, Regular R)",
-    "figma": "No licensed font files: set BFS type as vector outlines from the glyph JSON until BFS supplies the OTFs"
+    "figma": "Figma MCP cannot load local fonts: set BFS type as vector outlines from the glyph JSON until the OTFs are installed on both machines",
+    "licence": "BFS holds the Brother 1816 licence, approves our use in all BFS work and takes responsibility for licensing claims (Ian, 4 Dec 2026). OTF files not yet supplied."
   },
   "logos": {
     "standard_color": "01_brand_identity/logos/logo_std.svg",

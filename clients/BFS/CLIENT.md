@@ -24,7 +24,8 @@ The NE27 run of show (v1, 13 Nov) also names presenters Mike Hiller (operations 
 
 ## Clearances
 - **7 Nov 2026:** the client confirmed full company clearance to use the **Brother 1816** typeface and the **BLDR LISTED NYSE** emblem on the NYSE screen.
-- Brother 1816 licensed font files have **not** been supplied (see ASSETS.md).
+- **4 Dec 2026 (Ian):** BFS holds the Brother 1816 licence, approves our use of it in all BFS work, and takes responsibility for any licensing or litigation claim. Use the font on BFS jobs.
+- The Brother 1816 font files themselves have **not** been supplied yet (see ASSETS.md); ask BFS for the OTFs.
 - Option 4 uses a third-party Kenworth T800 model (CC BY 4.0). Attribution is required, and the client hasn't yet approved the licence or the visible Kenworth badges.
 
 ---
@@ -62,4 +63,4 @@ Spots for the curved corner LED screen at 47th St & 7th Ave, opposite the NYSE R
 ## Pipeline notes for BFS jobs
 - Set each job's spec in the PROJECT.md job table; the default 3840×2160 ProRes 4444 master doesn't fit either venue.
 - Our renderer outputs ProRes 4444 masters. NYSE needs an H.265 14 Mbps CBR BT.709 encode, and NE27 composites were H.264: add that encode step per job and check the navy decode.
-- Build Figma frames at the deliverable's true size and render at `--scale 1` when a frame holds photos, so photos are never upscaled (YES_NO.md).
+- Photos are embedded at native resolution, so any render scale is fine as long as each photo's source pixels cover its size in the master (YES_NO.md, never upscale). Frames larger than 4096 px are built at half size and rendered at `--scale 2`, because Figma's `export_video` (the V3 reference) caps at 4096 px.

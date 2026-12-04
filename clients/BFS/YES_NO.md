@@ -54,7 +54,7 @@ Read before every BFS design session. Each line gives its source: job, round or 
 | Y18 | Multi-screen stages: centre hero, outer screens mirrored in pairs (layout only) | Ian, NE27, 24 Nov |
 | Y19 | Authentic BFS photography (the Capabilities shoots and agency PSD cut-outs), subject as hero | client brand guide + approved spots |
 | Y20 | Extending a photo's background with texture synthesised from its own pixels (no mirroring) | client accepted, Rev F asphalt, 8 Nov |
-| Y21 | Brother 1816 and the BLDR LISTED NYSE emblem are cleared for use | client, 7 Nov |
+| Y21 | Brother 1816 and the BLDR LISTED NYSE emblem are cleared for use. BFS holds the Brother 1816 licence, approves our use of it in all BFS work and takes responsibility for any licensing claim | client, 7 Nov; confirmed by Ian, 4 Dec |
 | Y22 | Ask clarifying questions when a brief is ambiguous | Ian, standing |
 | Y23 | BT.709 tagged encodes, checked by decoding a Dark Navy pixel to (12, 38–39, 71) | ours, Rev G, 9 Nov |
 | Y24 | Option 4 v2 look: daylight, more reflective crane paint, hook block and sling legs, slow eased motion | client, 9 Nov |
