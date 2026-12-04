@@ -44,6 +44,7 @@ Agent A does setup first and pushes the repo to GitHub. Agent B starts only once
 ## 7. Render machine only (hostname DESKTOP-0KMSU9O)
 - Run `ffprobe -version`. If it's missing, ask before running `winget install Gyan.FFmpeg`, then restart the session.
 - Report the free space on the drive that holds the renders folder. 4K ProRes 4444 takes several GB per minute.
+- Run `npm install` at the repo root (the exporter, V3 checker and renderer, scripts/README.md). Remotion downloads its own headless Chrome on first render.
 - Set up rclone for Drive delivery (docs/PIPELINE.md stage 5). **Ian signs in himself, locally on his own PC (step 2).**
   1. Run `rclone version`. If it's missing, ask before running `winget install Rclone.Rclone`, then restart the session.
   2. Sign in as Ian, locally. Agents never type, read, copy or log Ian's password, the OAuth client secret or the token.

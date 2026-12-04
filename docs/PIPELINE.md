@@ -2,7 +2,7 @@
 
 ```
 [1 Design & animate in Figma] -> [2 Safety check] -> [3 Export] -> [4 Local master render] -> [5 Deliver] -> [6 Review loop]
-        live, both agents          preflight.js        Lottie         Remotion (Phase 2)        Drive + Frame.io     comments -> log
+        live, both agents          preflight.js     vivid exporter  Remotion (pipeline.mjs)   Drive + Frame.io     comments -> log
 ```
 
 ## Stage 1: Design and animate in Figma (live)
@@ -16,21 +16,23 @@
 - The frame only moves on with zero BLOCK issues. Each WARN has to be checked in the Lottie preview at gate V3.
 - Log the result with `ctx.mjs log --type update --title "Preflight S##: READY"`, pasting the counts into the body.
 
-## Stage 3: Export (Phase 1, manual)
-- The standard exporter is the **LottieFiles Figma plugin, "Figma Motion export"**. Its documented property support is what preflight.js checks against. Don't mix it with Figma's built-in Lottie export on the same job.
-- The human exports the Lottie JSON into the local exports folder (CLAUDE.local.md) and names it as RULES.md says.
-- Quick previews only: the Figma MCP `export_video` tool gives an MP4. It isn't a master.
+## Stage 3: Export (automated)
+- The standard exporter is the **vivid exporter** (how-to: `scripts/README.md`):
+  1. Run `figma/scene-dump.js` through `use_figma` (read-only) and save the result as `exports/<stem>.scene.json` in the local exports folder (CLAUDE.local.md). `<stem>` is the export name from RULES.md without `.json`.
+  2. `scripts/lottie/scene2lottie.mjs` turns the scene into `exports/<stem>.json`. Features it doesn't support are hard errors, never silently dropped.
+- The agent on the render machine does this; the owning agent can dump its own frame the same way.
+- The **LottieFiles Figma plugin** ("Figma Motion export") stays as a fallback for features the vivid exporter doesn't support. Never mix two exporters on the same shot.
+- Quick previews only: the Figma MCP `export_video` tool gives an MP4. It isn't a master (it is V3's reference render).
 
-## Stage 4: Local master render (Phase 2, to be built; runs on DESKTOP-0KMSU9O)
-- Remotion with `@remotion/lottie` loads the Lottie and renders ProRes 4444 with alpha:
-  `npx remotion render <entry> <comp> out.mov --codec=prores --prores-profile=4444 --pixel-format=yuva444p10le --image-format=png`
-- Until Phase 2 ships, masters come from Figma's own export at the plan's maximum, or the LottieFiles export rendered by hand.
+## Stage 4: Local master render (runs on DESKTOP-0KMSU9O)
+- `node scripts/pipeline.mjs <stem>` runs stage 3, V3, this stage and V4 in one go. Remotion with `@remotion/lottie` renders the Lottie as vectors at 2x to ProRes 4444 with alpha (`renders/<stem>_3840x2160_30p_P4444.mov`), plus the 1080p H.264 review copy.
 
 ## Stage 5: Deliver (Phase 2 automation; manual for now)
+- `scripts/deliver.mjs` (or `pipeline.mjs <stem> --deliver`) runs the Google Drive steps below.
 - Google Drive: only after V4 passes. rclone uploads the master as Ian's 2 TB account (`drive.file` scope), so Ian owns the file and it uses his storage, not the render machine owner's:
   `rclone copy "<master>" vivid-drive:VividWorkspace_Delivery/<JOB>/`
   `rclone check "<folder holding the master>" vivid-drive:VividWorkspace_Delivery/<JOB>/ --one-way --include "<master file name>"`
-  Always copy, never move: the local master stays. In Phase 2 these steps go into `scripts/deliver.mjs`.
+  Always copy, never move: the local master stays.
 - Versions: nothing delivered is ever deleted. Each job folder holds only the latest version of each shot. When `v###` passes V5, move the previous version's files into the job's `_archive` folder. The move happens inside Drive, with no re-upload:
   `rclone move vivid-drive:VividWorkspace_Delivery/<JOB>/ vivid-drive:VividWorkspace_Delivery/<JOB>/_archive/ --include "/<JOB>_S##_<ShortName>_v<previous>_*"`
   The leading `/` matches only files at the top of the job folder, so `_archive` is never touched. Run it with `--dry-run` first and check the list. Archive only after the new version passes V5, so the current version is never missing.

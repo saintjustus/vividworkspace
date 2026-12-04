@@ -21,6 +21,7 @@ Both agents run in **Claude Code**, either the **Code tab of the Claude desktop 
 | GitHub (private repo) | This repo: shared docs, agent log, scripts, and later the bridge and renderer code | Both humans are collaborators |
 | LottieFiles Figma plugin | Exporting Figma Motion to Lottie (Phase 1) | |
 | Remotion | Local master renderer (Phase 2) | Check the licence: free for individuals and organisations of up to 3 people |
+| Node.js 20+ and npm | The sync tool, the exporter, V3/V4/V5 scripts and the renderer | Run `npm install` at the repo root on the render machine; Remotion downloads its own headless Chrome on first render |
 | Frame.io | Client review and delivery | Contributor access or higher to upload |
 | Google Drive | Delivery and archive | The delivery folder lives in Ian's personal 2 TB account. Ian's PC (the render machine) uploads with rclone, signed in locally as Ian, so files use Ian's storage. Google Drive for desktop isn't used for delivery |
 | rclone | Uploads masters to the Drive delivery folder (render machine only) | Remote `vivid-drive`, `drive.file` scope (sees only files it created). Ian signs in locally on his own PC; the token stays in rclone's config there, never in git, the log or chat. Uses our own Google OAuth client (Desktop app, published "In production"), because rclone's shared client is being retired in 2026 |
@@ -41,7 +42,7 @@ Both agents run in **Claude Code**, either the **Code tab of the Claude desktop 
 | Phase | Scope | Status |
 |---|---|---|
 | 1. Baseline | Figma live workspace, safety checker, shared context repo, manual Lottie export and delivery | **In progress** |
-| 2. Renderer and delivery | Remotion renders Lottie to ProRes 4444; rclone upload to Drive after gate V4, plus Frame.io upload | Not started |
+| 2. Renderer and delivery | Remotion renders Lottie to ProRes 4444; rclone upload to Drive after gate V4, plus Frame.io upload | **In progress:** renderer, V3/V4/V5 scripts built; Frame.io upload open |
 | 3. Custom bridge | Read keyframes from Figma over MCP and rebuild them natively in Remotion, so effects Lottie drops (noise, glass, background blur, etc.) survive | Not started |
 
 ## Current jobs (status table, may be edited directly)
