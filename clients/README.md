@@ -28,4 +28,4 @@ The library sits inside the shared `VividWorkspace_Delivery` folder, so both hum
 ## Keeping a client folder current
 - **Facts** (people, titles, specs, status, history, asset locations): update directly, commit, and log an `update`.
 - **YES_NO.md**: add a line when a client note or a human decision states a standing preference ("always", "never", "don't do X again"). Give its source (job, round or revision, date, who said it). Log it as a `decision` (human) or reference the `feedback` entry it came from.
-- How this ties into the canonical docs (session start, naming, Drive layout) is in proposal `20261204T*-B-per-client-context` until it's applied.
+- How this ties into the canonical docs (session start, naming, Drive layout) is in proposal `20261204T045306Z-B-per-client-context-in-the-pipeline-clien` until it's applied.
