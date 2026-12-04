@@ -60,8 +60,7 @@ keyframes, inner shadow, background blur, noise/texture/glass/shaders, progressi
 linear burn/dodge, video, image adjustments, image strokes, radial gradient strokes, arcs and donuts, text strokes,
 underline/strikethrough, mixed styles in one text layer, animated text content, custom animation styles,
 random-order stagger, stagger clip content, skewed layers, size keyframes on anything but rectangles/ellipses.
-Preflight also still BLOCKs what docs/FIGMA_EFFECTS.md lists as BLOCK even where the exporter copes (union,
-intersect and exclude booleans) until that doc changes through a proposal.
+The same list is in docs/FIGMA_EFFECTS.md.
 
 ## Tests
 `npm test` runs the preflight and converter unit tests. The V3 checker was checked against a deliberately

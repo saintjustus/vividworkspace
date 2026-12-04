@@ -78,7 +78,7 @@ const rules = r.issues.map((i) => `${i.level} ${i.rule}`);
 assert.equal(r.verdict, "NOT READY");
 for (const expected of [
   "BLOCK effect:NOISE", "WARN effect:DROP_SHADOW", "BLOCK fills:GRADIENT_ANGULAR", "BLOCK animated:gradient",
-  "BLOCK animated:text", "WARN animated:textStyle", "BLOCK boolean:UNION", "BLOCK effect:SHADER_FX_2026",
+  "BLOCK animated:text", "WARN animated:textStyle", "INFO boolean:UNION", "BLOCK effect:SHADER_FX_2026",
   "BLOCK fills:VIDEO", "WARN ownership", "INFO naming",
   "BLOCK exporter:stagger", "BLOCK exporter:strokeCap", "BLOCK exporter:blurType", "BLOCK exporter:blurCount", "BLOCK exporter:shadowBlend",
   "BLOCK exporter:shadowSpread", "BLOCK exporter:sizeTrack", "BLOCK exporter:track", "WARN animated:spring", "BLOCK fills:mixed",
@@ -89,12 +89,12 @@ assert.ok(!rules.some((x) => x.includes("BACKGROUND_BLUR")), "hidden effect shou
 assert.ok(!rules.some((x) => x.includes("GLASS")), "hidden layer should be skipped");
 assert.equal(r.issues[0].level, "BLOCK", "BLOCKs sorted first");
 
-// 3. Bridge mode downgrades bridgeable BLOCKs but not booleans
+// 3. Bridge mode downgrades bridgeable BLOCKs but not the exporter refusals a bridge can't fix
 const bridgeSrc = src.replace("const BRIDGE_MODE = false", "const BRIDGE_MODE = true");
 const fn = new Function("figma", `return (async () => { ${bridgeSrc.replace('"REPLACE_WITH_NODE_ID"', '"2:1"')} })();`);
 r = await fn(makeFigma(bad));
 const stillBlocked = new Set(r.issues.filter((i) => i.level === "BLOCK").map((i) => i.rule));
-assert.ok(stillBlocked.has("boolean:UNION") && !stillBlocked.has("effect:NOISE") && !stillBlocked.has("animated:gradient"), [...stillBlocked].join(", "));
+assert.ok(stillBlocked.has("exporter:stagger") && !stillBlocked.has("effect:NOISE") && !stillBlocked.has("animated:gradient"), [...stillBlocked].join(", "));
 
 // 4. No motion API, nested frame, missing node
 r = await run({ id: "3:1", type: "FRAME", name: "[B] S03", width: 100, height: 100, children: [] }, "3:1", { motion: false });

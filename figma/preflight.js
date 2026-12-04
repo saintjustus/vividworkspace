@@ -12,7 +12,7 @@ const BRIDGE_MODE = false; // Phase 3: when true, bridge-rebuildable BLOCKs beco
 // ---- rule tables (match docs/FIGMA_EFFECTS.md) ----
 const EFFECT_RULES = {
   LAYER_BLUR: ["OK"],
-  DROP_SHADOW: ["WARN", "Drop shadow: keep it static and compare against the Lottie preview (exporters differ)."],
+  DROP_SHADOW: ["WARN", "Drop shadow (static or animated): check it at V3."],
   INNER_SHADOW: ["BLOCK", "Inner shadow doesn't export to Lottie.", "Rasterize at 2x master res, or tag #bridge.", true],
   BACKGROUND_BLUR: ["BLOCK", "Background blur doesn't export to Lottie.", "Rasterize at 2x if static, or tag #bridge.", true],
   NOISE: ["BLOCK", "Noise effect doesn't export to Lottie.", "Rasterize at 2x, or tag #bridge.", true],
@@ -28,7 +28,8 @@ const PAINT_RULES = {
   IMAGE: ["WARN", "Raster image: must be at least master resolution at its largest on-screen size."],
   VIDEO: ["BLOCK", "Video fills don't export to Lottie.", "Remove it and composite the video at render/edit time.", true],
 };
-const BLOCK_BOOLEANS = new Set(["UNION", "INTERSECT", "EXCLUDE"]);
+// Union/intersect/exclude export as Figma's computed outline; only a LottieFiles-plugin fallback needs them flattened.
+const OUTLINE_BOOLEANS = new Set(["UNION", "INTERSECT", "EXCLUDE"]);
 
 // ---- what the vivid exporter v2 refuses on top of the table above (each is a hard error there) ----
 const EXPORT_FIX = "The vivid exporter refuses this (scripts/README.md): change it, bake it, or tag #bridge.";
@@ -147,8 +148,8 @@ function checkNode(node) {
   }
 
   // booleans
-  if (node.type === "BOOLEAN_OPERATION" && BLOCK_BOOLEANS.has(node.booleanOperation)) {
-    add("BLOCK", node, "boolean:" + node.booleanOperation, node.booleanOperation + " boolean doesn't export to Lottie.", "Select it and Flatten (Ctrl/Cmd+E).", false);
+  if (node.type === "BOOLEAN_OPERATION" && OUTLINE_BOOLEANS.has(node.booleanOperation)) {
+    add("INFO", node, "boolean:" + node.booleanOperation, node.booleanOperation + " boolean: the vivid exporter uses Figma's outline. Flatten it (Ctrl/Cmd+E) only if the shot falls back to the LottieFiles plugin.");
   }
 
   // shape details the exporter can't reproduce

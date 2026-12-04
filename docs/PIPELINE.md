@@ -14,6 +14,7 @@
 ## Stage 2: Safety check (gate V2)
 - Run `figma/preflight.js` on the frame through `use_figma`. See `figma/README.md`.
 - The frame only moves on with zero BLOCK issues. Each WARN has to be checked in the Lottie preview at gate V3.
+- Preflight v2 BLOCKs everything the vivid exporter refuses, so READY means it exports. If the exporter still raises a hard error at stage 3, fix the frame and log an `issue` so preflight gets the case.
 - Log the result with `ctx.mjs log --type update --title "Preflight S##: READY"`, pasting the counts into the body.
 
 ## Stage 3: Export (automated)
