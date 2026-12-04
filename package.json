@@ -1,0 +1,22 @@
+{
+  "name": "vividworkspace-pipeline",
+  "private": true,
+  "type": "module",
+  "description": "Vivid motion pipeline: Figma scene -> Lottie -> Remotion master -> checks -> delivery",
+  "scripts": {
+    "test": "node tests/preflight.test.mjs && node tests/scene2lottie.test.mjs",
+    "pipeline": "node scripts/pipeline.mjs"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.548",
+    "@remotion/cli": "4.0.548",
+    "@remotion/lottie": "4.0.548",
+    "@remotion/renderer": "4.0.548",
+    "fontkit": "3.0.0",
+    "inter-ui": "3.19.3",
+    "lottie-web": "5.13.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548"
+  }
+}
