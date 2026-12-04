@@ -24,7 +24,9 @@ Names follow RULES.md: `<JOB>_S##_<ShortName>_v###`, below written `<stem>`. Fol
      fonts: text is outlined; images are embedded). Unsupported features are hard errors, never dropped.
    - V3: `scripts/lottie/v3check.mjs` renders the Lottie (Remotion, 1x PNG) and compares every frame with
      Figma's render: SSIM >= 0.97 on the whole frame **and** worst 32 px tile <= 6/255 mean RGB difference
-     (1 px edge tolerance). Checkpoints: start, midpoint, end and every keyframe time. Writes
+     (1 px edge tolerance). Figma's MP4 is 4:2:0 (colour at half resolution), so the Lottie frames go
+     through the same chroma subsampling before scoring; luma, where shape and position errors show, is
+     untouched (report.json `referenceChroma`). Checkpoints: start, midpoint, end and every keyframe time. Writes
      `v3/<stem>.v3/report.json` and `contact.png` (Figma | Lottie | difference x4).
    - Stage 4: `scripts/render.mjs` renders `renders/<stem>_<W>x<H>_<fps>p_P4444.mov` (ProRes 4444 with alpha,
      vectors drawn at full master resolution) and `renders/<stem>_1080p_h264.mp4` (fitted inside 1920x1080,

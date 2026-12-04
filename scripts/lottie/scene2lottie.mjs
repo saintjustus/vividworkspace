@@ -162,8 +162,12 @@ function transformShape(shape, m) {
 }
 function roundRectShape(w, h, radii, inset = 0) {
   const W = w - 2 * inset, H = h - 2 * inset;
-  const cl = (r) => Math.max(0, Math.min(r - inset, W / 2, H / 2));
-  const [tl, tr, br, bl] = radii.map(cl);
+  // Figma (like CSS) scales all radii down by one factor when two adjacent corners don't fit a side
+  // (e.g. 14 + 64 on a 72 px tall rectangle), rather than clamping each corner to half the shorter side.
+  const rs = radii.map((r) => Math.max(0, r - inset));
+  const fit = (side, a, b) => (a + b > side ? side / (a + b) : 1);
+  const f = Math.min(fit(W, rs[0], rs[1]), fit(H, rs[1], rs[2]), fit(W, rs[2], rs[3]), fit(H, rs[3], rs[0]));
+  const [tl, tr, br, bl] = rs.map((r) => Math.max(0, r * f));
   const s = contour();
   const p = (x, y, ix, iy, ox, oy) => { s.v.push([r4(x + inset), r4(y + inset)]); s.i.push([r4(ix), r4(iy)]); s.o.push([r4(ox), r4(oy)]); };
   p(tl, 0, -tl * KAPPA, 0, 0, 0);
@@ -582,12 +586,12 @@ export function convert(scene, opts = {}) {
       fn = (w, h, sw, sp, ...radii) => [roundRectShape(w, h, radii, (k * sw) / 2 - sp)];
     }
     const animated = inputs.some((i) => i.track);
-    // roundRectShape clamps each radius to [0, half the shorter side], which isn't linear in the inputs: if a
-    // clamp applies at any keyframe, Lottie's vertex interpolation between two keyframes would grow the corner
+    // roundRectShape shrinks radii that don't fit their sides, which isn't linear in the inputs: if that
+    // happens at any keyframe, Lottie's vertex interpolation between two keyframes would grow the corner
     // with the size (Figma keeps the radius), so sample every frame instead.
     const clamps = (w, h, sw, sp, ...radii) => {
-      const inset = (k * sw) / 2 - sp, half = Math.min(w - 2 * inset, h - 2 * inset) / 2;
-      return radii.some((r) => r - inset > half + 1e-9 || r - inset < -1e-9);
+      const inset = (k * sw) / 2 - sp, W = w - 2 * inset, H = h - 2 * inset, r = radii.map((x) => x - inset);
+      return r.some((x) => x < -1e-9) || r[0] + r[1] > W + 1e-9 || r[2] + r[3] > W + 1e-9 || r[1] + r[2] > H + 1e-9 || r[3] + r[0] > H + 1e-9;
     };
     const affine = n.type === "ELLIPSE" || !inputs.some((inp) => inp.track && inp.track.some(([, , v]) =>
       clamps(...inputs.map((i) => (i === inp ? v : i.base)))));

@@ -26,12 +26,23 @@ const TILE = 32;
 // scores every frame by its worst tile. A pixel only counts as different when it falls outside the other
 // render's 3x3 neighbourhood range, so edges that sit up to 1 px apart (sub-pixel text spacing, anti-aliasing)
 // don't count, while a wrong colour, a missing layer or a shift of 2 px or more does.
-function tileScores(figmaMp4, pattern, fps, W, H, n) {
+// Figma's export_video is H.264 4:2:0: colour is stored at half resolution, so saturated colour edges (navy text
+// on Safety Green, a red badge on chrome) are smeared over 2 px. Our Lottie frames are full-colour PNGs, so they
+// go through the same chroma subsampling before scoring; luma (where shape, position and size errors show) is
+// untouched. Returns the pix_fmt to round-trip through, or null for a 4:4:4 / RGB reference.
+export function referenceChroma(mp4) {
+  const r = spawnSync("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=pix_fmt", "-of", "default=nw=1:nk=1", mp4], { encoding: "utf8" });
+  const fmt = (r.stdout || "").trim();
+  return /^yuvj?4[12][02]p/.test(fmt) && !/^yuvj?444/.test(fmt) ? fmt.replace(/^yuvj/, "yuv") : null;
+}
+const asReference = (sub) => (sub ? `format=${sub},` : "");
+
+function tileScores(figmaMp4, pattern, fps, W, H, n, sub = null) {
   return new Promise((resolve, reject) => {
     const ts = `setpts=N/(${fps}*TB)`;
     const graph =
       `[0:v]scale=${W}:${H},format=gbrp,${ts},split=3[f][f1][f2];[f1]dilation[fx];[f2]erosion[fn];` +
-      `[1:v]format=rgba,premultiply=inplace=1,format=gbrp,${ts},split=3[l][l1][l2];[l1]dilation[lx];[l2]erosion[ln];` +
+      `[1:v]format=rgba,premultiply=inplace=1,${asReference(sub)}format=gbrp,${ts},split=3[l][l1][l2];[l1]dilation[lx];[l2]erosion[ln];` +
       `[f][l][fx][fn][lx][ln]hstack=inputs=6,format=rgb24`;
     const p = spawn("ffmpeg", ["-v", "error", "-i", figmaMp4, "-framerate", fps, "-i", pattern, "-lavfi", graph,
       "-frames:v", String(n), "-f", "rawvideo", "-pix_fmt", "rgb24", "pipe:1"]);
@@ -106,9 +117,11 @@ export async function v3check(lottieFile, figmaMp4, { framesDir, outDir, min = 0
   //    (a shifted label, a wrong colour) that a whole-frame SSIM hides.
   const fpsArg = String(lottie.fr);
   const W = lottie.w, H = lottie.h;
+  const sub = referenceChroma(figmaMp4);
+  if (sub) log(`reference is ${sub}: Lottie frames get the same chroma subsampling before scoring`);
   const prep = (fig) => fig
     ? `[0:v]scale=${W}:${H},format=yuv444p,setpts=N/(${fpsArg}*TB)`
-    : `[1:v]format=rgba,premultiply=inplace=1,format=yuv444p,setpts=N/(${fpsArg}*TB)`;
+    : `[1:v]format=rgba,premultiply=inplace=1,${asReference(sub)}format=yuv444p,setpts=N/(${fpsArg}*TB)`;
   ff(["-i", figmaMp4, "-framerate", fpsArg, "-i", pattern, "-lavfi",
     `${prep(true)}[a];${prep(false)}[b];[a][b]ssim=stats_file=ssim.log`,
     "-frames:v", String(nLottie), "-f", "null", "-"], outDir); // run in outDir: filter paths can't hold quotes
@@ -116,7 +129,7 @@ export async function v3check(lottieFile, figmaMp4, { framesDir, outDir, min = 0
     const m = /n:(\d+).*All:([\d.]+)/.exec(line);
     return [+m[1] - 1, +m[2]];
   }));
-  const tiles = await tileScores(figmaMp4, pattern, fpsArg, W, H, nLottie);
+  const tiles = await tileScores(figmaMp4, pattern, fpsArg, W, H, nLottie, sub);
   const perFrame = tiles.map((t, frame) => ({ frame, ssim: ssimByFrame.get(frame) ?? null, tile: t.score, tileAt: t.at }));
   const ok = (p) => p.ssim !== null && p.ssim >= min && p.tile <= maxTile;
 
@@ -153,7 +166,7 @@ export async function v3check(lottieFile, figmaMp4, { framesDir, outDir, min = 0
   const pass = failing.length === 0;
   const report = {
     check: "V3 export match (automated)", lottie: lottieFile, reference: figmaMp4,
-    thresholds: { minSsim: min, maxTileDiff: maxTile }, verdict: pass ? "PASS" : "FAIL",
+    thresholds: { minSsim: min, maxTileDiff: maxTile }, referenceChroma: sub || "full", verdict: pass ? "PASS" : "FAIL",
     frames: perFrame.length, failingFrames: failing, meanSsim: +mean.toFixed(5),
     worstSsim: { frame: worstSsim.frame, ssim: worstSsim.ssim },
     worstTile: { frame: worstTile.frame, diff: worstTile.tile, at: worstTile.tileAt },
