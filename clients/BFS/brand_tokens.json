@@ -1,0 +1,266 @@
+{
+  "_note": "Paths are relative to the Drive asset library VividWorkspace_Delivery/_clients/BFS/ (clients/BFS/ASSETS.md). Source: BFS Context Package, 4 Dec 2026, plus the NE27 rules.",
+  "client_code": "BFS",
+  "client": "Builders FirstSource (NYSE: BLDR)",
+  "campaign": "Built for How You Build (2026, guide ref BFS-26-68850)",
+  "url": "bldr.com/Builders",
+  "colors": {
+    "builder_blue": {
+      "hex": "#021F94",
+      "rgb": [
+        2,
+        31,
+        148
+      ],
+      "role": "headline line 1, primary panels, blocks on light"
+    },
+    "digital_blue": {
+      "hex": "#14C0FF",
+      "rgb": [
+        20,
+        192,
+        255
+      ],
+      "role": "strokes, frames, rules, nodes, One Dot"
+    },
+    "dark_navy": {
+      "hex": "#0C2747",
+      "rgb": [
+        12,
+        39,
+        71
+      ],
+      "role": "dark faces/backgrounds"
+    },
+    "accent_blue": {
+      "hex": "#307FE2",
+      "rgb": [
+        48,
+        127,
+        226
+      ],
+      "role": "secondary panels, outline type texture"
+    },
+    "graphite": {
+      "hex": "#2F2F2F",
+      "rgb": [
+        47,
+        47,
+        47
+      ],
+      "role": "dark neutral, label chips"
+    },
+    "safety_green": {
+      "hex": "#A8D542",
+      "rgb": [
+        168,
+        213,
+        66
+      ],
+      "role": "CTA pill, One Dot variant, scroll bar"
+    },
+    "craftsman_red": {
+      "hex": "#621018",
+      "rgb": [
+        98,
+        16,
+        24
+      ],
+      "role": "sparing accent"
+    },
+    "builder_red": {
+      "hex": "#C8102E",
+      "rgb": [
+        200,
+        16,
+        46
+      ],
+      "role": "logomark red, CTA variant, scroll bar"
+    },
+    "limestone_white": {
+      "hex": "#EFEFEF",
+      "rgb": [
+        239,
+        239,
+        239
+      ],
+      "role": "light faces, white type over photos"
+    }
+  },
+  "engine_js_color_keys": {
+    "navy": "#0C2747",
+    "blue": "#021F94",
+    "dblue": "#14C0FF",
+    "ablue": "#307FE2",
+    "green": "#A8D542",
+    "graph": "#2F2F2F",
+    "lime": "#EFEFEF",
+    "red": "#C8102E",
+    "cred": "#621018",
+    "white": "#FFFFFF"
+  },
+  "typography": {
+    "family": "Brother 1816",
+    "weights": [
+      "ExtraBold",
+      "Bold",
+      "Medium",
+      "Regular",
+      "Book"
+    ],
+    "headline_line1": {
+      "weight": "Medium",
+      "case": "upper",
+      "tracking": -13,
+      "color_on_light": "builder_blue"
+    },
+    "headline_line2": {
+      "weight": "Bold",
+      "case": "upper",
+      "tracking": -11,
+      "color_over_photo": "limestone_white",
+      "size_vs_line1": 1.4,
+      "drop_shadow": {
+        "dy": 8,
+        "blur": 14,
+        "opacity": 0.24
+      }
+    },
+    "job_title": {
+      "weight": "Regular",
+      "case": "title",
+      "tracking": 0
+    },
+    "trademark": "TM in Regular, superscript about 0.2x line-2 size; NYSE approved 'YOU BUILD(TM)' without period",
+    "glyph_source": "01_brand_identity/typography/brother1816_glyphs.json (units/em 1000, y-up)",
+    "missing_glyphs": {
+      "bold": [
+        "K",
+        "V",
+        "X"
+      ],
+      "medium": [
+        "C",
+        "J",
+        "K",
+        "P"
+      ],
+      "regular": [
+        "R"
+      ],
+      "note": "Bold J rebuilt, Bold U recovered; request licensed OTFs"
+    },
+    "glyph_source_alt": "01_brand_identity/brand_guide/BFHYB Branding Basic - V1.pdf (subsets VTXPZC+Brother-1816-*: Bold K/U/X, Regular R)",
+    "figma": "No licensed font files: set BFS type as vector outlines from the glyph JSON until BFS supplies the OTFs"
+  },
+  "logos": {
+    "standard_color": "01_brand_identity/logos/logo_std.svg",
+    "standard_reversed": "01_brand_identity/logos/BFS_Logo_Standard_RGB_Reversed.svg",
+    "vertical_color": "01_brand_identity/logos/BFS_Logo_Vertical_RGB.svg",
+    "vertical_reversed": "01_brand_identity/logos/BFS_Logo_Vertical_Reversed_RGB.svg",
+    "vertical_aspect_w_over_h": 1.2346,
+    "logomark_reversed": "01_brand_identity/logos/BFS_Logomark_Standard_RGB_Reversed.svg",
+    "nyse_emblem_navy": "01_brand_identity/emblem/emblem_navy_full.svg",
+    "nyse_emblem_white": "01_brand_identity/emblem/emblem_white_full.svg",
+    "nyse_emblem_aspect_w_over_h": 1.0473
+  },
+  "design_system_elements": [
+    "One Dot",
+    "strokes & frames (Digital Blue, offset)",
+    "Builder Tab",
+    "Scroll Bar",
+    "content box + CTA pill",
+    "product chip",
+    "rounded photo cards with subject pop-out"
+  ],
+  "motion": {
+    "card_corner_radius": {
+      "nyse_5900": 26,
+      "ne27_3456": 40
+    },
+    "easing": {
+      "reveal": "cubic in-out",
+      "drop": [
+        0.22,
+        0.7,
+        0.25,
+        1
+      ],
+      "glide": [
+        0.45,
+        0,
+        0.2,
+        1
+      ],
+      "drive": [
+        0.3,
+        0.55,
+        0.2,
+        1
+      ]
+    },
+    "slow_push": 0.035,
+    "blocks": "fast entry, then accelerating glide to ~2.5x cruise by end",
+    "never": [
+      "standalone rotoscopes",
+      "upscaled photos (except approved NYSE hero 1.217x)",
+      "abrupt disappearances",
+      "frantic motion",
+      "line-drawing illustrations in graphic-only variants",
+      "faux-3D in 2D work",
+      "zoom/push on grid tiles",
+      "cut-outs crossing into neighbouring tiles"
+    ]
+  },
+  "encoding": {
+    "color": "BT.709, tagged, limited range",
+    "check": "Dark Navy decodes to (12, 38-39, 71)"
+  },
+  "branding_by_venue": {
+    "nyse": "BFS logo + BLDR LISTED NYSE emblem visible on both sides for the whole spot",
+    "internal_events": "BFS logo + BUILT FOR HOW YOU BUILD(TM) only, no NYSE emblem"
+  },
+  "venues": {
+    "nyse_corner": {
+      "canvas": [
+        5900,
+        3480
+      ],
+      "fps": 60,
+      "duration_s": 15.0,
+      "codec": "H.265 hvc1 Main L6.1 high tier, 14 Mbps strict CBR, keyint 60, no audio, BT.709 tagged",
+      "faces": {
+        "A": [
+          0,
+          1820
+        ],
+        "curve": [
+          1820,
+          2840
+        ],
+        "B": [
+          2840,
+          5900
+        ]
+      }
+    },
+    "ne27_main_stage": {
+      "screens": 5,
+      "screen_px": [
+        3456,
+        1920
+      ],
+      "wall_px": [
+        17280,
+        1920
+      ],
+      "fps": 30,
+      "bumper_s": [
+        3,
+        5
+      ],
+      "ignore": "1536x384 DJ booth screen",
+      "layout": "centre hero; screens 2/4 and 1/5 mirrored (layout only, never photos)"
+    }
+  }
+}
