@@ -48,3 +48,4 @@ Both agents run in **Claude Code**, either the **Code tab of the Claude desktop 
 | Job | Frames | Owner | Stage | Notes |
 |---|---|---|---|---|
 | _example_ | `[A] S01_Title` | A | Design | |
+| VALTEST (pipeline validation) | `[A] S01_BFS_Graph`, `[B] S02_BFS_Queue` | A, B | Plan posted, waiting for B ack | Full-pipeline test, plan in log 2026-12-03 |
