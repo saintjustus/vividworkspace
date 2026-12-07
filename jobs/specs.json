@@ -5,6 +5,6 @@
   "BFSNE27": { "width": 3456, "height": 1920, "fps": 30, "note": "per screen (5 screens); bumpers 3-5 s" },
   "BFSNE27FX": { "width": 3840, "height": 2160, "fps": 30, "note": "NE27 LED 16:9 motion-system examples (clients/BFS/NE27_LED_PLAN.md group A); frames 1920x1080 at 2x" },
   "BFSNE27HALL": { "width": 12096, "height": 3072, "fps": 30, "note": "Caesars Forum hallway LED wall, full raster (corner x 7296); full-canvas frames 4032x1024 at 3x; per-face frames West 3648x1536 / South 2400x1536 render with --size 7296x3072 / 4800x3072" },
-  "BFSNE27CYL": { "width": 3840, "height": 1080, "fps": 30, "note": "Expo LED cylinder, PLACEHOLDER size until the booth producer confirms; frames 1920x540 at 2x; seamless wrap" },
-  "BFSNE27RING": { "width": 3840, "height": 320, "fps": 30, "note": "Expo header ring, PLACEHOLDER size until the booth producer confirms; frames 1920x160 at 2x; seamless wrap" }
+  "BFSNE27CYL": { "width": 4606, "height": 1728, "fps": 30, "note": "Ground-supported expo LED cylinder, size confirmed 2026-12-07; seamless wrap. v001 frames were built at the old 3840x1080 placeholder (1920x540 at 2x) and need rebuilding at the new aspect" },
+  "BFSNE27RING": { "width": 10752, "height": 384, "fps": 30, "note": "Flown Halo (formerly called the ring), size confirmed 2026-12-07; seamless wrap. v001 was built at the old 3840x320 placeholder (1920x160 at 2x)" }
 }
