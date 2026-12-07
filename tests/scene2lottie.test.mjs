@@ -118,6 +118,17 @@ test("text becomes glyph outlines (no fonts needed)", () => {
   assert.ok(Math.min(...xs) > 20 && Math.max(...xs) < 100, "centred in the 120 px box");
 });
 
+test("centred letter-spaced text: the spacing after the last glyph doesn't shift the line", () => {
+  const mk = (pct) => ({ id: "6:2", name: "Tier", type: "TEXT", depth: 1, parent: "1:1", m: [1, 0, 0, 0, 1, 0], w: 300, h: 24, o: 1, fills: [{ type: "SOLID", c: [1, 1, 1, 1] }],
+    text: { chars: "II", family: "Inter", style: "Semi Bold", size: 20, alignH: "CENTER", alignV: "TOP", lineHeight: { unit: "AUTO" }, letterSpacing: { unit: "PERCENT", value: pct }, textCase: "ORIGINAL", autoResize: "HEIGHT" } });
+  const centre = (pct) => {
+    const xs = convert(scene([mk(pct)])).lottie.layers.find((x) => x.nm === "Tier").shapes[0].it.filter((i) => i.ty === "sh").flatMap((g) => g.ks.k.v.map((p) => p[0]));
+    return (Math.min(...xs) + Math.max(...xs)) / 2;
+  };
+  // Two identical glyphs: the ink stays centred on the box whatever the tracking.
+  assert.ok(Math.abs(centre(0) - 150) < 0.5 && Math.abs(centre(40) - 150) < 0.5, `${centre(0)} ${centre(40)}`);
+});
+
 test("unsupported things are hard errors, all listed", () => {
   const bad = [
     { id: "7:1", name: "Glassy", type: "RECTANGLE", depth: 1, parent: "1:1", m: [1, 0, 0, 0, 1, 0], w: 10, h: 10, o: 1, fills: [{ type: "GRADIENT_ANGULAR", tf: [1, 0, 0, 0, 1, 0], stops: [] }],

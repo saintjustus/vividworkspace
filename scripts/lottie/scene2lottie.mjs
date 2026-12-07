@@ -684,7 +684,9 @@ export function convert(scene, opts = {}) {
     trimmed.forEach(([a, b], li) => {
       const line = chars.slice(a, b);
       const run = font.layout(line);
-      const w = run.positions.reduce((s, p) => s + p.xAdvance * scale + ls, 0);
+      // Figma aligns a line by its glyphs: the letter spacing after the last glyph doesn't count
+      // (checked against Figma's render, BFSNE27HALL S14: centred 20% tracking sat ls/2 too far left).
+      const w = run.positions.reduce((s, p) => s + p.xAdvance * scale + ls, 0) - (run.positions.length ? ls : 0);
       let x = t.alignH === "CENTER" ? (n.w - w) / 2 : t.alignH === "RIGHT" ? n.w - w : 0;
       if (t.alignH === "JUSTIFIED" && trimmed.length > 1) notes.push(`${n.name}: justified text drawn left-aligned`);
       const lineTop = top + li * lh;
