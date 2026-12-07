@@ -471,7 +471,27 @@ export function convert(scene, opts = {}) {
   function precompKs(n, mult) {
     const P = nodeCentre(n);
     if ((tk(n, "SCALE_XY") || tk(n, "SCALE_X") || tk(n, "SCALE_Y") || tk(n, "SCALE")) && Math.abs(n.m[3]) > 1e-6) err(n, "scale keyframes on a rotated layer that needs a precomp aren't supported");
-    return { o: opacityProp(n, mult), r: rotationProp(n, 0), p: positionProp(n, P), a: st([P[0], P[1], 0]), s: scaleProp(n, 1, 1) };
+    return { o: opacityProp(n, mult), r: rotationProp(n, 0), p: maskPivotPosition(n, P) || positionProp(n, P), a: st([P[0], P[1], 0]), s: scaleProp(n, 1, 1) };
+  }
+  // Figma scales a group about the centre of its current bounds, and a masked group's bounds are its mask's.
+  // When that mask's size or position animates, the pivot moves: keep the anchor static and move the position
+  // instead (sampled per frame): p = T + P0 + (c(t) - P0)(1 - s(t)), c(t) the mask's centre at time t.
+  function maskPivotPosition(n, P) {
+    const scaleXY = tk(n, "SCALE_XY") || tk(n, "SCALE");
+    if (n.type !== "GROUP" || !(scaleXY || tk(n, "SCALE_X") || tk(n, "SCALE_Y"))) return null;
+    const mask = (kids.get(n.id) || []).find((c) => c.isMask);
+    if (!mask || !["WIDTH", "HEIGHT", "TRANSLATION_X", "TRANSLATION_Y", "TRANSLATION_XY"].some((f) => tk(mask, f))) return null;
+    if (Math.abs(mask.m[1]) > 1e-6 || Math.abs(mask.m[3]) > 1e-6 || Math.abs(n.m[1]) > 1e-6 || Math.abs(n.m[3]) > 1e-6) { err(n, "scale on a group whose rotated mask animates isn't supported"); return null; }
+    if (tk(n, "TRANSLATION_XY") || tk(mask, "TRANSLATION_XY")) { err(n, "scale on a group with a moving mask and TRANSLATION_XY isn't supported"); return null; }
+    const axis = (k) => {
+      const sIn = scaleXY ? { track: scaleXY, base: { x: 1, y: 1 } } : { track: tk(n, k ? "SCALE_Y" : "SCALE_X"), base: 1 };
+      const pickS = (v) => (scaleXY ? vec(v)[k ? "y" : "x"] : v);
+      const inputs = [{ track: tk(n, k ? "TRANSLATION_Y" : "TRANSLATION_X"), base: 0 }, sIn,
+        { track: tk(mask, k ? "HEIGHT" : "WIDTH"), base: k ? mask.h : mask.w }, { track: tk(mask, k ? "TRANSLATION_Y" : "TRANSLATION_X"), base: 0 }];
+      const origin = k ? mask.m[5] : mask.m[2], scaleM = k ? mask.m[4] : mask.m[0];
+      return prop(inputs, (t, s, size, mt) => [r4(t + P[k] + (origin + mt + (scaleM * size) / 2 - P[k]) * (1 - pickS(s)))], { affine: false, where: n.name });
+    };
+    return { s: true, x: axis(0), y: axis(1) };
   }
   const identityKs = () => ({ o: st(100), r: st(0), p: st([0, 0, 0]), a: st([0, 0, 0]), s: st([100, 100, 100]) });
 

@@ -62,6 +62,23 @@ test("clipping frame becomes a masked precomp in shot space", () => {
   assert.ok(inner.slice(0, -1).every((l) => l.parent === nul.ind));
 });
 
+test("scaled group with an animated mask: the pivot follows the mask's current centre", () => {
+  const lin = ease("LINEAR", [0, 0, 1, 1]);
+  const g = { id: "8:1", name: "Card", type: "GROUP", depth: 1, parent: "1:1", m: [1, 0, 100, 0, 1, 0], w: 200, h: 100, o: 1,
+    tracks: { SCALE_XY: [[0, "VECTOR", { x: 0.5, y: 0.5 }, lin], [1, "VECTOR", { x: 1, y: 1 }, lin]] } };
+  const mk = { id: "8:2", name: "Card_Mask", type: "RECTANGLE", depth: 2, parent: "8:1", m: [1, 0, 100, 0, 1, 0], w: 200, h: 100, o: 1,
+    isMask: true, maskType: "ALPHA", fills: [{ type: "SOLID", c: [1, 1, 1, 1] }], r: 0, tracks: { WIDTH: [[0, "FLOAT", 0, lin], [1, "FLOAT", 200, lin]] } };
+  const fill = { id: "8:3", name: "Card_Fill", type: "RECTANGLE", depth: 2, parent: "8:1", m: [1, 0, 100, 0, 1, 0], w: 200, h: 100, o: 1,
+    fills: [{ type: "SOLID", c: [0, 0, 1, 1] }], r: 0 };
+  const { lottie } = convert(scene([g, mk, fill]));
+  const pre = lottie.layers.find((x) => x.nm === "Card");
+  const at = (prop, f) => prop.k.find((k) => Math.abs(k.t - f) < 1e-6).s[0];
+  // t = 0.5 s (frame 15): s = 0.75, mask width 100 -> centre x 150; static centre 200 -> 200 + (150 - 200) * 0.25
+  assert.ok(Math.abs(at(pre.ks.p.x, 15) - 187.5) < 1e-3);
+  assert.ok(Math.abs(at(pre.ks.p.y, 15) - 50) < 1e-3); // height doesn't move: centre y stays 50
+  assert.ok(Math.abs(at(pre.ks.p.x, 30) - 200) < 1e-3); // full size, full scale: back to the static pose
+});
+
 test("a one-keyframe track is a constant, not an animated property", () => {
   const r = { id: "9:1", name: "One", type: "RECTANGLE", depth: 1, parent: "1:1", m: [1, 0, 100, 0, 1, 200], w: 40, h: 20, o: 1,
     fills: [{ type: "SOLID", c: [1, 1, 1, 1] }], r: 0, tracks: { TRANSLATION_Y: [[2.75, "FLOAT", 0, { type: "LINEAR", bezier: [0, 0, 1, 1] }]] } };
