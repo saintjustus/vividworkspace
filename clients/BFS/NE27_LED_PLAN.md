@@ -74,7 +74,7 @@ Production notes:
 | `BFSNE27FX` | 16:9 motion-system examples (task group A) | 3840×2160, 30 fps | 1920×1080 | 2× |
 | `BFSNE27HALL` | Hallway wall | 12096×3072, 30 fps | full canvas 4032×1024; per-face frames West 3648×1536, South 2400×1536 | 3× full; 2× per face (`--size`) |
 | `BFSNE27CYL` | Cylinder | 3840×1080 (placeholder) | 1920×540 | 2× |
-| `BFSNE27RING` | Header ring | TBD | TBD | |
+| `BFSNE27RING` | Header ring | 3840×320 (placeholder) | 1920×160 | 2× |
 
 `BFSNE27` stays the ballroom bumpers job. Figma's `export_video` (the V3 reference) caps at 4096 px a side, which is why the hallway is built at a fraction.
 
@@ -137,19 +137,19 @@ These are the building blocks for every later scene, so they go first.
 - [x] C2.2 State zoom example 2: as C2.1, different state and composition (e.g. one side map, other side zoomed, trading places)
 
 ### D. Header ring (`BFSNE27RING`)
-- [ ] D1 Sliding / spinning logo + slogan example from the booth render layout
+- [x] D1 Sliding / spinning logo + slogan example from the booth render layout
 
 ### E. Ideation, text only
-Layout and animation ideas per theme, written for the assets we expect.
-- [ ] E1 Cylinder: Advanced Manufacturing (MORE PRECISION. LESS WORK ON SITE.)
-- [ ] E2 Cylinder: Design & Estimating (SOLVE IT ON PAPER. NOT ON THE JOBSITE.)
-- [ ] E3 Cylinder: Delivery & Installed Services (WE BRING MORE OF THE JOB TOGETHER.)
-- [ ] E4 Cylinder: People & Expertise (EXPERTISE BEYOND THE PRODUCT.)
-- [ ] E5 Cylinder: Digital Solutions (MORE CONTROL OVER EVERY JOB.; myBLDR, Digs, Paradigm Vendo)
-- [ ] E6 Hallway: Evolving Capabilities, per face, in and out of the sponsor logos
-- [ ] E7 Hallway: Builder Audiences, per face
-- [ ] E8 Hallway: Breadth of Offering, per face
-- [ ] E9 Hallway: National Scale & Local Expertise, per face
+Layout and animation ideas per theme, written for the assets we expect. Written up in `clients/BFS/NE27_IDEATION.md`.
+- [x] E1 Cylinder: Advanced Manufacturing (MORE PRECISION. LESS WORK ON SITE.)
+- [x] E2 Cylinder: Design & Estimating (SOLVE IT ON PAPER. NOT ON THE JOBSITE.)
+- [x] E3 Cylinder: Delivery & Installed Services (WE BRING MORE OF THE JOB TOGETHER.)
+- [x] E4 Cylinder: People & Expertise (EXPERTISE BEYOND THE PRODUCT.)
+- [x] E5 Cylinder: Digital Solutions (MORE CONTROL OVER EVERY JOB.; myBLDR, Digs, Paradigm Vendo)
+- [x] E6 Hallway: Evolving Capabilities, per face, in and out of the sponsor logos
+- [x] E7 Hallway: Builder Audiences, per face
+- [x] E8 Hallway: Breadth of Offering, per face
+- [x] E9 Hallway: National Scale & Local Expertise, per face
 
 ### F. Review round 1
 - [ ] F1 Internal look, then send A–E to the client
@@ -175,12 +175,15 @@ All frames are owned `[A]`, pass preflight v2 (READY, 0 BLOCK, 0 WARN) and are *
 | NE27 Motion Kit (40:2) | S01–S03 header + text box expand / border move / exit (42:60, 43:2, 43:112); S04–S06 photo box (44:2, 44:132, 44:246); S07–S09 lines subtle / network / zoom-through (45:2, 45:148, 45:302) | 1920×1080 → 3840×2160 |
 | NE27 Hallway (40:3) | S01–S04 West layouts (47:2, 47:76, 47:160, 47:251); S05–S08 South layouts (48:2, 48:75, 48:153, 48:219); S09–S11 West transitions (49:2, 49:132, 49:249); S12–S14 South transitions (50:2, 50:119, 50:162); S15–S16 full-canvas transitions (51:2, 51:146); S17–S21 theme intros, West face (52:2, 52:287, 52:484, 53:2, 53:216) | West 3648×1536, South 2400×1536 (2×); full 4032×1024 (3×) |
 | NE27 Booth (40:4) | S01 map scene, 8 s seamless loop (56:2); S02 state zoom Florida, both halves (59:2); S03 state zoom Georgia, halves trade places (59:213) | 1920×540 → 3840×1080 |
+| NE27 Booth (40:4), ring | S01 logo spin, 7 s seamless loop (69:2): the light logo + slogan unit slides one step, then a Builder Blue panel wipes across and the reversed version slides a step, then it wipes back out | 1920×160 → 3840×320 |
 
 How they're built:
 - **Brother 1816 type** is drawn as vector outlines with `scripts/bfs/glyphsvg.mjs` and uploaded as a type kit on the NE27 Motion Kit page (x = −1800 column). No weight has a capital **K** or **X**, and Bold has no **V**, so copy was picked to fit. Two headlines (NATIONAL RESOURCES. LOCAL EXPERTISE. and THANK YOU TO OUR SPONSORS) and all stat numbers and labels use **Montserrat** as a stand-in; those layers end in `_STANDIN`. The cylinder zooms use Florida and Georgia because TEXAS needs an X.
 - **Placeholders:** `VID_*` / `IMG_*` gradient boxes with labels; stats `00`, `000+`, `00%`; sponsor cards `IMG_Sponsor_<Tier>_<n>`. The U.S. map and the FL/GA shapes are hand-traced and approximate (task 0.7).
 - **Guides:** each hallway and cylinder frame has a hidden, locked `GUIDES (hidden, do not export)` group (dead zones with a 20 px build margin, corner, bottom safe zone, halves, quadrants, seam). Turn it on to check a layout.
 - **Seam:** the map scene repeats every 960 px (three copies drifting −960 px over 8 s), so it loops and wraps with no step; the zooms keep everything inside each half.
+- **One Dot** is a square everywhere (brand rule). The first builds used circles; all 27 were swapped for squares with their keyframes kept, and the frames re-passed preflight.
+- **Ring seam:** the ring unit is 960 px wide (four copies moving −1920 px over 7 s), so it wraps. The blue panel wipe enters and leaves at a fixed edge, which reads as a start point on a closed ring; fine for review, to revisit once the ring size is known (Q2).
 - Preview MP4s and contact sheets are on Isaiah's PC (`R:\MotionPipeline\renders\NE27_previews`).
 
 ---
