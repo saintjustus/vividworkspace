@@ -30,11 +30,16 @@ Names follow RULES.md: `<JOB>_S##_<ShortName>_v###`, below written `<stem>`. Fol
      `v3/<stem>.v3/report.json` and `contact.png` (Figma | Lottie | difference x4).
    - Stage 4: `scripts/render.mjs` renders `renders/<stem>_<W>x<H>_<fps>p_P4444.mov` (ProRes 4444 with alpha,
      vectors drawn at full master resolution) and `renders/<stem>_1080p_h264.mp4` (fitted inside 1920x1080,
-     aspect kept, even dimensions).
+     aspect kept, even dimensions). The review copy carries the Vivid watermark (`scripts/watermark.mjs`:
+     the V mark tiled at low opacity, plus a corner lockup naming the shot and version; frames wider than 3:1
+     get a one-line lockup). The master stays clean. Logos: `~/MotionPipeline/watermark/` ("Vivid Cut out.png",
+     "Vivid White.png", from the Drive folder "Watermark Logos"; media, never in git). Check the look with
+     `node scripts/watermark.mjs <master.mov> --still <seconds> --out look.png`.
    - V4: `scripts/v4check.mjs` (the VALIDATION.md ffprobe command, plus the file name). ffmpeg 6+ reports
      every ProRes 4444 stream as `yuva444p12le`, so 10le or 12le passes.
    - V5 (only with `--deliver`): `scripts/deliver.mjs` runs PIPELINE.md stage 5: rclone copy, rclone check
-     (0 differences), archive earlier versions to `_archive`, `rclone about`. Prints the Drive link built
+     (0 differences; the master and, when it sits next to it, the watermarked review copy), archive earlier
+     versions to `_archive`, `rclone about`. Prints the Drive link built
      from the file ID (never `rclone link`). Frame.io isn't automated yet.
    - `--log` writes one ctx `update` (or an `issue` if a gate fails) with every gate result.
 

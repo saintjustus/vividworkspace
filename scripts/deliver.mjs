@@ -4,7 +4,8 @@
 //   node scripts/deliver.mjs <master.mov> [--remote vivid-drive:VividWorkspace_Delivery] [--dry-run]
 //
 // Follows docs/PIPELINE.md stage 5 exactly:
-//   1. rclone copy <master> <remote>/<JOB>/              (copy, never move: the local master stays)
+//   1. rclone copy <master> <remote>/<JOB>/              (copy, never move: the local master stays),
+//      plus the watermarked review copy <JOB_S##_Name_v###>_1080p_h264.mp4 when it sits next to the master
 //   2. rclone check <dir> <remote>/<JOB>/ --one-way --include <name>   -> must report 0 differences
 //   3. Archive: earlier versions of the same shot at the top of the job folder move to <JOB>/_archive/
 //      (inside Drive, no re-upload; dry run first). Only after 1-2 pass, so the current version is never missing.
@@ -13,6 +14,7 @@
 // `rclone link` (that makes a file public) and never touches rclone's config or token.
 // Frame.io upload isn't automated yet (no project link in PROJECT.md); the report says so.
 import { spawnSync } from "node:child_process";
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { MASTER_NAME } from "./v4check.mjs";
@@ -34,20 +36,32 @@ export function deliver(master, { remote = DEFAULT_REMOTE, dryRun = false, log =
   const jobRemote = `${remote}/${job}/`;
   const report = { gate: "V5", master: name, job, remote: jobRemote, dryRun };
 
-  log(`copy -> ${jobRemote}`);
-  rclone(["copy", master, jobRemote, ...(dryRun ? ["--dry-run"] : [])]);
+  // The watermarked review copy travels with the master when it sits next to it.
+  const reviewName = `${job}_S${shot}_${short}_v${ver}_1080p_h264.mp4`;
+  const review = path.join(path.dirname(master), reviewName);
+  const files = [master, ...(fs.existsSync(review) ? [review] : [])];
+  for (const f of files) {
+    log(`copy ${path.basename(f)} -> ${jobRemote}`);
+    rclone(["copy", f, jobRemote, ...(dryRun ? ["--dry-run"] : [])]);
+  }
   if (dryRun) { report.verdict = "DRY RUN"; return report; }
 
-  const chk = rclone(["check", path.dirname(master), jobRemote, "--one-way", "--include", name], { allowFail: true });
-  const out = (chk.stderr || "") + (chk.stdout || "");
-  const diff = /(\d+) differences found/.exec(out);
-  report.check = { exit: chk.status, differences: diff ? +diff[1] : null, summary: out.trim().split(/\r?\n/).filter((l) => /differences|matching|ERROR/.test(l)).join(" | ") };
-  if (chk.status !== 0 || (diff && +diff[1] !== 0)) { report.verdict = "FAIL"; return report; }
+  for (const f of files) {
+    const n = path.basename(f);
+    const chk = rclone(["check", path.dirname(f), jobRemote, "--one-way", "--include", n], { allowFail: true });
+    const out = (chk.stderr || "") + (chk.stdout || "");
+    const diff = /(\d+) differences found/.exec(out);
+    const c = { exit: chk.status, differences: diff ? +diff[1] : null, summary: out.trim().split(/\r?\n/).filter((l) => /differences|matching|ERROR/.test(l)).join(" | ") };
+    if (f === master) report.check = c; else report.reviewCheck = c;
+    if (chk.status !== 0 || (diff && +diff[1] !== 0)) { report.verdict = "FAIL"; return report; }
+  }
 
-  const ls = JSON.parse(rclone(["lsjson", jobRemote, "--files-only", "--no-mimetype", "--include", "/" + name]).stdout);
+  const ls = JSON.parse(rclone(["lsjson", jobRemote, "--files-only", "--no-mimetype", "--include", "/" + name, "--include", "/" + reviewName]).stdout);
+  const link = (n) => { const e = ls.find((x) => x.Name === n); return e && e.ID ? `https://drive.google.com/file/d/${e.ID}/view` : null; };
   const entry = ls.find((e) => e.Name === name);
-  report.link = entry && entry.ID ? `https://drive.google.com/file/d/${entry.ID}/view` : null;
+  report.link = link(name);
   report.size = entry ? entry.Size : null;
+  report.review = files.length > 1 ? { name: reviewName, link: link(reviewName) } : "no review copy next to the master";
 
   // Archive earlier versions of this shot (any file kind), only those at the top of the job folder.
   const top = JSON.parse(rclone(["lsjson", jobRemote, "--files-only", "--no-mimetype"]).stdout);
