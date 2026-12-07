@@ -48,11 +48,26 @@ test("clipping frame becomes a masked precomp in shot space", () => {
   const { lottie } = convert(scene([row, child]));
   const pre = lottie.layers.find((x) => x.nm === "Row");
   assert.equal(pre.ty, 0); assert.equal(pre.hasMask, true);
-  assert.deepEqual(pre.ks.a.k, [550, 550, 0]); assert.deepEqual(pre.ks.p.x.k, 550);
+  // precomps are padded on every side (lottie-web clips a precomp to its size): anchor and mask move by PAD,
+  // and the layers inside are parented to an offset null at (PAD, PAD)
+  const PAD = (pre.w - lottie.w) / 2;
+  assert.ok(PAD > 0); assert.equal(pre.h - lottie.h, 2 * PAD);
+  assert.deepEqual(pre.ks.a.k, [550 + PAD, 550 + PAD, 0]); assert.deepEqual(pre.ks.p.x.k, 550);
   const v = pre.masksProperties[0].pt.k.v;
-  assert.deepEqual(v[0], [400, 500]); assert.deepEqual(v[4], [700, 600]);
+  assert.deepEqual(v[0], [400 + PAD, 500 + PAD]); assert.deepEqual(v[4], [700 + PAD, 600 + PAD]);
   const inner = lottie.assets.find((a) => a.id === pre.refId).layers;
   assert.equal(inner[0].nm, "Chip"); assert.equal(inner[0].ks.o.k, 50);
+  const nul = inner[inner.length - 1];
+  assert.equal(nul.ty, 3); assert.deepEqual(nul.ks.p.k, [PAD, PAD, 0]);
+  assert.ok(inner.slice(0, -1).every((l) => l.parent === nul.ind));
+});
+
+test("a one-keyframe track is a constant, not an animated property", () => {
+  const r = { id: "9:1", name: "One", type: "RECTANGLE", depth: 1, parent: "1:1", m: [1, 0, 100, 0, 1, 200], w: 40, h: 20, o: 1,
+    fills: [{ type: "SOLID", c: [1, 1, 1, 1] }], r: 0, tracks: { TRANSLATION_Y: [[2.75, "FLOAT", 0, { type: "LINEAR", bezier: [0, 0, 1, 1] }]] } };
+  const { lottie } = convert(scene([r]));
+  const l = lottie.layers.find((x) => x.nm === "One");
+  assert.equal(l.ks.p.y.a, 0); assert.equal(l.ks.p.y.k, 210);
 });
 
 test("flattened group multiplies opacity; inside stroke is inset", () => {

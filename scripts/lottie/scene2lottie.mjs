@@ -326,6 +326,8 @@ export function convert(scene, opts = {}) {
         }
         return kf;
       });
+      // A one-keyframe track is a constant: an animated property with a single keyframe draws nothing in lottie-web.
+      if (k.length === 1) return st(k[0].s.length === 1 ? k[0].s[0] : k[0].s);
       return { a: 1, k };
     }
     const t0 = Math.min(...act.map((i) => i.track[0][0])), t1 = Math.max(...act.map((i) => i.track[i.track.length - 1][0]));
@@ -475,10 +477,16 @@ export function convert(scene, opts = {}) {
 
   // ----- layers -----
   const shapeLayer = (nm, ks, shapes) => ({ ddd: 0, ind: 0, ty: 4, nm, sr: 1, ao: 0, bm: 0, ip: 0, op, st: 0, ks, shapes });
+  // lottie-web clips a precomp to its w x h, so a frame-sized precomp would cut off content that starts outside
+  // the frame and is moved into view (a panning group). Precomps get PAD on every side: their layers are
+  // parented to an offset null (added after numbering, below) and the anchor moves by PAD to match.
+  const PAD = 2 * Math.max(W, H);
   function precomp(nm, layers, ks) {
     const id = "comp_" + ++compCounter;
-    assets.push({ id, nm, fr: fps, layers });
-    return { ddd: 0, ind: 0, ty: 0, nm, refId: id, sr: 1, ao: 0, bm: 0, ip: 0, op, st: 0, w: W, h: H, ks };
+    assets.push({ id, nm, fr: fps, layers, padded: true });
+    if (!ks.a || ks.a.a) throw new Error(`${nm}: precomp anchor must be static`);
+    const a = [ks.a.k[0] + PAD, ks.a.k[1] + PAD, 0];
+    return { ddd: 0, ind: 0, ty: 0, nm, refId: id, sr: 1, ao: 0, bm: 0, ip: 0, op, st: 0, w: W + 2 * PAD, h: H + 2 * PAD, ks: { ...ks, a: st(a) } };
   }
   const groupTr = (o = {}) => ({ ty: "tr", p: st(o.p || [0, 0]), a: st([0, 0]), s: st(o.s || [100, 100]), r: st(o.r || 0), o: st(100), sk: st(0), sa: st(0) });
   const group = (nm, items, tr) => ({ ty: "gr", nm, it: [...items, groupTr(tr)] });
@@ -923,7 +931,7 @@ export function convert(scene, opts = {}) {
       if (n.clip) {
         const geo = boxGeometry({ ...n, tracks: {} });
         L.hasMask = true;
-        L.masksProperties = [{ inv: false, mode: "a", nm: "Clip", pt: st(transformShape(geo.static[0], n.m)), o: st(100), x: st(0) }];
+        L.masksProperties = [{ inv: false, mode: "a", nm: "Clip", pt: st(transformShape(geo.static[0], [n.m[0], n.m[1], n.m[2] + PAD, n.m[3], n.m[4], n.m[5] + PAD])), o: st(100), x: st(0) }];
       }
     } else {
       const parts = leafParts(content);
@@ -1034,7 +1042,15 @@ export function convert(scene, opts = {}) {
   }
   const number = (ls) => ls.forEach((l, i) => { l.ind = i + 1; });
   number(layers);
-  for (const a of assets) if (a.layers) number(a.layers);
+  for (const a of assets) if (a.layers) {
+    number(a.layers);
+    if (!a.padded) continue;
+    delete a.padded;
+    const ind = a.layers.length + 1;
+    for (const l of a.layers) l.parent = ind;
+    a.layers.push({ ddd: 0, ind, ty: 3, nm: "Precomp offset", sr: 1, ao: 0, bm: 0, ip: 0, op, st: 0,
+      ks: { o: st(100), r: st(0), p: st([PAD, PAD, 0]), a: st([0, 0, 0]), s: st([100, 100, 100]) } });
+  }
   const lottie = {
     v: "5.7.4", fr: fps, ip: 0, op, w: W, h: H, nm: scene.frame.name, ddd: 0,
     meta: { g: VERSION, a: "vividworkspace", d: `figma ${scene.file || "?"} node ${scene.frame.id}` },
