@@ -1,0 +1,196 @@
+# BFS NE27: LED content plan (hallway wall, expo cylinder, header ring)
+
+Draft, 6 Dec 2026. Anything marked **proposed** needs a human OK before it's in force.
+
+Sources: `NE 2027_LED Creative Brief for Ian.docx` (client brief), `Overall Context.docx` (our design directions and task list), `Caesars Forum LED Wall Technical Pricing 2021.pdf` (Encore spec), `BFS_Lobby_Full_v01.mp4` (last year's hallway loop, 640×162 proxy, 3:49), `BFS Screens - 2 LED cirlces, 4 portrait screens.png` (booth render). Brand rules: `clients/BFS/` (YES_NO, BRAND, brand_tokens.json) and the brand guide `68850-26-BFS-BFHYB_Branding_Update-V6.pdf` plus `BFHYB Branding Basic - V1.pdf` in the Drive library (`01_brand_identity/brand_guide/`).
+
+Event: 2027 BFS National Event, Caesars Forum, Las Vegas, **11–14 Jan 2027** (Mon–Thu).
+
+---
+
+## 1. The three displays
+
+### 1a. Hallway LED wall (Forum pre-function, managed by Encore)
+| Item | Value |
+|---|---|
+| Full raster | **12096 × 3072**, one hard 90° corner at **x = 7296** |
+| West face | 7296 × 3072 (62'4" × 26'2", 2.5 mm pitch) |
+| South face | 4800 × 3072 (39'4" × 26'2") |
+| Door dead zones | **TBD from Encore.** Measured from last year's loop (±20 px): West ≈ x 3515–4765, South ≈ x 9490–10775 (South-local 2194–3479), both y ≈ 2240–3072 (bottom ~830 px). Encore's "4K window centred over each door" option confirms they sit centred under the content areas |
+| Playback | Resolume Arena. Preferred codec **DXV3** (alpha optional); MOV/MP4/WMV accepted |
+| Content deadline | **10 business days before the event**: about **Thu 24 Dec 2026** if 25 Dec and 1 Jan count as holidays. Confirm with Encore (and whether the wall runs before 11 Jan) |
+| Content | 5 themes rotating every 10–30 s, **5 min unique loop**, 30 fps |
+| Rules | Each face works on its own; crossing the corner is optional. **No repetitive diagonal cross-swipes** (last year). Build each theme as its own sequence until told to combine |
+
+Production notes:
+- A full-raster frame (37.2 MP) is larger than H.264 and HEVC level limits allow, so a full-raster MP4 isn't a safe delivery. Plan on **DXV3** (Resolume's free encoder, Alley) from our ProRes master, or ask Encore what they want instead.
+- Encore's fee covers up to 3 files per event; extra files cost more. Deliver **one full-raster loop file** (Encore "Option 1") rather than per-theme files.
+- A 5-min 12096×3072 ProRes 4444 master is roughly 50–60 GB. Render to a drive with room for it, not C:.
+
+### 1b. Expo cylinder ("Mission Control", 360°, ground-supported)
+| Item | Value |
+|---|---|
+| Resolution | **TBD.** Placeholder **3840 × 1080** (double-wide) |
+| Duration | 5 min total; section timings TBD (examples first) |
+| Rules | Seamless wrap (content may cross x = 0/3840). Nobody sees all of it at once, so make content **two-sided / loosely mirrored**. **Bottom safe zone**: keep text boxes and key content out of the lowest ~15 %. **No large white fields** (blinding); brand colours, mostly Dark Navy / Builder Blue backgrounds. Flanked by 4 portrait screens (no content from us), so some looks split into **4 quadrants** |
+| Anchor | U.S. map: zoom into a market, reveal footage + stats in info windows, go full-screen with a bold headline, return to the map. Vary composition and scale |
+
+### 1c. Expo header ring (hanging LED circle above the booth)
+| Item | Value |
+|---|---|
+| Resolution | **TBD** (layout from the booth render). Same seam rules as the cylinder |
+| Duration | 5 min |
+| Content | Logos and slogans, mostly slow, with eye-catching swipes, slides and spins. White or off-white (Limestone) backgrounds are allowed here |
+
+---
+
+## 2. Design direction (applies to everything)
+- **Moving through a network** (Ancestry "family connections", Framework Films "Frame by Frame"): a tracing marker or bright dot leads the camera along growing lines and nodes, so separate images read as one journey. Ties to the brand's Digital Blue rules, nodes and One Dot.
+- **Hulu-style box borders** (vimeo.com/529413459) on brand text boxes: borders draw on, chase, and lead the exit. One system used from big headers down to small "chat-bubble" info boxes.
+- **Faux 3D from 2D**: push in/out through photos and boxes, layers scale at different rates (parallax), fade as they near the viewer, layer blur for depth.
+- **IBM Grid UI / 2x Grid / Color** as the speed, easing and assembly reference; blueprint and wireframe grids that assemble and expand.
+- **BFS standing rules** (YES_NO.md): grand but calm motion, nothing vanishes abruptly, no fast wipes, shapes/lines/type rather than line-drawing illustrations, never upscale a photo, a cut-out only breaks out of its own card, line 2 of a headline ~1.4× line 1.
+
+### How this maps to our Figma → Lottie pipeline (FIGMA_EFFECTS.md)
+| Need | Lottie-safe way to build it |
+|---|---|
+| Border draw-on / chase | Trim path on strokes (safe) |
+| Boxes expanding from nothing | Size keyframes on rectangles (safe) or scale |
+| Faux 3D, parallax, depth | Scale + position + opacity, static or animated layer blur (all safe) |
+| Network lines and tracing dot | Trim path on vector paths; dot moved by position keys |
+| U.S. map | Flattened public-domain state outlines as vectors; highlight by fill colour animation (safe) |
+| **Counting statistics** | Animated text content is **BLOCK**. Use an odometer: a masked strip of digits that slides (position), or one text layer per value crossfaded |
+| **Video windows** | Video fills are **BLOCK**. Placeholders are image or flat fills named `VID_<Content>`; real footage is composited later (decision D2) |
+| Background blur, glass, noise, inner shadow, animated gradients | BLOCK: avoid, or bake per FIGMA_EFFECTS.md |
+| Brother 1816 type | Vector outlines from `brother1816_glyphs.json` until the OTFs are installed on both machines |
+
+---
+
+## 3. Proposed setup (Phase 0)
+
+### Job codes and specs (proposed; specs go in `jobs/specs.json`)
+| Job code | What | Master spec | Figma build size | Render scale |
+|---|---|---|---|---|
+| `BFSNE27FX` | 16:9 motion-system examples (task group A) | 3840×2160, 30 fps | 1920×1080 | 2× |
+| `BFSNE27HALL` | Hallway wall | 12096×3072, 30 fps | full canvas 4032×1024; per-face frames West 3648×1536, South 2400×1536 | 3× full; 2× per face (`--size`) |
+| `BFSNE27CYL` | Cylinder | 3840×1080 (placeholder) | 1920×540 | 2× |
+| `BFSNE27RING` | Header ring | TBD | TBD | |
+
+`BFSNE27` stays the ballroom bumpers job. Figma's `export_video` (the V3 reference) caps at 4096 px a side, which is why the hallway is built at a fraction.
+
+### Guides (hidden, locked layers inside each frame: preflight and the exporter skip hidden layers)
+- `GUIDE_DeadZone_W`, `GUIDE_DeadZone_S`: the door rectangles above, plus a 40 px margin. Positions held in one place (a Figma variable or one documented table here) so they can move when Encore confirms, and layouts are built to reflow around them.
+  - Full canvas at 1/3: West x 1172–1588, South x 3163–3592, y 747–1024.
+  - West frame at 1/2: x 1758–2383, y 1120–1536. South frame at 1/2: x 1097–1740, y 1120–1536.
+- `GUIDE_Corner` at full-canvas x 2432 (1/3 of 7296).
+- Cylinder: `GUIDE_BottomSafe` (lowest 15 %), `GUIDE_Halves` (x 960 at build size), `GUIDE_Quadrants`, `GUIDE_Seam`.
+
+### Seam wrap (cylinder, ring)
+Anything that crosses the seam gets a twin offset by the frame width (`<Name>_Wrap`), animated identically. **Proposed new check** `scripts/seamcheck.mjs`: compare the first and last pixel columns of every frame of a render and fail on a visible step.
+
+---
+
+## 4. Task list
+
+Tasks carry no owners or dates; whoever picks one up claims its Figma frame (RULES.md §1). Each motion clip is one top-level Figma frame named `[TAG] S##_ShortName`. Example clips are reviewed as Figma `export_video` MP4 previews; only approved finals go through the full pipeline (V2, export, V3, master render, V4, V5).
+
+### Phase 0: Setup
+- [x] 0.1 Ack the pending peer entries this job depends on (export/delivery point decision; per-client context proposal; master naming/specs proposal)
+- [ ] 0.2 Agree job codes and specs (D1)
+- [ ] 0.3 Add the job rows to PROJECT.md's job table and the specs to `jobs/specs.json`; log an `update`
+- [ ] 0.4 Figma: create pages `NE27 Motion Kit`, `NE27 Hallway`, `NE27 Booth` in the Vivid Team Design Space
+- [ ] 0.5 Build guide layers (dead zones, corner, bottom safe zone, halves, quadrants, seam)
+- [ ] 0.6 Pull from the Drive library: brand guide PDFs, logos (horizontal/vertical/mark, colour and reversed), card photos, `03_assets/references/ne27_convention_booth/` (booth layout, **2160×2160 cylinder motion example**)
+- [ ] 0.7 U.S. state outlines as flattened vectors (public-domain source), states named `MAP_<ST>`
+- [ ] 0.8 Placeholder kit: `VID_*` and `IMG_*` boxes with labels, placeholder stats from the brief
+- [ ] 0.9 Collect the design reference videos (Ancestry, Framework Films, Hulu, IBM Grid UI, IBM 2x Grid, IBM Color); only Ancestry and Hulu have links so far (Q7)
+
+### A. Motion-system examples, 16:9, 2–5 s each (`BFSNE27FX`)
+These are the building blocks for every later scene, so they go first.
+- [ ] A1.1 Title header + connected text box expand from nothing (each box independently)
+- [ ] A1.2 Header + text box static; only the border moves
+- [ ] A1.3 Header + text box disappear (border-led)
+- [ ] A2.1 Photo box + border expand from nothing
+- [ ] A2.2 Photo border moves; photo and text static
+- [ ] A2.3 Photo box disappears, led by the border
+- [ ] A3.1 BFS lines + Hulu borders: slow / subtle
+- [ ] A3.2 BFS lines + Hulu borders: medium
+- [ ] A3.3 BFS lines + Hulu borders: eye-catching
+- [ ] A4 Once approved, turn the border box into a reusable component (Library page → needs a proposal, RULES.md §1)
+
+### B. Hallway wall (`BFSNE27HALL`)
+- [ ] B1 Static layouts: **4 per face** (West ×4, South ×4 = 8 stills), around the dead zones
+- [ ] B2 Transitions, 2.5–5 s, blank backgrounds, logo slide ↔ video / logo slide:
+  - [ ] B2.1–B2.3 West face ×3
+  - [ ] B2.4–B2.6 South face ×3
+  - [ ] B2.7–B2.8 Across the full canvas ×2 (no diagonal cross-swipes)
+- [ ] B3 Theme intros, 3–5 s each, with placeholders:
+  - [ ] B3.1 Evolving Capabilities: AS THE WAY YOU BUILD EVOLVES, SO DO WE.
+  - [ ] B3.2 Builder Audiences: THERE IS NO ONE WAY TO BUILD. (4 audiences, resolve to logo + Built for How You Build™)
+  - [ ] B3.3 Breadth of Offering: WE BRING MORE OF THE JOB TOGETHER.
+  - [ ] B3.4 National Scale & Local Expertise: NATIONAL RESOURCES. LOCAL EXPERTISE.
+  - [ ] B3.5 Sponsor Recognition: THANK YOU TO OUR SPONSORS (tiers)
+
+### C. Expo cylinder (`BFSNE27CYL`)
+- [ ] C1 Map scene: U.S. map with pop-up stat boxes (placeholder stats), subtle line and border motion, faux-3D separation between layers; two-sided, slow rotation
+- [ ] C2.1 State zoom example 1: state highlights, Hulu border appears, zoom until it fills the screen with `VID_` box + header box + stats box (border and line motion)
+- [ ] C2.2 State zoom example 2: as C2.1, different state and composition (e.g. one side map, other side zoomed, trading places)
+
+### D. Header ring (`BFSNE27RING`)
+- [ ] D1 Sliding / spinning logo + slogan example from the booth render layout
+
+### E. Ideation, text only
+Layout and animation ideas per theme, written for the assets we expect.
+- [ ] E1 Cylinder: Advanced Manufacturing (MORE PRECISION. LESS WORK ON SITE.)
+- [ ] E2 Cylinder: Design & Estimating (SOLVE IT ON PAPER. NOT ON THE JOBSITE.)
+- [ ] E3 Cylinder: Delivery & Installed Services (WE BRING MORE OF THE JOB TOGETHER.)
+- [ ] E4 Cylinder: People & Expertise (EXPERTISE BEYOND THE PRODUCT.)
+- [ ] E5 Cylinder: Digital Solutions (MORE CONTROL OVER EVERY JOB.; myBLDR, Digs, Paradigm Vendo)
+- [ ] E6 Hallway: Evolving Capabilities, per face, in and out of the sponsor logos
+- [ ] E7 Hallway: Builder Audiences, per face
+- [ ] E8 Hallway: Breadth of Offering, per face
+- [ ] E9 Hallway: National Scale & Local Expertise, per face
+
+### F. Review round 1
+- [ ] F1 Internal look, then send A–E to the client
+- [ ] F2 Client notes → `feedback` entries to each frame's owner; standing preferences → YES_NO.md
+
+### G. Full production (once assets land)
+- [ ] G1 Hallway: build the 5 themes to length (10–30 s each, 5 min loop), each face independent; combine only when told to
+- [ ] G2 Hallway: swap placeholders for Pedro's footage, Carney's photos and sponsor logos; composite footage (D2)
+- [ ] G3 Hallway: master render (12096×3072), V3/V4, DXV3 encode, check on a scaled preview and against the dead zones
+- [ ] G4 Hallway: deliver one full-raster loop to Encore, before its content deadline (§1a)
+- [ ] G5 Cylinder: full 5-min loop on the confirmed resolution; seam check on every render
+- [ ] G6 Ring: full 5-min loop on the confirmed resolution
+- [ ] G7 Booth delivery to the booth producer (deadline TBD, Q2)
+
+---
+
+## 5. Decisions needed (humans)
+| # | Decision | Recommendation |
+|---|---|---|
+| D1 | Job codes and specs | As in §3 |
+| D2 | How footage gets in | For this show: render graphics as ProRes 4444 with alpha and composite footage in the edit. Native video in the Remotion renderer is Phase 3 work and too risky for the hallway deadline |
+| D3 | Hallway delivery codec | DXV3 via Alley from our ProRes master, one full-raster file; confirm with Encore |
+| D4 | Example review format | Figma `export_video` MP4 previews for A–D; full pipeline only for approved finals |
+
+## 6. Questions and inputs we're waiting on
+| # | Need | From |
+|---|---|---|
+| Q1 | Exact hallway dead-zone pixels; deadline and whether the wall runs before 11 Jan; codec preference for a full-raster loop | Encore (FORUMLEDWALL@encoreglobal.com) via Ian |
+| Q2 | Cylinder and ring resolutions, playback format, fps, delivery deadline | Booth producer via Ian |
+| Q3 | Builder, jobsite, facility, customer and aerial footage | Pedro |
+| Q4 | Photography, logos, graphic assets, static campaign creative for the portrait screens | Carney |
+| Q5 | Validated statistics (and the additional ones in the brief) | Jack |
+| Q6 | Sponsor logos and tier list (Platinum, Gold, ...) | Client |
+| Q7 | Links for Framework Films and the three IBM references | Isaiah / Ian |
+| Q8 | myBLDR, Digs, Paradigm Vendo interface captures | Jack and Pedro |
+| Q9 | Brother 1816 OTFs (still missing; outlines work meanwhile) | BFS |
+| Q10 | Audio? (assumed none for all three displays) | Ian |
+
+## 7. Risks
+- **Time.** Hallway content is due about 24 Dec, and the real footage hasn't arrived. Full builds depend on the footage and photos, so their arrival sets the schedule.
+- **Statistics** are working figures; national figures must look different from single-facility figures (brief note to Ian).
+- **Dead zones** may move; keep important content clear of them with margin, not tucked against their edges.
+- **Render size**: the full raster at 3× is heavy. Test one theme end to end (Figma → Lottie → 12096 master → DXV3) early, ideally with B3.1.
+- **Seam** artefacts on the cylinder and ring if a crossing element misses its twin.
