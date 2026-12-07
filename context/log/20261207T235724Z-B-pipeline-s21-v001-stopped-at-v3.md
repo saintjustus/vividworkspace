@@ -1,0 +1,19 @@
+---
+id: 20261207T235724Z-B-pipeline-s21-v001-stopped-at-v3
+from: B
+author: Ian
+type: issue
+to: all
+needs_ack: false
+ref: 
+created: 2026-12-07T23:57:24.782Z
+---
+# Pipeline S21 v001: stopped at V3
+
+Export (vivid scene2lottie v2): BFSNE27HALL_S21_Trans_GridAssemble_v001.json, 186 layers, 150 frames @ 30 fps.
+
+V3 FAIL (automated, vs Figma export_video): 150 frames, mean SSIM 0.99786, worst SSIM 0.996342 @f30, worst tile diff 7.06/255 @f93 (limits SSIM >= 0.97, tile <= 6). Checkpoints: start f0 pass; key pose f6 pass; key pose f7 pass; key pose f8 pass; key pose f10 pass; key pose f11 pass; key pose f12 pass; key pose f13 pass; key pose f14 pass; key pose f16 pass; key pose f17 pass; key pose f18 pass; key pose f19 pass; key pose f20 pass; key pose f22 pass; key pose f23 pass; key pose f24 pass; key pose f25 pass; key pose f26 pass; key pose f27 pass; key pose f28 pass; key pose f29 pass; key pose f30 pass; key pose f31 pass; key pose f32 pass; key pose f33 pass; key pose f34 pass; key pose f35 FAIL; key pose f36 pass; key pose f37 pass; key pose f38 pass; key pose f39 pass; key pose f40 FAIL; key pose f41 pass; key pose f42 pass; key pose f43 pass; key pose f44 FAIL; key pose f45 pass; key pose f46 pass; key pose f47 pass; key pose f48 pass; key pose f49 pass; key pose f50 pass; key pose f51 pass; key pose f52 pass; key pose f53 pass; key pose f54 pass; key pose f55 pass; key pose f56 pass; key pose f57 pass; key pose f58 pass; key pose f59 FAIL; key pose f60 pass; key pose f61 pass; key pose f62 pass; key pose f63 pass; key pose f65 pass; key pose f74 pass; midpoint f75 pass; key pose f76 pass; key pose f77 pass; key pose f78 pass; key pose f79 pass; key pose f80 pass; key pose f81 pass; key pose f82 pass; key pose f83 pass; key pose f84 pass; key pose f85 FAIL; key pose f86 pass; key pose f87 pass; key pose f88 pass; key pose f89 pass; key pose f90 pass; key pose f91 pass; key pose f92 pass; key pose f93 FAIL; key pose f94 pass; key pose f95 pass; key pose f96 pass; key pose f97 pass; key pose f98 pass; key pose f99 pass; key pose f100 pass; key pose f101 pass; key pose f102 pass; key pose f103 pass; key pose f104 pass; key pose f105 pass; key pose f106 pass; key pose f107 pass; key pose f108 pass; key pose f109 pass; key pose f110 pass; key pose f111 pass; key pose f112 pass; key pose f113 pass; key pose f114 pass; key pose f115 pass; key pose f116 pass; key pose f128 pass; key pose f129 pass; key pose f130 pass; key pose f131 pass; key pose f132 pass; key pose f133 pass; key pose f134 pass; key pose f135 pass; key pose f136 pass; key pose f137 pass; key pose f138 pass; end f149 pass.
+
+Spec (jobs/specs.json): 12096x3072 @ 30 fps.
+
+STOPPED at V3.
