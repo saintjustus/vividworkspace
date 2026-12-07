@@ -97,44 +97,44 @@ Tasks carry no owners or dates; whoever picks one up claims its Figma frame (RUL
 ### Phase 0: Setup
 - [x] 0.1 Ack the pending peer entries this job depends on (export/delivery point decision; per-client context proposal; master naming/specs proposal)
 - [ ] 0.2 Agree job codes and specs (D1)
-- [ ] 0.3 Add the job rows to PROJECT.md's job table and the specs to `jobs/specs.json`; log an `update`
-- [ ] 0.4 Figma: create pages `NE27 Motion Kit`, `NE27 Hallway`, `NE27 Booth` in the Vivid Team Design Space
-- [ ] 0.5 Build guide layers (dead zones, corner, bottom safe zone, halves, quadrants, seam)
-- [ ] 0.6 Pull from the Drive library: brand guide PDFs, logos (horizontal/vertical/mark, colour and reversed), card photos, `03_assets/references/ne27_convention_booth/` (booth layout, **2160×2160 cylinder motion example**)
-- [ ] 0.7 U.S. state outlines as flattened vectors (public-domain source), states named `MAP_<ST>`
-- [ ] 0.8 Placeholder kit: `VID_*` and `IMG_*` boxes with labels, placeholder stats from the brief
+- [x] 0.3 Add the job rows to PROJECT.md's job table and the specs to `jobs/specs.json`; log an `update` (specs are proposed until D1)
+- [x] 0.4 Figma: create pages `NE27 Motion Kit`, `NE27 Hallway`, `NE27 Booth` in the Vivid Team Design Space
+- [x] 0.5 Build guide layers (dead zones, corner, bottom safe zone, halves, quadrants, seam): a hidden, locked `GUIDES` group inside every hallway and cylinder frame
+- [ ] 0.6 Pull from the Drive library: brand guide PDFs, logos (horizontal/vertical/mark, colour and reversed), card photos, `03_assets/references/ne27_convention_booth/` (booth layout, **2160×2160 cylinder motion example**). Done: glyph JSONs, 6 logo SVGs, booth PNG + MP4, 9 style end frames (local copy on Isaiah's PC). Open: brand guide PDFs, card photos
+- [ ] 0.7 U.S. state outlines as flattened vectors (public-domain source), states named `MAP_<ST>`. Group C uses a **hand-traced placeholder** (U.S. outline, FL, GA) until a public-domain source is downloaded
+- [x] 0.8 Placeholder kit: `VID_*` and `IMG_*` boxes with labels, placeholder stats from the brief (built into the frames; stats are `00` / `000+` until Q5)
 - [ ] 0.9 Collect the design reference videos (Ancestry, Framework Films, Hulu, IBM Grid UI, IBM 2x Grid, IBM Color); only Ancestry and Hulu have links so far (Q7)
 
 ### A. Motion-system examples, 16:9, 2–5 s each (`BFSNE27FX`)
 These are the building blocks for every later scene, so they go first.
-- [ ] A1.1 Title header + connected text box expand from nothing (each box independently)
-- [ ] A1.2 Header + text box static; only the border moves
-- [ ] A1.3 Header + text box disappear (border-led)
-- [ ] A2.1 Photo box + border expand from nothing
-- [ ] A2.2 Photo border moves; photo and text static
-- [ ] A2.3 Photo box disappears, led by the border
-- [ ] A3.1 BFS lines + Hulu borders: slow / subtle
-- [ ] A3.2 BFS lines + Hulu borders: medium
-- [ ] A3.3 BFS lines + Hulu borders: eye-catching
+- [x] A1.1 Title header + connected text box expand from nothing (each box independently)
+- [x] A1.2 Header + text box static; only the border moves
+- [x] A1.3 Header + text box disappear (border-led)
+- [x] A2.1 Photo box + border expand from nothing
+- [x] A2.2 Photo border moves; photo and text static
+- [x] A2.3 Photo box disappears, led by the border
+- [x] A3.1 BFS lines + Hulu borders: slow / subtle
+- [x] A3.2 BFS lines + Hulu borders: medium
+- [x] A3.3 BFS lines + Hulu borders: eye-catching
 - [ ] A4 Once approved, turn the border box into a reusable component (Library page → needs a proposal, RULES.md §1)
 
 ### B. Hallway wall (`BFSNE27HALL`)
-- [ ] B1 Static layouts: **4 per face** (West ×4, South ×4 = 8 stills), around the dead zones
-- [ ] B2 Transitions, 2.5–5 s, blank backgrounds, logo slide ↔ video / logo slide:
-  - [ ] B2.1–B2.3 West face ×3
-  - [ ] B2.4–B2.6 South face ×3
-  - [ ] B2.7–B2.8 Across the full canvas ×2 (no diagonal cross-swipes)
-- [ ] B3 Theme intros, 3–5 s each, with placeholders:
-  - [ ] B3.1 Evolving Capabilities: AS THE WAY YOU BUILD EVOLVES, SO DO WE.
-  - [ ] B3.2 Builder Audiences: THERE IS NO ONE WAY TO BUILD. (4 audiences, resolve to logo + Built for How You Build™)
-  - [ ] B3.3 Breadth of Offering: WE BRING MORE OF THE JOB TOGETHER.
-  - [ ] B3.4 National Scale & Local Expertise: NATIONAL RESOURCES. LOCAL EXPERTISE.
-  - [ ] B3.5 Sponsor Recognition: THANK YOU TO OUR SPONSORS (tiers)
+- [x] B1 Static layouts: **4 per face** (West ×4, South ×4 = 8 stills), around the dead zones
+- [x] B2 Transitions, 2.5–5 s, blank backgrounds, logo slide ↔ video / logo slide:
+  - [x] B2.1–B2.3 West face ×3
+  - [x] B2.4–B2.6 South face ×3
+  - [x] B2.7–B2.8 Across the full canvas ×2 (no diagonal cross-swipes)
+- [x] B3 Theme intros, 3–5 s each, with placeholders (built on the West face; South versions follow once a direction is picked):
+  - [x] B3.1 Evolving Capabilities: AS THE WAY YOU BUILD EVOLVES, SO DO WE.
+  - [x] B3.2 Builder Audiences: THERE IS NO ONE WAY TO BUILD. (4 audiences, resolve to logo + Built for How You Build™)
+  - [x] B3.3 Breadth of Offering: WE BRING MORE OF THE JOB TOGETHER.
+  - [x] B3.4 National Scale & Local Expertise: NATIONAL RESOURCES. LOCAL EXPERTISE. (Montserrat stand-in: no Brother 1816 weight has a capital X)
+  - [x] B3.5 Sponsor Recognition: THANK YOU TO OUR SPONSORS (tiers) (Montserrat stand-in: no weight has a capital K)
 
 ### C. Expo cylinder (`BFSNE27CYL`)
-- [ ] C1 Map scene: U.S. map with pop-up stat boxes (placeholder stats), subtle line and border motion, faux-3D separation between layers; two-sided, slow rotation
-- [ ] C2.1 State zoom example 1: state highlights, Hulu border appears, zoom until it fills the screen with `VID_` box + header box + stats box (border and line motion)
-- [ ] C2.2 State zoom example 2: as C2.1, different state and composition (e.g. one side map, other side zoomed, trading places)
+- [x] C1 Map scene: U.S. map with pop-up stat boxes (placeholder stats), subtle line and border motion, faux-3D separation between layers; two-sided, slow rotation
+- [x] C2.1 State zoom example 1: state highlights, Hulu border appears, zoom until it fills the screen with `VID_` box + header box + stats box (border and line motion)
+- [x] C2.2 State zoom example 2: as C2.1, different state and composition (e.g. one side map, other side zoomed, trading places)
 
 ### D. Header ring (`BFSNE27RING`)
 - [ ] D1 Sliding / spinning logo + slogan example from the booth render layout
@@ -163,6 +163,25 @@ Layout and animation ideas per theme, written for the assets we expect.
 - [ ] G5 Cylinder: full 5-min loop on the confirmed resolution; seam check on every render
 - [ ] G6 Ring: full 5-min loop on the confirmed resolution
 - [ ] G7 Booth delivery to the booth producer (deadline TBD, Q2)
+
+---
+
+## 4b. Built so far (examples for review, 2026-12-06)
+
+All frames are owned `[A]`, pass preflight v2 (READY, 0 BLOCK, 0 WARN) and are **previews for review, not export requests**. Figma file: Vivid Team Design Space.
+
+| Page | Frames (node id) | Build size → master |
+|---|---|---|
+| NE27 Motion Kit (40:2) | S01–S03 header + text box expand / border move / exit (42:60, 43:2, 43:112); S04–S06 photo box (44:2, 44:132, 44:246); S07–S09 lines subtle / network / zoom-through (45:2, 45:148, 45:302) | 1920×1080 → 3840×2160 |
+| NE27 Hallway (40:3) | S01–S04 West layouts (47:2, 47:76, 47:160, 47:251); S05–S08 South layouts (48:2, 48:75, 48:153, 48:219); S09–S11 West transitions (49:2, 49:132, 49:249); S12–S14 South transitions (50:2, 50:119, 50:162); S15–S16 full-canvas transitions (51:2, 51:146); S17–S21 theme intros, West face (52:2, 52:287, 52:484, 53:2, 53:216) | West 3648×1536, South 2400×1536 (2×); full 4032×1024 (3×) |
+| NE27 Booth (40:4) | S01 map scene, 8 s seamless loop (56:2); S02 state zoom Florida, both halves (59:2); S03 state zoom Georgia, halves trade places (59:213) | 1920×540 → 3840×1080 |
+
+How they're built:
+- **Brother 1816 type** is drawn as vector outlines with `scripts/bfs/glyphsvg.mjs` and uploaded as a type kit on the NE27 Motion Kit page (x = −1800 column). No weight has a capital **K** or **X**, and Bold has no **V**, so copy was picked to fit. Two headlines (NATIONAL RESOURCES. LOCAL EXPERTISE. and THANK YOU TO OUR SPONSORS) and all stat numbers and labels use **Montserrat** as a stand-in; those layers end in `_STANDIN`. The cylinder zooms use Florida and Georgia because TEXAS needs an X.
+- **Placeholders:** `VID_*` / `IMG_*` gradient boxes with labels; stats `00`, `000+`, `00%`; sponsor cards `IMG_Sponsor_<Tier>_<n>`. The U.S. map and the FL/GA shapes are hand-traced and approximate (task 0.7).
+- **Guides:** each hallway and cylinder frame has a hidden, locked `GUIDES (hidden, do not export)` group (dead zones with a 20 px build margin, corner, bottom safe zone, halves, quadrants, seam). Turn it on to check a layout.
+- **Seam:** the map scene repeats every 960 px (three copies drifting −960 px over 8 s), so it loops and wraps with no step; the zooms keep everything inside each half.
+- Preview MP4s and contact sheets are on Isaiah's PC (`R:\MotionPipeline\renders\NE27_previews`).
 
 ---
 
