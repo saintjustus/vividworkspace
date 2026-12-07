@@ -7,14 +7,14 @@
 //       --still writes one PNG of that moment instead (for checking the look)
 //
 // Look (after Vivid's reel watermark, reworked):
-//   - the Vivid V mark tiled in a staggered grid over the whole frame, low opacity. It uses the two-tone
-//     "Vivid Cut out" mark (black body, white linework), so it reads on bright and dark footage alike.
+//   - the white Vivid V mark ("Vivid White.png", the only logo used) tiled in a staggered grid over the
+//     whole frame, low opacity.
 //   - a corner lockup, bottom right: the white V mark, "VIVID VISUALS", and a line naming the shot and
 //     version ("REVIEW COPY · BFSNE27HALL · S14 Intro Sponsors · v001"), so every review file is traceable.
 //   - sizes follow the frame area, so it holds up from 16:9 down to thin strips (hallway 1920x488,
 //     ring 1920x160).
 // The logo files are media and never go in git. They live in ~/MotionPipeline/watermark
-// ("Vivid Cut out.png" and "Vivid White.png", copied from the Drive folder "Watermark Logos").
+// ("Vivid White.png", copied from the Drive folder "Watermark Logos").
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -22,7 +22,7 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 export const LOGO_DIR = path.join(os.homedir(), "MotionPipeline", "watermark");
-const TILE_LOGO = "Vivid Cut out.png", CORNER_LOGO = "Vivid White.png";
+const TILE_LOGO = "Vivid White.png", CORNER_LOGO = "Vivid White.png";
 const FONT_DIR = process.env.VIVID_FONT_DIR || "C:/Windows/Fonts";
 const NAME = /^([A-Z0-9]+)_S(\d{2})_([A-Za-z0-9_]+?)_v(\d{3})/;
 
@@ -59,7 +59,7 @@ const esc = (s) => s.replace(/\\/g, "\\\\\\\\").replace(/'/g, "\u2019").replace(
 const fontArg = (file) => `fontfile='${path.join(FONT_DIR, file).replace(/\\/g, "/").replace(/:/g, "\\:")}'`;
 
 // Builds the transparent overlay (one PNG, exactly rw x rh).
-export function buildOverlay({ rw, rh, label, shortLabel, out, logoDir = LOGO_DIR, opacity = 0.11 }) {
+export function buildOverlay({ rw, rh, label, shortLabel, out, logoDir = LOGO_DIR, opacity = 0.16 }) {
   const tileSrc = path.join(logoDir, TILE_LOGO), cornerSrc = path.join(logoDir, CORNER_LOGO);
   for (const f of [tileSrc, cornerSrc]) if (!fs.existsSync(f)) throw new Error(`watermark logo missing: ${f} (copy it from the Drive folder "Watermark Logos")`);
   const tb = inkBox(tileSrc), cb = inkBox(cornerSrc);

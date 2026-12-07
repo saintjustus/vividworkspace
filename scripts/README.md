@@ -32,8 +32,8 @@ Names follow RULES.md: `<JOB>_S##_<ShortName>_v###`, below written `<stem>`. Fol
      vectors drawn at full master resolution) and `renders/<stem>_1080p_h264.mp4` (fitted inside 1920x1080,
      aspect kept, even dimensions). The review copy carries the Vivid watermark (`scripts/watermark.mjs`:
      the V mark tiled at low opacity, plus a corner lockup naming the shot and version; frames wider than 3:1
-     get a one-line lockup). The master stays clean. Logos: `~/MotionPipeline/watermark/` ("Vivid Cut out.png",
-     "Vivid White.png", from the Drive folder "Watermark Logos"; media, never in git). Check the look with
+     get a one-line lockup). The master stays clean. Logos: `~/MotionPipeline/watermark/` ("Vivid White.png",
+     the only logo used, from the Drive folder "Watermark Logos"; media, never in git). Check the look with
      `node scripts/watermark.mjs <master.mov> --still <seconds> --out look.png`.
    - V4: `scripts/v4check.mjs` (the VALIDATION.md ffprobe command, plus the file name). ffmpeg 6+ reports
      every ProRes 4444 stream as `yuva444p12le`, so 10le or 12le passes.
