@@ -58,7 +58,7 @@ Spots for the curved corner LED screen at 47th St & 7th Ave, opposite the NYSE R
 - **Bumpers delivered so far:** A SAFETY / AWARDS; B PETER / JACKSON, President & Chief Executive Officer; C PETE / BECKMANN, Executive Vice President & Chief Financial Officer. 3–5 s each (we made 5.00 s at 30 fps), delivered as plate composites only (2600×1080 H.264 BT.709).
 - **Run of show (v1, 13 Nov):** many cues are "Bumper or Video?" still to be decided: stage entrances for each executive, the ELT entrance, awards (Safety, Operational), a panel, loops and logo holds, an opening video for GS3 (with "Drum Bots"; screens 1, 2, 4, 5 IMAG, screen 3 the bot video). Expect more bumpers in the same system.
 - **Expo booth:** two LED circles (one ring overhead, one cylinder) and four portrait screens. Sizes not yet known; there's a 2160×2160 cylinder motion example in the library.
-- **Open:** feedback on photo v01 and graphic v02; per-screen playback format and fps (composites were 30 fps); restore the missing Bold K before re-rendering JACKSON/BECKMANN; booth screen specs.
+- **Open:** feedback on photo v01 and graphic v02; per-screen playback format and fps (composites were 30 fps); Bold K is restored in glyph JSON v2 (6 Dec), so JACKSON/BECKMANN can be re-rendered; booth screen specs.
 
 ## Pipeline notes for BFS jobs
 - Set each job's spec in the PROJECT.md job table; the default 3840×2160 ProRes 4444 master doesn't fit either venue.

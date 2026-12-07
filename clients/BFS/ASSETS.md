@@ -49,7 +49,7 @@ Engine `D:\UE_5.8`; project `Documents\Unreal Projects\nysecrane` (level `/Game/
 ## 4. Known gaps and what to ask for
 | Need | Get it from |
 |---|---|
-| Complete Brother 1816 | Ask BFS for the licensed OTFs (clearance exists, 7 Nov). Meanwhile, extract the `VTXPZC+Brother-1816-*` subsets from `brand_guide/BFHYB Branding Basic - V1.pdf` (Bold K/U/X, Regular R) into `brother1816_glyphs.json` |
+| Complete Brother 1816 | Ask BFS for the licensed OTFs (clearance exists, 7 Nov). Done meanwhile: `brother1816_glyphs.json` v2 (6 Dec) merges the Basic V1 subsets (Bold K/U/X, Regular R) with V6; tool `scripts/bfs/cff/`. Still missing: Bold Q V Z and most digits, Regular J K Q X Z, Medium C J K P Q X Z |
 | Rebuild NYSE Option 2 Rev J as an editable file | `transfer/upres photos/` + the Rev J numbers in HISTORY.md |
 | Surveyed NYSE screen height | NYSE (current solve 8.5 m ±0.5) |
 | NE27 per-screen playback files | Show playback format and fps from the producer (composites were 30 fps) |

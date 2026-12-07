@@ -8,7 +8,8 @@
 // --size is the em size in px. Tracking is in 1/1000 em (the brand guide's units). The SVG's top edge
 // is the cap height (720 units), so y = 0 is the top of the capitals and the baseline sits at
 // 0.72 x size. One <path> per line, named by --name (Figma keeps it as the layer name).
-// Missing glyphs are a hard error: the subsets lack digits, Bold K/V/X, Medium C/J/K/P, Regular R.
+// Missing glyphs are a hard error. Coverage (glyph JSON v2, 6 Dec 2026): Bold lacks Q V Z and digits other
+// than 1 6 8; Regular lacks J K Q X Z; Medium lacks C J K P Q X Z and digits 3 4 5 7 9; no + % : ! ? ( ).
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const args = Object.fromEntries(

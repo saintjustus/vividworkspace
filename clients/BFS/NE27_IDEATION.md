@@ -24,7 +24,7 @@ These are proposals for review, not decisions.
   - Single-facility figures: small Builder Blue "chat-bubble" boxes pinned to a map node.
 
 ## Type check: which headlines Brother 1816 can set today
-Line 1 is Medium and line 2 is Bold, per the brand guide. The glyph subsets we hold have no capital K or X in any weight; Bold has no V and Medium has no C, J, K or P.
+Line 1 is Medium and line 2 is Bold, per the brand guide. Glyph JSON v2 (6 Dec) fixed an extraction error: Bold now has K and X (still no Q, V or Z), Regular has R and all digits, Medium still has no C, J, K or P.
 
 | Theme | Headline | Sets cleanly? | Until the OTFs arrive (Q9) |
 |---|---|---|---|
