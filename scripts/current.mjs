@@ -10,7 +10,7 @@
 // the file it points to. Real files found in a Current- folder are left alone and reported.
 // Each folder is named with the range of shots it links, e.g. "Current-BFSNE27HALL (S01 to S36)", and is renamed
 // in place (same folder ID, so links keep working) when the range changes. In "review" delivery mode
-// (jobs/delivery.json) only the watermarked review copies get shortcuts.
+// (jobs/delivery.json) only the review copies get shortcuts.
 // Uses `rclone backend shortcut`, which works under the drive.file scope. Never runs `rclone link`.
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -33,7 +33,7 @@ export function currentFolderName(job, names) {
 }
 const DELIVERY_FILE = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "jobs", "delivery.json");
 
-/** "review" (watermarked review copy only) or "full" (master + review copy), per jobs/delivery.json. */
+/** "review" (review copy only) or "full" (master + review copy), per jobs/delivery.json. */
 export function deliveryMode(job) {
   try { const d = JSON.parse(fs.readFileSync(DELIVERY_FILE, "utf8")); return d[job] || d.default || "full"; }
   catch { return "full"; }
@@ -78,7 +78,7 @@ export function syncCurrent({ remote = DEFAULT_REMOTE, job = null, dryRun = fals
 
   for (const j of jobs) {
     const top = (lsjson(`${remote}/${j}`, ["--files-only"]) || []).filter((e) => !splitId(e.ID).target);
-    // In "review" mode (jobs/delivery.json) only the watermarked review copies get shortcuts.
+    // In "review" mode (jobs/delivery.json) only the review copies get shortcuts.
     const mode = deliveryMode(j);
     const want = latestFiles(mode === "review" ? top.filter((e) => REVIEW_COPY.test(e.Name)) : top);
     const wantName = currentFolderName(j, [...want.keys()]);

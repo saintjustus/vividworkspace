@@ -4,7 +4,7 @@
 //   node scripts/render.mjs master <JOB_S##_Name_v###.json> [--out-dir <renders>] [--scale 2 | --size WxH]
 //       -> <JOB_S##_Name_v###>_<W>x<H>_<fps>p_P4444.mov  (ProRes 4444, yuva444p10le, PNG frames)
 //       -> <JOB_S##_Name_v###>_1080p_h264.mp4            (review copy, fitted inside 1920x1080, aspect kept,
-//                                                         Vivid watermark: scripts/watermark.mjs; the master stays clean)
+//                                                         review copy: scripts/watermark.mjs, clean by default since 2026-12-08)
 //   --size renders at that exact master size; the Lottie must have the same aspect ratio (scripts/spec.mjs).
 //   node scripts/render.mjs frames <lottie.json> --out-dir <dir> [--scale 1]
 //       -> <dir>/0000.png ... one PNG per frame (used by the V3 check)
@@ -18,7 +18,7 @@ import { fileURLToPath } from "node:url";
 import { bundle } from "@remotion/bundler";
 import { renderMedia, renderFrames, selectComposition } from "@remotion/renderer";
 import { planScale, parseSize } from "./spec.mjs";
-import { makeReview } from "./watermark.mjs";
+import { makeReview, watermarkOn } from "./watermark.mjs";
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const defaultDirs = () => {
@@ -52,7 +52,7 @@ export async function renderMaster(lottieFile, { outDir = defaultDirs().renders,
     pixelFormat: "yuva444p10le", imageFormat: "png", scale, outputLocation: master, overwrite: true,
     onProgress: ({ progress }) => { const p = Math.floor(progress * 10); if (p !== last) { last = p; log(`render ${p * 10}%`); } },
   });
-  log("review copy (watermarked)");
+  log(`review copy (${watermarkOn() ? "watermarked" : "clean"})`);
   makeReview(master, { out: review, width: W, height: H });
   return { master, review, width: W, height: H, scale, fps: composition.fps, frames: composition.durationInFrames };
 }

@@ -1,4 +1,5 @@
 {
-  "_readme": "What V5 uploads to Drive, read by scripts/deliver.mjs and scripts/current.mjs. \"review\" = only the watermarked 1080p review copy; the raw ProRes master is rendered and V4-checked but stays on the render machine. \"full\" = master + review copy. default applies to every job; a JOB key overrides it. Ian, 2026-12-07: watermarked copies only until he asks for a raw master for a clip.",
-  "default": "review"
+  "_readme": "What V5 uploads to Drive, read by scripts/deliver.mjs and scripts/current.mjs. \"review\" = only the 1080p review copy; the raw ProRes master is rendered and V4-checked but stays on the render machine. \"full\" = master + review copy. default applies to every job; a JOB key overrides it. Ian, 2026-12-07: review copies only until he asks for a raw master for a clip. \"watermark\": whether review copies carry the Vivid watermark (scripts/watermark.mjs). Ian, 2026-12-08: no more watermarks.",
+  "default": "review",
+  "watermark": false
 }

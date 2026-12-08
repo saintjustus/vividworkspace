@@ -5,7 +5,7 @@
 //
 // Follows docs/PIPELINE.md stage 5 exactly:
 //   1. rclone copy <master> <remote>/<JOB>/              (copy, never move: the local master stays),
-//      plus the watermarked review copy <JOB_S##_Name_v###>_1080p_h264.mp4 when it sits next to the master
+//      plus the review copy <JOB_S##_Name_v###>_1080p_h264.mp4 when it sits next to the master
 //   2. rclone check <dir> <remote>/<JOB>/ --one-way --include <name>   -> must report 0 differences
 //   3. Archive: earlier versions of the same shot at the top of the job folder move to <JOB>/_archive/
 //      (inside Drive, no re-upload; dry run first). Only after 1-2 pass, so the current version is never missing.
@@ -39,12 +39,12 @@ export function deliver(master, { remote = DEFAULT_REMOTE, dryRun = false, mode 
   mode = mode || deliveryMode(job);
   const report = { gate: "V5", master: name, job, remote: jobRemote, dryRun, mode };
 
-  // The watermarked review copy travels with the master when it sits next to it.
+  // The review copy travels with the master when it sits next to it.
   const reviewName = `${job}_S${shot}_${short}_v${ver}_1080p_h264.mp4`;
   const review = path.join(path.dirname(master), reviewName);
   const hasReview = fs.existsSync(review);
   if (mode === "review" && !hasReview) { report.verdict = "FAIL"; report.error = "delivery mode 'review' but no review copy next to the master"; return report; }
-  // In review mode only the watermarked review copy goes up; the master stays on the render machine.
+  // In review mode only the review copy goes up; the master stays on the render machine.
   const files = mode === "review" ? [review] : [master, ...(hasReview ? [review] : [])];
   const primary = files[0];
   for (const f of files) {

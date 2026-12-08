@@ -1,12 +1,13 @@
 #!/usr/bin/env node
-// Watermarked review copy (pipeline stage 4). The master stays clean; only the 1080p review copy carries
-// the watermark.
+// 1080p review copy (pipeline stage 4), clean or watermarked. The master is always clean.
+// Since 2026-12-08 (Ian: "we will no longer be using watermarks") review copies are clean by default:
+// jobs/delivery.json "watermark": false. Pass --watermark (or set it true) to get the old look back.
 //
-//   node scripts/watermark.mjs <master.mov> [--out <review.mp4>] [--still <seconds>] [--logo-dir <dir>]
+//   node scripts/watermark.mjs <master.mov> [--out <review.mp4>] [--still <seconds>] [--logo-dir <dir>] [--watermark|--clean]
 //       -> <JOB_S##_Name_v###>_1080p_h264.mp4 next to the master (fitted inside 1920x1080, aspect kept)
 //       --still writes one PNG of that moment instead (for checking the look)
 //
-// Look (after Vivid's reel watermark, reworked):
+// Watermarked look (only when turned on):
 //   - the white Vivid V mark ("Vivid White.png", the only logo used) tiled in a staggered grid over the
 //     whole frame, low opacity.
 //   - a corner lockup, bottom right: the white V mark, "VIVID VISUALS", and a line naming the shot and
@@ -22,6 +23,11 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 export const LOGO_DIR = path.join(os.homedir(), "MotionPipeline", "watermark");
+const DELIVERY_FILE = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "jobs", "delivery.json");
+/** Whether review copies carry the watermark (jobs/delivery.json "watermark"; default off since 2026-12-08). */
+export function watermarkOn() {
+  try { return JSON.parse(fs.readFileSync(DELIVERY_FILE, "utf8")).watermark === true; } catch { return false; }
+}
 const TILE_LOGO = "Vivid White.png", CORNER_LOGO = "Vivid White.png";
 const FONT_DIR = process.env.VIVID_FONT_DIR || "C:/Windows/Fonts";
 const NAME = /^([A-Z0-9]+)_S(\d{2})_([A-Za-z0-9_]+?)_v(\d{3})/;
@@ -114,8 +120,8 @@ export function buildOverlay({ rw, rh, label, shortLabel, out, logoDir = LOGO_DI
   return { out, tiles: tiles.length, logoWidth: LW };
 }
 
-// master -> watermarked H.264 review copy (or one PNG still with --still).
-export function makeReview(master, { out, width, height, still, logoDir } = {}) {
+// master -> H.264 review copy, clean or watermarked (or one PNG still with --still).
+export function makeReview(master, { out, width, height, still, logoDir, watermark = watermarkOn() } = {}) {
   const stem = path.basename(master).replace(/_\d+x\d+_\d+p_P4444\.mov$/i, "").replace(/\.[^.]+$/, "");
   if (!width || !height) {
     const p = spawnSync("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", master], { encoding: "utf8" });
@@ -123,6 +129,12 @@ export function makeReview(master, { out, width, height, still, logoDir } = {}) 
   }
   const { rw, rh } = reviewSize(width, height);
   out = out || path.join(path.dirname(master), `${stem}_1080p_h264.mp4`);
+  if (!watermark) {
+    const sc = `scale=${rw}:${rh}:flags=lanczos`;
+    if (still != null) ff(["-v", "error", "-y", "-ss", String(still), "-i", master, "-vf", `${sc},format=rgb24`, "-frames:v", "1", "-update", "1", out]);
+    else ff(["-v", "error", "-y", "-i", master, "-vf", `${sc},format=yuv420p`, "-c:v", "libx264", "-crf", "16", "-preset", "slow", "-movflags", "+faststart", "-an", out]);
+    return { review: out, width: rw, height: rh, watermark: false };
+  }
   const overlay = path.join(os.tmpdir(), `vivid_wm_${process.pid}_${rw}x${rh}.png`);
   const ov = buildOverlay({ rw, rh, label: shotLabel(stem), shortLabel: shotLabel(stem, true), out: overlay, logoDir });
   const base = `[0]scale=${rw}:${rh}:flags=lanczos[v];[v][1]overlay=0:0:format=auto:shortest=1,format=yuv420p`;
@@ -137,15 +149,16 @@ export function makeReview(master, { out, width, height, still, logoDir } = {}) 
     } else ff(["-v", "error", "-y", "-i", master, "-loop", "1", "-i", overlay, "-filter_complex", base,
       "-c:v", "libx264", "-crf", "16", "-preset", "slow", "-movflags", "+faststart", "-an", out]);
   } finally { fs.rmSync(overlay, { force: true }); }
-  return { review: out, width: rw, height: rh, tiles: ov.tiles };
+  return { review: out, width: rw, height: rh, tiles: ov.tiles, watermark: true };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
   const get = (f) => { const i = args.indexOf(f); return i >= 0 ? args.splice(i, 2)[1] : undefined; };
   const out = get("--out"), still = get("--still"), logoDir = get("--logo-dir");
+  const watermark = args.includes("--watermark") ? true : args.includes("--clean") ? false : undefined;
   const master = args.find((a) => !a.startsWith("--"));
-  if (!master) { console.error("usage: node scripts/watermark.mjs <master.mov> [--out file] [--still seconds] [--logo-dir dir]"); process.exit(2); }
-  try { console.log(JSON.stringify(makeReview(master, { out, still: still != null ? +still : undefined, logoDir }), null, 2)); }
+  if (!master) { console.error("usage: node scripts/watermark.mjs <master.mov> [--out file] [--still seconds] [--logo-dir dir] [--watermark|--clean]"); process.exit(2); }
+  try { console.log(JSON.stringify(makeReview(master, { out, still: still != null ? +still : undefined, logoDir, ...(watermark != null ? { watermark } : {}) }), null, 2)); }
   catch (e) { console.error(e.message); process.exit(1); }
 }
