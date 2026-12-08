@@ -18,6 +18,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { MASTER_NAME } from "./v4check.mjs";
+import { syncCurrent, deliveryMode } from "./current.mjs";
+export { deliveryMode };
 
 export const DEFAULT_REMOTE = "vivid-drive:VividWorkspace_Delivery";
 
@@ -28,18 +30,23 @@ function rclone(args, { allowFail = false } = {}) {
   return r;
 }
 
-export function deliver(master, { remote = DEFAULT_REMOTE, dryRun = false, log = () => {} } = {}) {
+export function deliver(master, { remote = DEFAULT_REMOTE, dryRun = false, mode = null, log = () => {} } = {}) {
   const name = path.basename(master);
   const m = MASTER_NAME.exec(name);
   if (!m) throw new Error(`master name doesn't follow RULES.md: ${name}`);
   const [, job, shot, short, ver] = m;
   const jobRemote = `${remote}/${job}/`;
-  const report = { gate: "V5", master: name, job, remote: jobRemote, dryRun };
+  mode = mode || deliveryMode(job);
+  const report = { gate: "V5", master: name, job, remote: jobRemote, dryRun, mode };
 
   // The watermarked review copy travels with the master when it sits next to it.
   const reviewName = `${job}_S${shot}_${short}_v${ver}_1080p_h264.mp4`;
   const review = path.join(path.dirname(master), reviewName);
-  const files = [master, ...(fs.existsSync(review) ? [review] : [])];
+  const hasReview = fs.existsSync(review);
+  if (mode === "review" && !hasReview) { report.verdict = "FAIL"; report.error = "delivery mode 'review' but no review copy next to the master"; return report; }
+  // In review mode only the watermarked review copy goes up; the master stays on the render machine.
+  const files = mode === "review" ? [review] : [master, ...(hasReview ? [review] : [])];
+  const primary = files[0];
   for (const f of files) {
     log(`copy ${path.basename(f)} -> ${jobRemote}`);
     rclone(["copy", f, jobRemote, ...(dryRun ? ["--dry-run"] : [])]);
@@ -52,16 +59,17 @@ export function deliver(master, { remote = DEFAULT_REMOTE, dryRun = false, log =
     const out = (chk.stderr || "") + (chk.stdout || "");
     const diff = /(\d+) differences found/.exec(out);
     const c = { exit: chk.status, differences: diff ? +diff[1] : null, summary: out.trim().split(/\r?\n/).filter((l) => /differences|matching|ERROR/.test(l)).join(" | ") };
-    if (f === master) report.check = c; else report.reviewCheck = c;
+    if (f === primary) report.check = c; else report.reviewCheck = c;
     if (chk.status !== 0 || (diff && +diff[1] !== 0)) { report.verdict = "FAIL"; return report; }
   }
 
   const ls = JSON.parse(rclone(["lsjson", jobRemote, "--files-only", "--no-mimetype", "--include", "/" + name, "--include", "/" + reviewName]).stdout);
   const link = (n) => { const e = ls.find((x) => x.Name === n); return e && e.ID ? `https://drive.google.com/file/d/${e.ID}/view` : null; };
-  const entry = ls.find((e) => e.Name === name);
-  report.link = link(name);
+  const entry = ls.find((e) => e.Name === path.basename(primary));
+  report.link = link(path.basename(primary));
   report.size = entry ? entry.Size : null;
-  report.review = files.length > 1 ? { name: reviewName, link: link(reviewName) } : "no review copy next to the master";
+  report.review = hasReview ? { name: reviewName, link: link(reviewName) } : "no review copy next to the master";
+  if (mode === "review") report.masterLocal = master;
 
   // Archive earlier versions of this shot (any file kind), only those at the top of the job folder.
   const top = JSON.parse(rclone(["lsjson", jobRemote, "--files-only", "--no-mimetype"]).stdout);
@@ -84,6 +92,11 @@ export function deliver(master, { remote = DEFAULT_REMOTE, dryRun = false, log =
     report.storage = { usedGiB: +(a.used / 2 ** 30).toFixed(1), totalGiB: +(a.total / 2 ** 30).toFixed(1), percent: +((a.used / a.total) * 100).toFixed(1) };
     report.storage.over80 = report.storage.percent > 80;
   } else report.storage = "rclone about failed: check drive.google.com/settings/storage";
+  // Keep _Current/Current-<JOB>/ pointing at the latest version of each shot. Never fails the delivery.
+  try {
+    const cur = syncCurrent({ remote, job }).jobs[0];
+    report.current = { folder: cur.folder, link: cur.link, added: cur.added.length, removed: cur.removed.length };
+  } catch (e) { report.current = "Current- folder sync failed: " + e.message.slice(0, 200); }
   report.frameio = "not automated yet (no Frame.io project link in PROJECT.md)";
   report.verdict = "PASS";
   return report;
