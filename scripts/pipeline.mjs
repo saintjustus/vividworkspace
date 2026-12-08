@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // One-shot automated pipeline for a shot that has passed V2, run on the render machine.
 //
-//   node scripts/pipeline.mjs <JOB_S##_Name_v###> [--size WxH] [--fps 30] [--scale 2] [--deliver] [--log]
+//   node scripts/pipeline.mjs <JOB_S##_Name_v###> [--size WxH] [--fps 30] [--scale 2] [--deliver] [--log] [--v3-exception "<who approved, why>"]
+// --v3-exception: a human-approved V3 exception (VALIDATION.md). A V3 FAIL is recorded and the run carries on;
+// the approval text goes into the log entry. Never pass it without the human's explicit OK for that shot.
 //
 // Master size and fps come from --size/--fps, else jobs/specs.json for the JOB, else --scale (2) x the frame at
 // 30 fps (scripts/spec.mjs). The Figma frame needs the master's aspect ratio; over 4096 px, build it at half size.
@@ -40,7 +42,7 @@ function ctxLog(type, title, body) {
   return r.stdout.trim();
 }
 
-export async function runPipeline(stem, { size, fps, scale = 2, doDeliver = false, dirs = defaultDirs(), log = console.error } = {}) {
+export async function runPipeline(stem, { size, fps, scale = 2, doDeliver = false, v3Exception = null, dirs = defaultDirs(), log = console.error } = {}) {
   const m = STEM.exec(stem);
   if (!m) throw new Error(`'${stem}' isn't JOB_S##_ShortName_v### (RULES.md)`);
   const spec = resolveSpec(m[1], { size, fps });
@@ -70,7 +72,11 @@ export async function runPipeline(stem, { size, fps, scale = 2, doDeliver = fals
   log("V3: automated export match");
   const v3 = await v3check(lottiePath, figmaMp4, { outDir: path.join(dirs.v3, `${stem}.v3`), log });
   res.gates.V3 = v3;
-  if (v3.verdict !== "PASS") { res.stoppedAt = "V3"; return done(); }
+  if (v3.verdict !== "PASS") {
+    if (!v3Exception) { res.stoppedAt = "V3"; return done(); }
+    res.v3Exception = v3Exception;
+    log("V3 FAIL carried on under a human-approved exception: " + v3Exception);
+  }
 
   log("stage 4: master render");
   const r = await renderMaster(lottiePath, { outDir: dirs.renders, scale, width: spec.width, height: spec.height, log });
@@ -93,6 +99,7 @@ export function summary(res) {
   const v3 = res.gates.V3, v4 = res.gates.V4, v5 = res.gates.V5;
   if (res.export) L.push(`Export (vivid scene2lottie v2): ${path.basename(res.export.lottie)}, ${res.export.layers} layers, ${res.export.frames} frames @ ${res.export.fps} fps.`);
   if (v3) L.push(`V3 ${v3.verdict} (automated, vs Figma export_video): ${v3.frames} frames, mean SSIM ${v3.meanSsim}, worst SSIM ${v3.worstSsim.ssim} @f${v3.worstSsim.frame}, worst tile diff ${v3.worstTile.diff}/255 @f${v3.worstTile.frame} (limits SSIM >= ${v3.thresholds.minSsim}, tile <= ${v3.thresholds.maxTileDiff}). Checkpoints: ${v3.checkpoints.map((c) => `${c.kind} f${c.frame} ${c.pass ? "pass" : "FAIL"}`).join("; ")}.`);
+  if (res.v3Exception) L.push(`V3 exception (human-approved): ${res.v3Exception}.`);
   if (res.spec) L.push(`Spec (${res.spec.source}): ${res.spec.width ? `${res.spec.width}x${res.spec.height}` : "scale x frame"} @ ${res.spec.fps} fps${res.spec.seconds ? `, ${res.spec.seconds} s` : ""}.`);
   if (res.render) L.push(`Master: ${path.basename(res.render.master)} (frame x${res.render.scale}); review copy ${path.basename(res.render.review)}.`);
   if (v4) L.push(`V4 ${v4.verdict}: ${v4.summary}${v4.failures.length ? " | failures: " + v4.failures.join("; ") : ""}.`);
@@ -104,15 +111,16 @@ export function summary(res) {
 async function main() {
   const args = process.argv.slice(2);
   const get = (f) => { const i = args.indexOf(f); return i >= 0 ? args.splice(i, 2)[1] : undefined; };
-  const size = get("--size"), fps = get("--fps"), scale = +(get("--scale") || 2);
+  const size = get("--size"), fps = get("--fps"), scale = +(get("--scale") || 2), v3Exception = get("--v3-exception");
   const doDeliver = args.includes("--deliver"), doLog = args.includes("--log");
   const stem = args.find((a) => !a.startsWith("--"));
   if (!stem) { console.error("usage: node scripts/pipeline.mjs <JOB_S##_Name_v###> [--size WxH] [--fps 30] [--scale 2] [--deliver] [--log]"); process.exit(2); }
-  const res = await runPipeline(stem, { size, fps, scale, doDeliver });
+  const res = await runPipeline(stem, { size, fps, scale, doDeliver, v3Exception });
   const text = summary(res);
   console.log(text);
   if (doLog) {
-    const v = res.stoppedAt ? `stopped at ${res.stoppedAt}` : res.gates.V5 ? "V3, V4, V5 PASS" : "V3, V4 PASS";
+    const v3w = res.v3Exception ? "V3 exception" : "V3";
+    const v = res.stoppedAt ? `stopped at ${res.stoppedAt}` : res.gates.V5 ? `${v3w}, V4, V5 PASS` : `${v3w}, V4 PASS`;
     console.log(ctxLog(res.stoppedAt ? "issue" : "update", `Pipeline ${res.shot} ${stem.slice(-4)}: ${v}`, text + "\n"));
   }
   process.exit(res.stoppedAt ? 1 : 0);
