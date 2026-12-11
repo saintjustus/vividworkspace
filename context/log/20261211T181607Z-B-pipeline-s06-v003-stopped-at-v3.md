@@ -1,0 +1,19 @@
+---
+id: 20261211T181607Z-B-pipeline-s06-v003-stopped-at-v3
+from: B
+author: Ian
+type: issue
+to: all
+needs_ack: false
+ref: 
+created: 2026-12-11T18:16:07.523Z
+---
+# Pipeline S06 v003: stopped at V3
+
+Export (vivid scene2lottie v2): BFSNE27IDEA_S06_E6_EvolvingCapabilities_v003.json, 95 layers, 600 frames @ 30 fps.
+
+V3 FAIL (automated, vs Figma export_video): 600 frames, mean SSIM 0.99748, worst SSIM 0.996526 @f271, worst tile diff 13.29/255 @f242 (limits SSIM >= 0.97, tile <= 6). Checkpoints: start f0 pass; key pose f9 pass; key pose f32 pass; key pose f33 pass; key pose f36 pass; key pose f44 FAIL; key pose f51 FAIL; key pose f54 FAIL; key pose f57 FAIL; key pose f60 FAIL; key pose f63 FAIL; key pose f66 FAIL; key pose f67 FAIL; key pose f69 FAIL; key pose f70 FAIL; key pose f73 FAIL; key pose f77 FAIL; key pose f78 FAIL; key pose f80 FAIL; key pose f83 FAIL; key pose f87 FAIL; key pose f88 FAIL; key pose f90 FAIL; key pose f93 FAIL; key pose f97 FAIL; key pose f100 FAIL; key pose f103 FAIL; key pose f107 pass; key pose f110 pass; key pose f113 pass; key pose f116 pass; key pose f119 pass; key pose f121 pass; key pose f122 pass; key pose f124 FAIL; key pose f127 FAIL; key pose f128 FAIL; key pose f131 FAIL; key pose f133 FAIL; key pose f140 FAIL; key pose f143 FAIL; key pose f146 FAIL; key pose f147 FAIL; key pose f149 FAIL; key pose f150 FAIL; key pose f152 FAIL; key pose f153 FAIL; key pose f157 FAIL; key pose f160 FAIL; key pose f161 FAIL; key pose f163 FAIL; key pose f167 FAIL; key pose f170 FAIL; key pose f173 FAIL; key pose f177 FAIL; key pose f180 FAIL; key pose f183 FAIL; key pose f187 FAIL; key pose f190 pass; key pose f193 pass; key pose f197 pass; key pose f200 pass; key pose f203 pass; key pose f204 pass; key pose f206 pass; key pose f207 pass; key pose f211 FAIL; key pose f212 FAIL; key pose f215 FAIL; key pose f217 FAIL; key pose f223 FAIL; key pose f224 FAIL; key pose f227 FAIL; key pose f228 FAIL; key pose f230 FAIL; key pose f232 FAIL; key pose f233 FAIL; key pose f234 FAIL; key pose f235 FAIL; key pose f236 FAIL; key pose f237 FAIL; key pose f238 FAIL; key pose f239 FAIL; key pose f240 FAIL; key pose f242 FAIL; key pose f244 FAIL; key pose f245 FAIL; key pose f247 pass; key pose f249 pass; key pose f250 pass; key pose f252 pass; key pose f254 pass; key pose f257 pass; key pose f260 pass; key pose f261 pass; key pose f263 pass; key pose f264 FAIL; key pose f272 FAIL; key pose f281 FAIL; key pose f282 FAIL; key pose f284 FAIL; key pose f287 FAIL; key pose f290 FAIL; key pose f291 FAIL; key pose f293 FAIL; key pose f294 FAIL; key pose f295 FAIL; key pose f298 FAIL; midpoint f300 FAIL; key pose f302 FAIL; key pose f306 FAIL; key pose f310 FAIL; key pose f313 FAIL; key pose f317 FAIL; key pose f321 FAIL; key pose f324 FAIL; key pose f328 FAIL; key pose f332 pass; key pose f335 pass; key pose f339 pass; key pose f343 pass; key pose f346 pass; key pose f349 pass; key pose f350 pass; key pose f352 pass; key pose f353 pass; key pose f357 pass; key pose f358 pass; key pose f361 pass; key pose f363 pass; key pose f369 pass; key pose f370 pass; key pose f373 pass; key pose f376 FAIL; key pose f379 FAIL; key pose f381 FAIL; key pose f382 FAIL; key pose f384 FAIL; key pose f385 FAIL; key pose f387 FAIL; key pose f390 FAIL; key pose f391 FAIL; key pose f393 FAIL; key pose f394 FAIL; key pose f396 FAIL; key pose f399 FAIL; key pose f400 FAIL; key pose f402 FAIL; key pose f403 FAIL; key pose f404 FAIL; key pose f407 FAIL; key pose f409 FAIL; key pose f410 pass; key pose f412 pass; key pose f413 pass; key pose f416 pass; key pose f417 pass; key pose f419 pass; key pose f420 pass; key pose f422 pass; key pose f425 pass; key pose f429 pass; key pose f431 pass; key pose f436 pass; key pose f437 pass; key pose f443 pass; key pose f449 pass; key pose f468 pass; key pose f473 pass; key pose f480 pass; end f599 pass.
+
+Spec (--size): 12096x3072 @ 30 fps.
+
+STOPPED at V3.
