@@ -2,6 +2,12 @@
 
 Read before every BFS design session. Each line gives its source: job, round or revision, date (2026), and whether it came from the **client**, from **Ian**, or is **ours** (a technical decision). "Rev" = NYSE Option 2 revision; see HISTORY.md. When the client states a new standing preference, add it here with its source.
 
+## Keeping this page current (rule, Isaiah, 8 Dec)
+- Both agents update this page actively. Triggers: any BFS feedback round, a note from Ian or the client, an approval, change or scrap on the Figma Review Board, a delivered round with no complaints, and any pattern that repeats across two or more decisions.
+- Stated preferences go in Clear NO / Clear YES with their source. Patterns we infer go in **Inferred taste**, marked as inferred; any stated line beats an inferred one. When a stated line contradicts an inferred one, delete or rewrite the inferred line.
+- Conflicts go in "Not settled" with the question for Ian, never quietly resolved.
+- **No edit is final until** (1) the editing agent logs a `proposal` addressed to the peer with the exact change and `--needs-ack`, (2) the peer acks, and (3) Isaiah or Ian OKs it in chat. Then the proposer commits and logs `applied --ref <id>`.
+
 ## Clear NO
 | # | Never | Source |
 |---|---|---|
@@ -9,7 +15,7 @@ Read before every BFS design session. Each line gives its source: job, round or 
 | N2 | Upscaling a photo past its native pixels. **Only exception:** the NYSE two-men (Portland 300) hero at 1.217×, which the client asked for | client, standing; exception Rev C/D, 8 Nov |
 | N3 | Faux-3D extensions or fake depth in 2D work. 3D lives only in its own option (NYSE Option 4) | client, R2–R3 ("keep it 2D minimal") |
 | N4 | Elements vanishing abruptly; fast wipes | client, standing |
-| N5 | Fast or frantic motion, even when the brief says "turn it up to 11" | client, NE27 brief, 24 Nov |
+| N5 | Fast or frantic motion, even when the brief says "turn it up to 11" | client, NE27 brief, 24 Nov; Ian, 8 Dec (CYL S01 map scroll still too fast: slow it by 50 %+) |
 | N6 | Line-drawing illustrations or self-drawing blueprints in graphic-only work ("make it more like shapes, lines and typography instead of drawings and animations") | client, NE27 graphic v01 rejected, Nov |
 | N7 | Zoom or push on the grid tiles; a card zooming out or enlarging; the hero card shrinking | client, Rev C/E (8 Nov), Rev F (8 Nov), Rev G (9 Nov) |
 | N8 | A white bar or shadow on the navy → Limestone swipe | client, Rev B, 7–8 Nov |
@@ -30,6 +36,10 @@ Read before every BFS design session. Each line gives its source: job, round or 
 | N23 | Delivering NYSE masters as Google Drive, WeTransfer or Dropbox links (NYSE uses its own upload link) | NYSE spec, 3 Nov |
 | N24 | Fast moves in 3D, including the hero swing-out toward the camera; stop-start motion | client, Option 4 v2, 9 Nov |
 | N25 | Vignette, grain, colour fringing or lens flare in 3D renders that get warped onto the canvas | ours, Option 4 |
+| N26 | A visible seam on a wrapping display (cylinder, Halo). x 0 and x W must match whether the content is full width or split into halves, thirds or quadrants | Ian, NE27 CYL, 6 Dec |
+| N27 | Large white fields on the cylinder (blinding); text or key content in its bottom ~15 % | client, NE27 LED creative brief |
+| N28 | Repetitive diagonal cross-swipes on the hallway wall (last year's loop leaned on them) | client, NE27 LED creative brief |
+| N29 | Hallway content over the door dead zones (bottom ~830 px under each door; exact pixels TBD from Encore) | Encore spec, NE27 |
 
 ## Clear YES
 | # | Always / approved | Source |
@@ -58,9 +68,32 @@ Read before every BFS design session. Each line gives its source: job, round or 
 | Y22 | Ask clarifying questions when a brief is ambiguous | Ian, standing |
 | Y23 | BT.709 tagged encodes, checked by decoding a Dark Navy pixel to (12, 38–39, 71) | ours, Rev G, 9 Nov |
 | Y24 | Option 4 v2 look: daylight, more reflective crane paint, hook block and sling legs, slow eased motion | client, 9 Nov |
+| Y25 | The hallway is one combined canvas: West + South side by side (built 4032×1024, rendered 3×). Each face may move and read on its own; crossing the corner is optional | Ian, 6 Dec; client brief |
+| Y26 | Cylinder content is two-sided or loosely mirrored, on Dark Navy or Builder Blue, and wraps seamlessly | client, NE27 LED creative brief |
+| Y27 | Halo (was "ring"): logos and slogans, mostly slow, with the occasional eye-catching swipe, slide or spin. White / Limestone backgrounds are allowed here only | client brief; renamed Halo by Ian, 7 Dec |
+| Y28 | Stats: use the creative brief's figures. National figures look different from single-facility ones: national = big Accent Blue box + "NATIONWIDE" chip; single facility = small Builder Blue chat-bubble on a map node | client brief; built at Ian's request, 7 Dec |
+| Y29 | Sponsor slides: tier sizes XL / L / M / S / XS; everything above the door dead zones | Ian, 7 Dec |
+| Y30 | Colourways and variants use the brand palette only | Ian, 7 Dec |
+| Y31 | Build and preview in Figma; render only when Ian asks. Drive gets clean (unwatermarked) 1080p review copies; masters only when he asks. No watermarks from 8 Dec | Ian, 7–8 Dec |
+| Y32 | Kit S07_Lines_Subtle and S08_Lines_Network are approved reusable animations (page NE27 Animated Assets) | Ian, Review Board, 8 Dec |
+
+## Inferred taste (ours; a stated line always wins)
+| # | Default | Evidence |
+|---|---|---|
+| T1 | When unsure, go slower. Every speed note so far has asked for slower, never faster | N5, N24, Ian's CYL scroll note (8 Dec) |
+| T2 | Continuity over cuts: borders lead entrances and exits, section joins are smoothed, wraps are seamless | Y7, Y15, N4, N26; S10/S11 joins (7 Dec) |
+| T3 | One system at every scale: header box with One Dot, border with square corner nodes, Digital Blue rules and nodes | Y12, Y32, NE27 ideation; untested with the client |
+| T4 | Real over fake: authentic photos, real architecture, real Brother 1816 vectors over stand-ins, validated names and numbers | Y8, Y19, N3, N19, Y28 |
+| T5 | Restraint in colour: brand palette, dark LED backgrounds except on the Halo | Y26, Y27, Y30 |
+| T6 | Ian picks from options. Give him several previewed variants (colourways, transitions, ideation examples) and let him approve, change or scrap on the Review Board | 12 colourways, 21 transitions, E1-E9 (7-8 Dec) |
 
 ## Not settled yet (don't treat as yes or no)
 - NE27 **photo v01** vs **graphic v02**: both delivered, no feedback yet.
 - NYSE Rev J: delivered; final client sign-off not recorded.
 - Option 4: Kenworth model licence and badges not approved.
 - The guide's Builder Tab, Scroll Bar, content box/CTA pill and product chip haven't been shown to the client in motion.
+- **Faux 3D, zoom and parallax on NE27.** N3 and N7 (from NYSE rounds) forbid faux depth and zooming grid tiles, but the NE27 plan direction is "faux 3D from 2D" and the delivered transitions ZoomPlates, ZoomIris, ParallaxRight and GridZoomIn use it. Question for Ian: are N3/N7 NYSE-only, or BFS-wide?
+- **Diagonal slash transitions** (SlashInterlock, SlashWave, SlashChevron) vs N28. Probably fine used once each and not back to back; Ian to confirm.
+- **Sponsor logos on white boxes or straight on the brand background:** S27–S29 use white boxes, S30–S32 don't (built at Ian's request, 7 Dec); no preference stated yet.
+- **Brief stats** are working figures until BFS validates them (plan Q5).
+- **NE27 transitions, sponsor slides, colourways 1-12 and ideation E1-E9:** built or delivered as review copies; no client feedback yet.
