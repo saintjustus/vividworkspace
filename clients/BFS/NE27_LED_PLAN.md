@@ -44,6 +44,28 @@ Production notes:
 
 ---
 
+### 1d. Content themes (creative brief): 12 in total
+Taken from `NE 2027_LED Creative Brief for Ian.docx` (re-sent by Ian 14 Dec 2026). These 12 are the units of the client asset tracker: one row per theme. The ✅ marks are copied from the brief; it doesn't say what they mean.
+
+| # | Display | Content theme | Headline | What the brief asks to feature |
+|---|---|---|---|---|
+| H1 | Hallway | Evolving Capabilities | AS THE WAY YOU BUILD EVOLVES, SO DO WE. | Automated manufacturing, precision cutting equipment, 3D building models, digital tools, factory-built components being installed |
+| H2 | Hallway | Builder Audiences | THERE IS NO ONE WAY TO BUILD. | Four audiences, each with its headline: Production (Every Day Matters.: active developments, repeatable plans, crews framing), Custom (Your Name Goes on Every Detail.: distinctive homes, architectural details, craftsmanship), Repair & Remodel (Your Time Belongs on the Job.: active remodels, trades in existing homes), Multi-Family (One Project. Not a Hundred Orders.: large-scale residential, many units). Resolve to BFS logo + Built for How You Build™ |
+| H3 | Hallway | Breadth of Offering | WE BRING MORE OF THE JOB TOGETHER. | Stages of residential construction: design and structural framing through windows, doors, siding, millwork, finished interiors |
+| H4 | Hallway | National Scale & Local Expertise | NATIONAL RESOURCES. LOCAL EXPERTISE. | Aerial footage of BFS facilities, lumberyards, delivery fleets, local specialists, employees with customers |
+| H5 | Hallway | Sponsor Recognition ✅ | THANK YOU TO OUR SPONSORS | Sponsor logos in a clean, consistent treatment, by tier (Platinum, Gold, etc.); logos and placement rules to follow |
+| C1 | Cylinder | Enterprise Capabilities | OUR CAPABILITIES. YOUR COMPETITIVE ADVANTAGE. | Used periodically through the loop with the BFS logo and Built for How You Build™ ("the whole enchilada") |
+| C2 | Cylinder | National Network ✅ | NATIONAL RESOURCES. LOCAL EXPERTISE. | U.S. map, facility locations, aerials of manufacturing, distribution centres, lumberyards; national footprint stats (Jack to validate) |
+| C3 | Cylinder | Advanced Manufacturing ✅ | MORE PRECISION. LESS WORK ON SITE. | Truss and wall panel production, READY-FRAME®, EWP processing, door manufacturing, custom millwork; automated equipment, lines, capacity stats, components installed on site |
+| C4 | Cylinder | Design & Estimating ✅ | SOLVE IT ON PAPER. NOT ON THE JOBSITE. | Designers with architectural plans, 3D models, structural designs, material takeoffs |
+| C5 | Cylinder | Delivery & Installed Services ✅ | WE BRING MORE OF THE JOB TOGETHER. | Material staging, loading trucks, coordinated jobsite deliveries, crane lifts, BFS installation crews |
+| C6 | Cylinder | People & Expertise ✅ | EXPERTISE BEYOND THE PRODUCT. | Window and door specialists, custom millwork experts, sales reps reviewing plans with builders, BFS people on jobsites with customers |
+| C7 | Cylinder | Digital Solutions ✅ | MORE CONTROL OVER EVERY JOB. | Real interfaces and demos of myBLDR, Digs, Paradigm Vendo (quoting, estimating, project management, collaboration); Jack and Pedro to supply |
+
+Mapping to the older ideation codes (`NE27_IDEATION.md`): E1 = C3, E2 = C4, E3 = C5, E4 = C6, E5 = C7, E6 = H1, E7 = H2, E8 = H3, E9 = H4. The ideation had no entries for H5, C1 or C2: Sponsor Recognition was built as sponsor slides (Hall S27–S32), and Enterprise Capabilities and National Network were treated as the cylinder's recurring logo lockup and U.S. map home base (Cyl S01) rather than themes of their own.
+
+Asset sources (brief): Pedro, builder, jobsite, facility and customer footage; Carney, photography, logos and graphic assets; Jack, validated statistics and digital-product assets. Working stats needing validation: lumber 2.55 billion board feet capacity; 270,000 truss packages a year; 12,600 wall panel packages a year; 2.75 million+ window units in 2025; 10 million+ doors a year; about 572,000 home door packages a year. Jack also to source: total locations and states, manufacturing facilities by type, design and estimating headcount, fleet size and annual deliveries, installed services volume, on-time-in-full %. Keep national figures visually distinct from single-facility figures.
+
 ## 2. Design direction (applies to everything)
 - **Moving through a network** (Ancestry "family connections", Framework Films "Frame by Frame"): a tracing marker or bright dot leads the camera along growing lines and nodes, so separate images read as one journey. Ties to the brand's Digital Blue rules, nodes and One Dot.
 - **Hulu-style box borders** (vimeo.com/529413459) on brand text boxes: borders draw on, chase, and lead the exit. One system used from big headers down to small "chat-bubble" info boxes.
