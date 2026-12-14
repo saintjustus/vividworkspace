@@ -458,7 +458,10 @@ export function convert(scene, opts = {}) {
     const fn = xy ? (v) => { const s = vec(v); return [r4(100 * sx * s.x), r4(100 * sy * s.y), 100]; } : (x, y) => [r4(100 * sx * x), r4(100 * sy * y), 100];
     return prop(inputs, fn, { where: n.name });
   }
-  function rotationProp(n, base) { return prop([{ track: tk(n, "ROTATION"), base: 0 }], (v) => [r4(base - num(v, n))], { where: n.name }); }
+  // Figma's ROTATION turns the node inside its parent's space; Lottie layers here sit in frame space, so a
+  // mirrored parent (negative determinant, e.g. a flipped hand) reverses the on-screen direction.
+  const parentSign = (n) => { const p = n.parent && byId.get(n.parent); if (!p || !p.m) return 1; const [a, c, , b, d] = p.m; return a * d - b * c < 0 ? -1 : 1; };
+  function rotationProp(n, base) { const sg = parentSign(n); return prop([{ track: tk(n, "ROTATION"), base: 0 }], (v) => [r4(base - sg * num(v, n))], { where: n.name }); }
   const nodeCentre = (n) => { const [a, c, e, b, d, f] = n.m; return [r4(a * n.w / 2 + c * n.h / 2 + e), r4(b * n.w / 2 + d * n.h / 2 + f)]; };
   const decompose = (m) => { const [a, c, , b, d] = m; const sx = Math.hypot(a, b) || 1; return { sx, sy: (a * d - b * c) / sx, rot: (Math.atan2(b, a) * 180) / Math.PI }; };
   // A leaf's shape layer transform; withTracks=false gives the static pose (layer inside a node precomp).
