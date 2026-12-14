@@ -7,7 +7,7 @@ Read order: this file, then `BRAND.md`, then `brand_tokens.json`.
 ## Jobs
 | Job | What | State |
 |---|---|---|
-| `ESPGS` | Static "company name" header slides for the GS centre screen (screen 3, 3456×1920), built to look good behind a team photo | Contact sheet of looks on Figma page **ESP GS Screens** (14 Dec 2026), awaiting Ian's pick |
+| `ESPGS` | Static "company name" header slides for the GS centre screen (screen 3, 3456×1920), built to look good behind a team photo | Figma page **ESP GS Screens**: looks S01–S08 (v001 contact sheet); S09–S13 = 5 s intro + hold animations of S01, S02, S03, S05, S07; S14–S21 = new statics (v002 contact sheet; S14–S17 riff on the strongest looks with S03 leading, S18–S21 dark with subtle 3D). All 14 Dec 2026, awaiting Ian's pick |
 
 ## Source material
 - `ESPBrand_Guidelines.pdf` (20 pages, 1920×1080 pt), from Ian in `G:\My Drive\VividWorkspace_Delivery\ESPBrand_Guidelines.pdf`. A local copy and vector extracts (SVG per element) are in `MotionPipeline\clients_src\ESP\` on DESKTOP-0KMSU9O, not in git.
@@ -18,3 +18,7 @@ Five LED screens of 3456×1920 each (whole wall 17280×1920), 30 fps. Screen 3 i
 
 ## Brief (Ian, 14 Dec 2026)
 "Focus the center screen for an eye catching Company Name header slide that will look great in a team picture. Get creative on the different contact sheet looks. Feel free to edge out of the brand guidelines to make something unique."
+
+## Notes for building
+- S18–S21 use Figma 3D transforms (perspective scenes). They're stills; if one is picked for motion, check how the 3D exports before planning a Lottie route (3D isn't in docs/FIGMA_EFFECTS.md).
+- Animation previews (Figma export, not masters) and contact sheets live in `MotionPipeline\clients_src\ESP\previews` and `...\contact` on DESKTOP-0KMSU9O.
