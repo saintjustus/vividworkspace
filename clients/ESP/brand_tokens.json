@@ -1,0 +1,8 @@
+{
+  "client": "ESP",
+  "name": "Eventive Show Productions",
+  "colors": { "brown": "#7D6645", "pink": "#D66699", "charcoal": "#373737", "white": "#FFFFFF" },
+  "fonts": { "display": "RAYED Regular (outlined vectors only)", "body": "Montserrat" },
+  "tagline": "we know what you want",
+  "figma": { "file": "CTcVYJUV92nVf6J8hKyAXQ", "page": "ESP GS Screens", "components": "ESP_BrandAssets (components)" }
+}

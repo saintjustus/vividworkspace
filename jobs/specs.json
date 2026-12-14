@@ -8,5 +8,6 @@
   "BFSNE27CYL": { "width": 4606, "height": 1728, "fps": 30, "note": "Ground-supported expo LED cylinder, size confirmed 2026-12-07; seamless wrap. v001 frames were built at the old 3840x1080 placeholder (1920x540 at 2x) and need rebuilding at the new aspect" },
   "BFSNE27RING": { "width": 10752, "height": 384, "fps": 30, "note": "Flown Halo (formerly called the ring), size confirmed 2026-12-07; seamless wrap. v001 was built at the old 3840x320 placeholder (1920x160 at 2x)" },
   "BFSMOGRAPH": { "width": 3840, "height": 2160, "fps": 30, "seconds": 10, "note": "BFS code-built (mograph renderer) pieces; S01 photo-mosaic particle collage of the slogan (Isaiah, 13 Dec 2026)" },
-  "VIVIDDEMO": { "width": 1920, "height": 1080, "fps": 30, "seconds": 54, "note": "Internal demo reel of what Remotion can do: 2.5D, Remotion compositing on Figma shots, 3D (Remotion + three.js); code-built (mograph renderer), Ian 14 Dec 2026" }
+  "VIVIDDEMO": { "width": 1920, "height": 1080, "fps": 30, "seconds": 54, "note": "Internal demo reel of what Remotion can do: 2.5D, Remotion compositing on Figma shots, 3D (Remotion + three.js); code-built (mograph renderer), Ian 14 Dec 2026" },
+  "ESPGS": { "width": 3456, "height": 1920, "fps": 30, "seconds": 10, "note": "Eventive Show Productions (production partner): static GS centre-screen header slides, screen 3 of the NE27 five-screen General Session stage; stills, held as needed, Ian 14 Dec 2026" }
 }

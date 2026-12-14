@@ -5,6 +5,7 @@ One folder per client, named by its **client code** (capitals and digits, e.g. `
 | Code | Client | Context | Asset library (Google Drive) |
 |---|---|---|---|
 | `BFS` | Builders FirstSource (NYSE: BLDR) | [`clients/BFS/`](BFS/README.md) | `VividWorkspace_Delivery/_clients/BFS/` |
+| `ESP` | Eventive Show Productions (production partner) | [`clients/ESP/`](ESP/README.md) | `VividWorkspace_Delivery/_clients/ESP/` (brand guide PDF only for now) |
 
 ## What each client folder holds
 | File | Contents |
