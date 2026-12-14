@@ -71,6 +71,34 @@ Approved contrast pairs: Navy + Limestone type + Safety Green accent · Limeston
 
 Review Board: section "Round 6 · 2026-12-12" (309:43), left of Round 5, one card per frame, status Needs review.
 
+
+### R2 iterations, 13 Dec (Isaiah: more photos, NYSE Rev J outcrops, cross-screen swipes that trade assets)
+| Frame | Node | Length | Preflight (V2) | Story |
+|---|---|---|---|---|
+| `[A] S38_R6_Hero_BuiltForHow_R2` | 320:47 (page NE27 Hallway Combined, x 8864 y 1224) | 30 s | READY: 0 BLOCK, 27 WARN (photos) | Act 1: lockup + crew/nailer cards on West, wall/truck/crane on South. A swipe crosses the corner West → South, and the faces trade cards (West 4: truck, wall, crane, fleet; South 3: crew, nailer, kitchen). A swipe back South → West leads into the finale: lockup on navy + crew hero card (West), worker card + body line (South) |
+| `[A] S04_R6_MissionControl_R2` | 322:47 (page NE27 Expo Cylinder, x 7909) | 60 s seamless | READY: 0 BLOCK, 34 WARN (photos) | ONE JOB. / MADE. STAGED. BUILT. → MADE IN UTAH (fork, factory, house) → STAGED IN COLORADO (whfork, fleet, worker) → BUILT IN FLORIDA (crane, wall, crew) → WE BRING MORE OF THE JOB TOGETHER. (truck, nailer) → national. Each chapter's swipe travels around the cylinder, and the halves trade cards under it |
+
+Outcrop cards follow BRAND.md "Photo card" + "Subject pop-out" and YES_NO Y2/Y10/N11: one card size per layout, every corner rounded (cut-out clip corners too), the background rises from the subject (mask grows from the lower 42 %), and the cut-out breaks only the edges listed per card; the other edges crop flush. Photos and cut-outs are the 13 prepared cards from Drive `03_assets/cards` (`cards.json` placements), uploaded to page Static Assets on 13 Dec; the rejected `yard` cut-out is not used (N18). All are 1.7–3.9k px stand-ins (the hallway at 3× needs ≥ 7296 px per face).
+Figma image hashes of the uploaded cards (photo, cut-out):
+
+| Card | Photo | Cut-out |
+|---|---|---|
+| nailer | `c1a925a118c4d3e2da0c365a077bc72ebbf82b61` | `1d4357eba25e74a1fc3064882aaafc4190edf5b4` |
+| truck | `bd8d520631ebb9da3d40483449796bd4863c1ab7` | `f32c06a4775562fff74ced7a2abf67651beb630f` |
+| fork | `584f5c33b5e42d120e37beb34731ed3edaa28ad5` | `6d10fc34ee7157729c2b17a531222e0dfe19df38` |
+| wall | `4e9891f17203860258b7f93e46c26d7375b7f6cc` | `e5a1527834345ba718566d844d6f3894dfca0cd8` |
+| crane | `5ecc1c4b3542b651cfdbe39949af2683877dd13f` | `e262073b0a1f31811e8de442ff143b9995a80767` |
+| kitchen | `c0e0289cefe7efc42e237508f84665f495246f11` | `96bf656fe9367bf3f05e98ecbcb97dd332cb8d3d` |
+| house | `e923714fc964794334b49f7e74bb930c7ba93371` | none (photo only) |
+| worker | `6e6830042a8dcd214b7fd7786a4447eea6d3f39b` | none (photo only) |
+| crew | `48c29c8f3427db7ed3a322cb3787b01178439b69` | `3127ac0021cb0e94fbf8e33cb1533ff08948d3f0` |
+| factory | `38f182818c82f54e780f19ab515fba25aef6c490` | none (photo only) |
+| yard | `380679adeee8858ede566b106db034c0cd65fc9a` | none (photo only) |
+| fleet | `4f71c5371e97e65a13c1a9a07f55f20f2c08512c` | `354d63a14976526dabdc927393e7f40b3f6960dd` |
+| whfork | `19667c74620ba91b935ce031661d44fb2cc3e339` | `b515ed0b0ffa786705f498cd6ab972fe161d8ba9` |
+
+Open: the UT / CO / FL story and the market labels (Salt Lake City, Denver, Orlando) need client confirmation; the photos were shot in Salt Lake and Denver, Florida is from the crane / FL Day 3 set.
+
 Next, once these four are approved: the hallway theme stories (E6–E9 rebuilt to R11/R12 with full-bleed photography), the cylinder theme chapters (E1–E5 rebuilt inside the Mission Control environment), and the 5-minute loop running orders.
 
 ## 4. Retire or park (on approval, nothing deleted)
