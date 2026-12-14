@@ -214,6 +214,51 @@ function ParticleBand({ shot, vp, k, t, cam, figCam, parts, keep, overlay }) {
   return <canvas ref={ref} width={Math.round(vp.w * k)} height={Math.round(vp.h * k)} style={{ position: "absolute", left: 0, top: 0, width: vp.w * k, height: vp.h * k }} />;
 }
 
+// ---------------------------------------------------------------- beacons (shot.BEACONS)
+// A Figma marker lifted off its layer into the 3D space: the Figma marker (and its pulse) are hidden in that
+// layer's Lottie, and drawn here instead as a square pin hovering above the map plane, with a soft shadow on the
+// map below it and rings that close in on it. `at` is the marker centre in viewport coords at rest; it moves with
+// the camera layer's Figma zoom (q = A + S * p), and its size and hover height scale with that zoom.
+/** A copy of a Lottie without the layers whose names (tag stripped) are in `hide`, in the root and in precomps. */
+function withoutLayers(json, hide) {
+  if (!hide || !hide.length) return json;
+  const drop = (layers) => layers.filter((l) => !hide.includes(stripTag(l.nm || "")));
+  return { ...json, layers: drop(json.layers), assets: (json.assets || []).map((a) => (a.layers ? { ...a, layers: drop(a.layers) } : a)) };
+}
+const frac = (x) => x - Math.floor(x);
+function Beacon({ b, t, figCam, k, pad, vp, place }) {
+  const S = figCam.S;
+  const qx = figCam.Ax + S * b.at[0], qy = figCam.Ay + S * b.at[1];      // viewport coords on the map plane
+  const sz = b.size * S;                                                 // the marker's size as Figma draws it
+  const bob = 1 + b.bob * Math.sin((2 * Math.PI * t) / b.bobPeriod);
+  const hover = Math.min(b.hover * S, b.maxHover) * bob;                 // design px above the map plane
+  const rgb = hex(b.color).join(",");
+  const focus = (b.rings.focus || []).reduce((m, [a, c]) => Math.max(m, ss(a - 0.6, a, t) * (1 - ss(c, c + 0.6, t))), 0);
+  const ringA = b.rings.alpha[0] + (b.rings.alpha[1] - b.rings.alpha[0]) * focus;
+  const X = (x) => (pad + x) * k, Y = (y) => (pad + y) * k;
+  const at = (x, y, w, h, extra) => ({ position: "absolute", left: X(x) - (w * k) / 2, top: Y(y) - (h * k) / 2, width: w * k, height: h * k, ...extra });
+  // On the map plane: the shadow (offset away from the light, softer the higher the pin) and the inward rings.
+  const shW = sz * (1.7 + hover / 80);
+  const ground = [
+    <div key="shadow" style={at(qx + hover * 0.9, qy + hover * 1.2, shW, shW, {
+      borderRadius: "50%", background: `radial-gradient(circle, rgba(2,6,16,${(0.85 - Math.min(0.25, hover / 260)).toFixed(3)}) 0%, rgba(2,6,16,0.35) 32%, rgba(2,6,16,0) 66%)` })} />,
+    // where the pin would touch the map: a faint footprint the rings close in on
+    <div key="foot" style={at(qx, qy, sz * 0.55, sz * 0.55, { border: `${Math.max(1, sz * 0.05 * k).toFixed(2)}px solid rgba(${rgb},0.35)` })} />,
+    ...Array.from({ length: b.rings.count }, (_, i) => {
+      const u = frac(t / b.rings.period + i / b.rings.count);            // 0 -> 1: the ring closes in on the pin
+      const e = 1 - Math.pow(1 - u, 2);
+      const d = sz * (b.rings.from + (1.15 - b.rings.from) * e);
+      const a = ringA * Math.pow(Math.sin(Math.PI * u), 1.4);
+      const bw = Math.max(1 / k, Math.min(3, sz * 0.09));
+      return <div key={`ring${i}`} style={at(qx, qy, d, d, { borderRadius: "50%", boxSizing: "border-box", border: `${(bw * k).toFixed(2)}px solid rgba(${rgb},${a.toFixed(3)})` })} />;
+    }),
+  ];
+  // The pin itself, at the hover height: the Figma square with a soft glow.
+  const pin = <div style={at(qx, qy, sz, sz, { background: b.color, boxShadow: `0 0 ${(sz * 0.9 * k).toFixed(2)}px rgba(${rgb},0.45)` })} />;
+  return <>{place(0, ground, "g")}{place(hover, pin, "p")}</>;
+}
+const ss = (a, b, x) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
+
 // ---------------------------------------------------------------- one viewport (a screen half) with its layers
 function Viewport({ shot, vp, pad, k, t, data, flat }) {
   // flat: no depth, no camera move, no particles. The layers must then match Figma's own render (layer check).
@@ -262,6 +307,21 @@ function Viewport({ shot, vp, pad, k, t, data, flat }) {
     }
     return out;
   }, [t, k, flat, shapes, vp]); // eslint-disable-line react-hooks/exhaustive-deps
+  // A plane at depth zl (design px) above the camera layer's plane, with the camera orbit and dolly but no pose of
+  // its own; compensated (scale s) so that, with the camera centred, it sits exactly where Figma draws it.
+  const place = (zl, children, key) => {
+    const s = (P - zl) / P, F = P / (P - (zl + cam.dolly));
+    const ox = cam.dx * (1 - F / R), oy = cam.dy * (1 - F / R);
+    const transform = `translate(${(ox * k).toFixed(3)}px, ${(oy * k).toFixed(3)}px) scale(${(1 / R).toFixed(6)}) perspective(${(P * k).toFixed(1)}px) translateZ(${(cam.dolly * k).toFixed(3)}px) rotateX(${cam.rx.toFixed(4)}deg) rotateY(${cam.ry.toFixed(4)}deg) translateZ(${(zl * k).toFixed(3)}px) scale(${s.toFixed(6)})`;
+    return <div key={key} style={{ position: "absolute", left: -pad * k, top: -pad * k, width: (vp.w + 2 * pad) * k, height: (vp.h + 2 * pad) * k, transformOrigin: `${cx}px ${cy}px`, transform }}>{children}</div>;
+  };
+  const beacons = flat ? [] : (shot.BEACONS || []);
+  const hideIn = useMemo(() => {
+    const out = {};
+    for (const b of beacons) out[b.layer] = [...(out[b.layer] || []), ...b.hide];
+    return out;
+  }, [shot, flat]); // eslint-disable-line react-hooks/exhaustive-deps
+  const lottieFor = useMemo(() => Object.fromEntries(vp.layers.map((L) => [L.file, withoutLayers(data[L.file], hideIn[stripTag(L.name)])])), [vp, data, hideIn]);
   const band = (b) => <ParticleBand key={`band_${b.name}`} shot={shot} vp={vp} k={k} t={t} cam={cam} figCam={figCam} parts={parts[b.name]} keep={keep} overlay={!!b.overlay} />;
   const bandsBefore = (name) => flat ? [] : shot.PARTICLES.bands.filter((b) => b.before === name && b.count > 0).map(band);
   return (
@@ -295,9 +355,10 @@ function Viewport({ shot, vp, pad, k, t, data, flat }) {
               transformOrigin: `${cx}px ${cy}px`,
               transform,
             }}>
-              <Lottie animationData={data[L.file]} loop={false} renderer="svg"
+              <Lottie animationData={lottieFor[L.file]} loop={false} renderer="svg"
                 style={{ width: L.w * k, height: L.h * k, lineHeight: 0, overflow: "hidden" }} />
             </div>
+            {beacons.filter((b) => b.layer === name).map((b) => <Beacon key={`beacon_${b.name}`} b={b} t={t} figCam={figCam} k={k} pad={pad} vp={vp} place={place} />)}
           </React.Fragment>
         );
       })}

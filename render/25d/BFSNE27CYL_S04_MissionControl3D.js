@@ -22,6 +22,11 @@
 // own 1.5-2 s move windows instead of Figma's 0.6-0.8 s fades. The WE BRING MORE OF THE JOB TOGETHER headline flies
 // in from much deeper, and the photo spins away as it shrinks. The return to COAST TO COAST is one big 3D spin: the
 // camera swings about 30 degrees and the words turn in from about 150 degrees over 2.4 s.
+//
+// v006 (Ian, 14 Dec): v005 went too far. The 3D is dialled back to about v004's strength (depths, Z travel, dolly,
+// swing), but keeps v005's longer, slower windows and tails, so every move is smaller and more fluid. The return to
+// COAST TO COAST is a gentle swing (no mirrored text). The Orlando marker is lifted off the map (BEACONS): a pin
+// hovering above the map plane, with a soft shadow on the map and rings that close in on it.
 
 const TAU = Math.PI * 2;
 export const P = 1600;            // perspective distance (design px) for a 1152 x 864 viewport
@@ -34,21 +39,21 @@ export const CAMERA_LAYER = "Mid_MapRig";
 
 // Base depth per layer (name without the L_/R_ prefix); `float` = gentle Z bob in flat moments (design px).
 export const LAYERS = {
-  Far_DotGrid: { z: -700, float: 0 },
+  Far_DotGrid: { z: -460, float: 0 },
   Mid_MapRig: { z: 0, float: 0 },
-  National_COAST: { z: 240, float: 22 },
-  National_TOCOAST: { z: 300, float: 22 },
-  National_OneDot: { z: 190, float: 10 },
-  State_FLORIDA: { z: 240, float: 22 },
-  State_Stat_STANDIN_unvalidated: { z: 170, float: 12 },
-  Market_ORLANDO: { z: 240, float: 22 },
-  Market_Sub_STANDIN: { z: 170, float: 12 },
+  National_COAST: { z: 160, float: 14 },
+  National_TOCOAST: { z: 200, float: 14 },
+  National_OneDot: { z: 130, float: 10 },
+  State_FLORIDA: { z: 160, float: 14 },
+  State_Stat_STANDIN_unvalidated: { z: 115, float: 12 },
+  Market_ORLANDO: { z: 160, float: 14 },
+  Market_Sub_STANDIN: { z: 115, float: 12 },
   Takeover: { z: 0, float: 0, spread: false, orbit: false },  // full-screen photo: no depth or orbit (no edge reveal)
-  Headline_OneDot: { z: 240, float: 10 },
-  Headline_L1_Clip: { z: 180, float: 8 },
-  Headline_L2_Clip: { z: 200, float: 8 },
-  Headline_L3_Clip: { z: 220, float: 8 },
-  Headline_L4_Clip: { z: 240, float: 8 },
+  Headline_OneDot: { z: 160, float: 10 },
+  Headline_L1_Clip: { z: 125, float: 8 },
+  Headline_L2_Clip: { z: 133, float: 8 },
+  Headline_L3_Clip: { z: 141, float: 8 },
+  Headline_L4_Clip: { z: 149, float: 8 },
   Near_Fly_1: { z: 380, float: 30 },
   Near_Fly_2: { z: 300, float: 30 },
   Near_Fly_3: { z: 460, float: 30 },
@@ -60,13 +65,13 @@ export const LAYERS = {
 // at map scale 1, spread: extra depth separation of the layers (x base z) at the peak.
 // rx / ry: extra camera orbit (degrees) at the peak, so each move swings the whole scene in 3D.
 export const TRANSITIONS = [
-  { a: 5.6, b: 7.4, dolly: 110, spread: 0.6, rx: 3, ry: -8 },          // COAST / TO COAST slide out
-  { a: 7.0, b: 9.5, dolly: 360, spread: 1.6, rx: 12, ry: 15 },          // zoom national -> Florida (x3.2)
-  { a: 12.3, b: 14.3, dolly: 340, spread: 1.6, rx: -10, ry: -15 },      // zoom Florida -> Orlando (x2.5)
-  { a: 15.5, b: 17.3, dolly: 220, spread: 1.0, rx: 4, ry: 9 },          // photo takeover grows from the Orlando dot
-  { a: 24.0, b: 25.6, dolly: -220, spread: 1.0, rx: 5, ry: -12 },       // takeover spins and shrinks back into the map
-  { a: 25.6, b: 28.4, dolly: -420, spread: 1.8, rx: -14, ry: 30 },      // zoom out Orlando -> national: the big swing
-  { a: 27.4, b: 29.4, dolly: 90, spread: 0.6, ry: 8 },                  // COAST / TO COAST spin back in
+  { a: 5.6, b: 7.4, dolly: 55, spread: 0.3, ry: -3.5 },               // COAST / TO COAST slide out
+  { a: 7.0, b: 9.5, dolly: 220, spread: 0.85, rx: 6, ry: 7.5 },        // zoom national -> Florida (x3.2)
+  { a: 12.3, b: 14.3, dolly: 200, spread: 0.85, rx: -5, ry: -7.5 },    // zoom Florida -> Orlando (x2.5)
+  { a: 15.5, b: 17.3, dolly: 125, spread: 0.5, ry: 4 },                // photo takeover grows from the Orlando dot
+  { a: 24.0, b: 25.6, dolly: -115, spread: 0.45, ry: -5 },             // takeover shrinks back into the map
+  { a: 25.6, b: 28.4, dolly: -240, spread: 0.85, rx: -6, ry: 10 },     // zoom out Orlando -> national
+  { a: 27.4, b: 29.4, dolly: 45, spread: 0.25, ry: 3 },                // COAST / TO COAST swing back in
 ];
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -109,24 +114,23 @@ const sway = (a, p, ph) => [a, p, ph];
 // line in, 23.2 s + 0.06 s per line out), so the 3D move starts exactly as the line appears (no jump).
 const hl = (i) => ({
   windows: [[17.0 + 0.22 * i, 19.4 + 0.22 * i, "in"], [22.6 + 0.08 * i, 24.0 + 0.06 * i, "out"]],
-  in: { z: -900, rx: 75, ry: -18 }, out: { z: 620, rx: -45, ry: 22 },
-  idle: { ry: sway(5, 10, 0.6 * i), rx: sway(3, 7.5, 1 + i) },
+  in: { z: -360, rx: 36, ry: -6 }, out: { z: 240, rx: -18, ry: 6 },
+  idle: { ry: sway(2.5, 10, 0.6 * i), rx: sway(1.5, 7.5, 1 + i) },
 });
 // spin: whole turns per 30 s loop about X / Y (the flying squares tumble in 3D), ph = start angle (degrees).
 const spin = (nx, ny, ph) => ({ spin: { rx: 360 * nx, ry: 360 * ny, ph: (ph * 180) / Math.PI } });
 export const MOTION = {
   Far_DotGrid: { idle: { rz: sway(1.2, 30, 0.5), rx: sway(2, 15, 1.3) } },
-  // The final return: the words turn in from about 150 degrees, deep in Z, over 2.4 s (they become visible as Figma
-  // fades them in at 27.6 s, about 120 degrees round), and settle exactly at the loop end.
-  National_COAST: { windows: [[5.6, 7.2, "out"], [27.4, 29.8, "in"]], in: { z: -1100, ry: -155, rx: 14 }, out: { z: 650, ry: 45, rx: -8 }, idle: { ry: sway(5, 10, 0.2), rx: sway(2.5, 15, 1) } },
-  National_TOCOAST: { windows: [[5.7, 7.3, "out"], [27.6, 29.9, "in"]], in: { z: -1100, ry: 155, rx: -14 }, out: { z: 650, ry: -45, rx: 8 }, idle: { ry: sway(5, 10, 2.4), rx: sway(2.5, 15, 3) } },
-  National_OneDot: { windows: [[5.6, 6.8, "out"], [28.0, 29.9, "in"]], in: { z: -500, ry: 300, rz: 90 }, out: { z: 400, rz: -90 } },
-  State_FLORIDA: { windows: [[9.0, 11.0, "in"], [11.3, 12.6, "out"]], in: { z: -900, rx: 60, ry: -14 }, out: { z: 560, rx: -30 }, idle: { ry: sway(5, 10, 1.1) } },
-  State_Stat_STANDIN_unvalidated: { windows: [[9.3, 11.3, "in"], [11.4, 12.5, "out"]], in: { z: -700, rx: 70 }, out: { z: 460, rx: -30 }, idle: { ry: sway(4, 10, 1.6) } },
-  Market_ORLANDO: { windows: [[13.4, 15.0, "in"], [15.0, 16.0, "out"]], in: { z: -900, ry: -55, rx: 10 }, out: { z: 560, ry: 30 }, idle: { rx: sway(4, 10, 0.4) } },
-  Market_Sub_STANDIN: { windows: [[13.6, 15.1, "in"], [15.1, 15.9, "out"]], in: { z: -700, ry: -60 }, out: { z: 460, ry: 30 }, idle: { rx: sway(3, 10, 0.9) } },
-  Takeover: { windows: [[15.3, 17.6, "in"], [24.0, 25.7, "out"]], in: { z: -700, ry: 35, rx: -10 }, out: { z: -900, rx: 18, ry: -70 } },
-  Headline_OneDot: { windows: [[17.6, 19.2, "in"], [22.8, 23.9, "out"]], in: { z: -600, ry: 300 }, out: { z: 500, ry: -150 } },
+  // The final return: the words swing in from depth over about 2.3 s and settle exactly at the loop end.
+  National_COAST: { windows: [[5.6, 7.2, "out"], [27.4, 29.8, "in"]], in: { z: -440, ry: -34, rx: 6 }, out: { z: 260, ry: 20 }, idle: { ry: sway(3, 10, 0.2), rx: sway(1.5, 15, 1) } },
+  National_TOCOAST: { windows: [[5.7, 7.3, "out"], [27.6, 29.9, "in"]], in: { z: -440, ry: 34, rx: -6 }, out: { z: 260, ry: -20 }, idle: { ry: sway(3, 10, 2.4), rx: sway(1.5, 15, 3) } },
+  National_OneDot: { windows: [[5.6, 6.8, "out"], [28.0, 29.9, "in"]], in: { z: -220, ry: 120, rz: 45 }, out: { z: 200, rz: -45 } },
+  State_FLORIDA: { windows: [[9.0, 11.0, "in"], [11.3, 12.6, "out"]], in: { z: -360, rx: 28 }, out: { z: 240, rx: -14 }, idle: { ry: sway(3, 10, 1.1) } },
+  State_Stat_STANDIN_unvalidated: { windows: [[9.3, 11.3, "in"], [11.4, 12.5, "out"]], in: { z: -280, rx: 34 }, out: { z: 200, rx: -14 }, idle: { ry: sway(2.5, 10, 1.6) } },
+  Market_ORLANDO: { windows: [[13.4, 15.0, "in"], [15.0, 16.0, "out"]], in: { z: -360, ry: -26 }, out: { z: 240, ry: 14 }, idle: { rx: sway(2.5, 10, 0.4) } },
+  Market_Sub_STANDIN: { windows: [[13.6, 15.1, "in"], [15.1, 15.9, "out"]], in: { z: -280, ry: -28 }, out: { z: 200, ry: 14 }, idle: { rx: sway(2, 10, 0.9) } },
+  Takeover: { windows: [[15.3, 17.6, "in"], [24.0, 25.7, "out"]], in: { z: -280, ry: 16, rx: -5 }, out: { z: -340, rx: 8, ry: -12 } },
+  Headline_OneDot: { windows: [[17.6, 19.2, "in"], [22.8, 23.9, "out"]], in: { z: -220, ry: 130 }, out: { z: 180, ry: -60 } },
   Headline_L1_Clip: hl(0), Headline_L2_Clip: hl(1), Headline_L3_Clip: hl(2), Headline_L4_Clip: hl(3),
   Near_Fly_1: spin(2, 1, 0.3), Near_Fly_2: spin(1, 2, 1.9), Near_Fly_3: spin(3, 1, 4.1), Near_Fly_4: spin(1, 3, 2.6), Near_Fly_5: spin(2, 2, 5.0),
 };
@@ -168,6 +172,19 @@ export const PARTICLES = {
     { name: "near", z: [190, 420], count: 8, alpha: 0.8, before: null, overlay: true },   // in front of everything (few)
   ],
 };
+
+// v006: the Orlando marker (Figma L/R_Marker_Orlando, 8.64 px safety green, inside the map rig) as a hovering pin.
+// hover: design px above the map per unit of Figma zoom (capped at maxHover); bob: +/- fraction of the hover, over
+// bobPeriod s; rings close in from `from` x the pin size, `count` at a time, one every period / count s, a little
+// brighter while the map is on Florida and Orlando (`focus`, where Figma had its pulse).
+export const BEACONS = [
+  {
+    name: "Orlando", layer: CAMERA_LAYER, hide: ["Marker_Orlando", "Orlando_Pulse"],
+    at: [896.64, 594.72], size: 8.64, color: "#A8D542",
+    hover: 7, maxHover: 56, bob: 0.18, bobPeriod: 3,
+    rings: { count: 3, period: 3, from: 4.2, alpha: [0.28, 0.55], focus: [[9.4, 25.6]] },
+  },
+];
 
 export const BACKGROUND = "#0C2747";
 export const LOOP_SECONDS = LOOP;

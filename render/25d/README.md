@@ -58,3 +58,13 @@ figma/scene-dump.js -> scripts/25d/split.mjs -> render/25d.jsx + render/25d/<sho
 
 Gates: V3 doesn't apply (the 2.5D version differs from Figma on purpose); check stills/preview against Figma's
 render, then V4 on the master as usual.
+
+## Beacons (v006)
+`BEACONS` in a shot module lifts a small Figma marker off its layer into the 3D space. The named Figma layers
+(`hide`, tag stripped) are removed from that layer's Lottie at load time; the Figma file is untouched. The renderer
+then draws, at the marker's position (`at`, viewport coords at rest, moving with the camera layer's Figma zoom):
+- the marker as a pin hovering `hover` x zoom design px above the map plane (capped at `maxHover`, with a gentle bob);
+- a soft shadow on the map, offset away from the light, so the pin reads as floating;
+- rings on the map that close in on the pin, with brighter rings during `focus` windows.
+
+Flat mode (`layercheck`) keeps the Figma marker, so the layer check still compares like with like.
