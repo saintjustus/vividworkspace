@@ -99,6 +99,16 @@ Figma image hashes of the uploaded cards (photo, cut-out):
 
 Open: the UT / CO / FL story and the market labels (Salt Lake City, Denver, Orlando) need client confirmation; the photos were shot in Salt Lake and Denver, Florida is from the crane / FL Day 3 set.
 
+
+### R3 iterations, 13 Dec (Isaiah's R2 notes: no blank swipe panels, no dead air over 3 s, full-screen outcrops, keep the MC script)
+| Frame | Node | Length | Preflight (V2) | What changed from R2 |
+|---|---|---|---|---|
+| `[A] S38_R6_Hero_BuiltForHow_R3` | 329:49 (page NE27 Hallway Combined, x 8864 y 2448) | 30 s | READY: 0 BLOCK, 29 WARN (photos) | R2 opening reveal kept (0–5.6 s). Then a beat every 1–3 s: the truck drives in from South, rounds the corner and parks on West, uncovering the fork scene on South behind it; West's background rises in around the parked truck. Then crop-in outcrops (the photo shrinks to a card while the subject stays full size; truck drives off left, crane card lifts away), the fleet crossing both faces and uncovering a framed home (West) and the kitchen (South), and a photo swipe led by its cut-out trading crew/wall across the corner into the finale: lockup + wall card (West), crew card + body line (South) |
+| `[A] S04_R6_MissionControl_R3` | 330:49 (page NE27 Expo Cylinder, x 7909 y 1064) | 60 s seamless | READY: 0 BLOCK, 36 WARN (photos) | Same script and map flights as R2. Each chapter: both halves fill from the map marker into full-screen photos, the left photo shrinks to an outcrop card beside the headline, the right swaps photos (a photo swipe led by its subject), then the halves trade (photo swipe around the cylinder for UT and FL; in CO the truck drives off its own photo across the front and parks on the left half), then a centred outcrop card. Finale photos (kitchen, fleet) trade with a photo swipe. 8 px navy gutters at both half boundaries keep the split even at the wrap (N26). R2's blurred fly-through squares removed |
+
+Assets: UT fork / factory / nailer; CO whfork / worker / truck; FL wall / house / crew + crane card; finale kitchen / fleet. Video slots (footage composited at render time; tags are review-only layers named `REVIEW_ONLY_*`, to delete before any render): hallway crane lift and drone over a framed home; MC factory floor (UT) and drone over a home (FL).
+Rule proposal 20261214T012126Z-A (N30 no empty transition assets, N31 no dead air over 3 s, Y33 full-screen outcrops) waits for B's ack before it goes into YES_NO.md.
+
 Next, once these four are approved: the hallway theme stories (E6–E9 rebuilt to R11/R12 with full-bleed photography), the cylinder theme chapters (E1–E5 rebuilt inside the Mission Control environment), and the 5-minute loop running orders.
 
 ## 4. Retire or park (on approval, nothing deleted)
