@@ -13,13 +13,20 @@ figma/scene-dump.js -> scripts/depth/split.mjs -> render/depth.jsx + render/dept
 ## Steps
 1. Scene dump and images exactly as for the pipeline (scripts/README.md step 1): `exports/<stem>.scene.json` and
    `exports/<stem>.assets/`. Figma's reference render (`export_video`) is useful for side-by-side checks.
-2. `node scripts/depth/split.mjs <stem>` writes `exports/<stem>.layers/` (one Lottie per layer + `manifest.json`).
-   A frame whose direct children are all frames (the cylinder's `L_Half` / `R_Half`) gets one camera per half.
+2. `node scripts/depth/split.mjs <stem> [--shapes Map_US_Fill]` writes `exports/<stem>.layers/` (one Lottie per
+   layer + `manifest.json`). A frame whose direct children are all frames (the cylinder's `L_Half` / `R_Half`) gets
+   one camera per half. `--shapes` copies those vector outlines into the manifest so particles can keep off them.
+   The layer Lotties come from the standard vivid exporter (`scene2lottie.mjs`), the same one stage 3 uses.
 3. Write `render/depth/<JOB>_S##_<Name>.js` (copy the Mission Control one) and register it in `SHOTS` in
    `render/depth.jsx`: a base `z` per layer name, the transition list (taken from the Figma keyframe times), the
    camera drift and the particle settings.
-4. `node scripts/depth/render.mjs still <stem> --at 3,8.2 --k 1` (PNG stills), `preview <stem> --k 0.5` (H.264),
-   `master <stem>` (ProRes 4444 at the jobs/specs.json size, review copy, V4).
+4. `node scripts/depth/render.mjs layercheck <stem>` renders the split layers with depth, camera and particles OFF
+   and compares every frame with Figma's `export_video` (`v3/<stem>.figma.mp4` or `--ref`) at V3's SSIM bar (0.97).
+   This proves the Figma layers came through the split and the exporter intact before any depth is added.
+5. `node scripts/depth/render.mjs still <stem> --at 3,8.2 --k 1` (PNG stills), `preview <stem> --k 0.5` (H.264),
+   `master <stem>` (ProRes 4444 at the jobs/specs.json size, review copy, V4). Masters, previews and review copies
+   are BT.709 converted and tagged like the mograph renderer's (BFS YES_NO N15/Y23); `master` prints the tags and the
+   decoded Dark Navy.
 
 ## How the depth works
 - One layer is the reference plane (z = 0, the map rig): it keeps its Figma framing exactly. Every other layer is
@@ -33,6 +40,9 @@ figma/scene-dump.js -> scripts/depth/split.mjs -> render/depth.jsx + render/dept
   map and type, a handful in front of everything). They are seen through a camera derived from a Figma layer's
   own zoom keyframes (`CAMERA_LAYER`, here the map rig): a particle on the map plane moves exactly with the map,
   deeper ones slower, nearer ones faster; the nearest go soft and fly past the viewer, fading out close up.
+  `PARTICLES.keepOff` keeps them off the main objects (v003): no particle is drawn on a `--shapes` outline (the
+  map's land, which moves with the Figma zoom), and the overlay band also skips visible text boxes and fades out
+  while a named layer (the takeover photo) is up.
 - Layers stay 2D in Figma's stacking order, each with its own projected scale and offset, so nothing is
   re-sorted and vectors stay crisp. Everything is a function of the frame, and the loop is seamless.
 

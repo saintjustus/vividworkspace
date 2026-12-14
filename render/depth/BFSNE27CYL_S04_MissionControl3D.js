@@ -103,12 +103,19 @@ export const PARTICLES = {
   nearFade: [140, 420],           // camera distance: gone at 140, full at 420 (the nearest fly past, then vanish)
   blurFrom: 1.7,                  // particles magnified more than this (very near the camera) go soft, like the Near_Fly squares
   wobble: 14,                     // design px of slow drift in x/y
+  // v003 (Ian, 13 Dec): fewer particles, and none on the main objects. No band sits between the map and the type
+  // any more; particles on the map's land are dropped (the map already has its own dots); the few in front of
+  // everything also stay off visible text and fade out while the takeover photo is up.
+  keepOff: {
+    boxes: ["National_COAST", "National_TOCOAST", "State_FLORIDA", "State_Stat_STANDIN_unvalidated", "Market_ORLANDO", "Market_Sub_STANDIN"],
+    boxPad: 30,
+    fadeWith: ["Takeover"],
+  },
   bands: [
-    // alpha: band opacity (the mid band shows through the 9 % map fill, so it stays quieter than the map's own dots)
-    { name: "far", z: [-3400, -820], count: 480, alpha: 1, before: "Far_DotGrid" },     // behind the dot grid (most)
-    { name: "mid", z: [-780, -60], count: 150, alpha: 0.6, before: "Mid_MapRig" },      // between the dot grid and the map
-    { name: "front", z: [60, 170], count: 40, alpha: 0.9, before: "National_COAST" },   // above the map, under the type
-    { name: "near", z: [190, 420], count: 18, alpha: 0.8, before: null },               // in front of everything (few)
+    // alpha: band opacity (the mid band shows through the 9 % map fill where it isn't dropped, so it stays quieter)
+    { name: "far", z: [-3400, -820], count: 260, alpha: 1, before: "Far_DotGrid" },      // behind the dot grid (most)
+    { name: "mid", z: [-780, -60], count: 70, alpha: 0.6, before: "Mid_MapRig" },        // between the dot grid and the map
+    { name: "near", z: [190, 420], count: 8, alpha: 0.8, before: null, overlay: true },   // in front of everything (few)
   ],
 };
 

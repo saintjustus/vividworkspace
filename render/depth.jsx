@@ -76,7 +76,7 @@ function figmaCamera(base, t, vp, P) {
   const Tx = evalTrack(tr.TRANSLATION_X, t, 0), Ty = evalTrack(tr.TRANSLATION_Y, t, 0);
   const cmx = base ? base.m[2] + base.w / 2 : vp.w / 2, cmy = base ? base.m[5] + base.h / 2 : vp.h / 2;
   const Ax = cmx + Tx - S * cmx, Ay = cmy + Ty - S * cmy;
-  return { S, ex: (vp.w / 2 - Ax) / S, ey: (vp.h / 2 - Ay) / S, D: P / S };
+  return { S, Ax, Ay, ex: (vp.w / 2 - Ax) / S, ey: (vp.h / 2 - Ay) / S, D: P / S };
 }
 
 // ---------------------------------------------------------------- particles (world space, in depth bands)
@@ -117,7 +117,7 @@ function buildParticles(shot, vp, base) {
  *   screen = centre + (p - e) * F / R + drift * (1 - M)
  * A particle on the map plane moves exactly with the Figma map; deeper ones move less, nearer ones more.
  */
-function ParticleBand({ shot, vp, k, t, cam, figCam, parts }) {
+function ParticleBand({ shot, vp, k, t, cam, figCam, parts, keep, overlay }) {
   const ref = useRef(null);
   const cfg = shot.PARTICLES;
   const fog = useMemo(() => hex(cfg.fog), [cfg]);
@@ -132,6 +132,18 @@ function ParticleBand({ shot, vp, k, t, cam, figCam, parts }) {
     const Rr = P / (P - cam.dolly);
     const D = (P - cam.dolly) / S;
     const cx = vp.w / 2, cy = vp.h / 2;
+    const fade = overlay ? keep.fade : 1;
+    if (fade < 0.01) return;
+    // Keep particles off the main objects: a particle whose centre lands on a keep-off shape (the map's land) or,
+    // for the overlay band, inside a visible text box, is not drawn at all (no half-cut squares).
+    const onObject = (sx, sy) => {
+      if (overlay) for (const [x0, y0, x1, y1] of keep.boxes) if (sx > x0 && sx < x1 && sy > y0 && sy < y1) return true;
+      for (const sh of keep.shapes) {
+        ctx.setTransform(...sh.mat);
+        for (const q of sh.p2d) if (ctx.isPointInPath(q.p, sx, sy, q.rule)) return true;
+      }
+      return false;
+    };
     for (const p of parts) {
       const dist = D - p.z;
       if (dist <= cfg.nearFade[0]) continue;
@@ -144,8 +156,9 @@ function ParticleBand({ shot, vp, k, t, cam, figCam, parts }) {
       const size = p.s * (F / Rr) * k;
       const pad = size * 2 + 20;
       if (sx < -pad || sy < -pad || sx > cv.width + pad || sy > cv.height + pad) continue;
-      const a = p.a * ss(cfg.nearFade[0], cfg.nearFade[1], dist);
+      const a = p.a * fade * ss(cfg.nearFade[0], cfg.nearFade[1], dist);
       if (a < 0.01) continue;
+      if (onObject(sx, sy)) continue;
       const c = mix(p.col, fog, cfg.fogMax * ss(cfg.fogNear, cfg.fogFar, dist));
       const blur = mag > cfg.blurFrom ? Math.min(14, (mag - cfg.blurFrom) * 2.2) * k : 0;
       ctx.filter = blur > 0.3 ? `blur(${blur.toFixed(2)}px)` : "none";
@@ -154,37 +167,72 @@ function ParticleBand({ shot, vp, k, t, cam, figCam, parts }) {
       ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${a.toFixed(3)})`;
       ctx.fillRect(-size / 2, -size / 2, size, size);
     }
-  }, [t, cam.dx, cam.dy, cam.dolly, figCam.S, figCam.ex, figCam.ey, k]);
+  }, [t, cam.dx, cam.dy, cam.dolly, figCam.S, figCam.ex, figCam.ey, k, keep]);
   return <canvas ref={ref} width={Math.round(vp.w * k)} height={Math.round(vp.h * k)} style={{ position: "absolute", left: 0, top: 0, width: vp.w * k, height: vp.h * k }} />;
 }
 
 // ---------------------------------------------------------------- one viewport (a screen half) with its layers
-function Viewport({ shot, vp, pad, k, t, data }) {
-  const cam = shot.camera(t);
+function Viewport({ shot, vp, pad, k, t, data, flat }) {
+  // flat: no depth, no camera move, no particles. The layers must then match Figma's own render (layer check).
+  const cam = flat ? { dolly: 0, spread: 1, dx: 0, dy: 0 } : shot.camera(t);
   const P = shot.P;
   const R = P / (P - cam.dolly);
   const cx = (pad + vp.w / 2) * k, cy = (pad + vp.h / 2) * k;
+  // A layer's depth transform: screen = centre + (q - centre) * g + (ox, oy), q = the point as Figma places it.
+  const xform = (name) => {
+    const conf = shot.LAYERS[name] || { z: 0 };
+    const zb = conf.z * (conf.spread === false ? 1 : cam.spread);
+    const s = (P - zb) / P;
+    const F = P / (P - (zb + (flat ? 0 : shot.floatZ(name, t, cam)) + cam.dolly));
+    return { g: (s * F) / R, ox: cam.dx * (1 - F / R), oy: cam.dy * (1 - F / R) };
+  };
   const camBase = useMemo(() => (vp.layers.find((L) => stripTag(L.name) === shot.CAMERA_LAYER) || {}).base || null, [vp, shot]);
   const parts = useMemo(() => buildParticles(shot, vp, camBase), [shot, vp, camBase]);
+  const shapes = useMemo(() => (vp.shapes || []).map((sh) => ({ ...sh, p2d: sh.paths.map((q) => ({ p: new Path2D(q.d), rule: /EVEN/i.test(q.wind) ? "evenodd" : "nonzero" })) })), [vp]);
   const figCam = figmaCamera(camBase, t, vp, P);
-  const band = (b) => <ParticleBand key={`band_${b.name}`} shot={shot} vp={vp} k={k} t={t} cam={cam} figCam={figCam} parts={parts[b.name]} />;
-  const bandsBefore = (name) => shot.PARTICLES.bands.filter((b) => b.before === name).map(band);
+  const keep = useMemo(() => {
+    const ko = shot.PARTICLES.keepOff || {};
+    const Cx = vp.w / 2, Cy = vp.h / 2;
+    const out = { shapes: [], boxes: [], fade: 1 };
+    if (flat) return out;
+    for (const sh of shapes) {
+      // Shapes inside the camera layer move with the Figma zoom (q = A + S * p); then the layer's depth transform.
+      const onCam = sh.layer === shot.CAMERA_LAYER;
+      const S = onCam ? figCam.S : 1, Ax = onCam ? figCam.Ax : 0, Ay = onCam ? figCam.Ay : 0;
+      const { g, ox, oy } = xform(sh.layer);
+      const [m0, m1, m2, m3, m4, m5] = sh.m, gs = k * g * S;
+      sh.mat = [gs * m0, gs * m3, gs * m1, gs * m4, k * (Cx * (1 - g) + g * (Ax + S * m2) + ox), k * (Cy * (1 - g) + g * (Ay + S * m5) + oy)];
+      out.shapes.push(sh);
+    }
+    for (const name of ko.boxes || []) {
+      const L = vp.layers.find((x) => stripTag(x.name) === name); if (!L) continue;
+      const tr = L.base.tracks || {};
+      if (evalTrack(tr.OPACITY, t, 1) < 0.05) continue;
+      const { g, ox, oy } = xform(name), b = ko.boxPad || 0;
+      const x0 = L.base.m[2] + evalTrack(tr.TRANSLATION_X, t, 0) - b, y0 = L.base.m[5] + evalTrack(tr.TRANSLATION_Y, t, 0) - b;
+      const X = (x) => k * (Cx + (x - Cx) * g + ox), Y = (y) => k * (Cy + (y - Cy) * g + oy);
+      out.boxes.push([X(x0), Y(y0), X(x0 + L.base.w + 2 * b), Y(y0 + L.base.h + 2 * b)]);
+    }
+    for (const name of ko.fadeWith || []) {
+      const L = vp.layers.find((x) => stripTag(x.name) === name); if (!L) continue;
+      out.fade *= 1 - evalTrack((L.base.tracks || {}).OPACITY, t, 0);
+    }
+    return out;
+  }, [t, k, flat, shapes, vp]); // eslint-disable-line react-hooks/exhaustive-deps
+  const band = (b) => <ParticleBand key={`band_${b.name}`} shot={shot} vp={vp} k={k} t={t} cam={cam} figCam={figCam} parts={parts[b.name]} keep={keep} overlay={!!b.overlay} />;
+  const bandsBefore = (name) => flat ? [] : shot.PARTICLES.bands.filter((b) => b.before === name && b.count > 0).map(band);
   return (
     <div style={{ position: "absolute", left: vp.x * k, top: vp.y * k, width: vp.w * k, height: vp.h * k, overflow: "hidden", background: shot.BACKGROUND }}>
       {vp.layers.map((L) => {
         const name = stripTag(L.name);
-        const conf = shot.LAYERS[name] || { z: 0 };
-        const zb = conf.z * (conf.spread === false ? 1 : cam.spread);
-        const s = (P - zb) / P;
-        const F = P / (P - (zb + shot.floatZ(name, t, cam) + cam.dolly));
-        const g = (s * F) / R, off = 1 - F / R;
+        const { g, ox, oy } = xform(name);
         return (
           <React.Fragment key={L.file}>
             {bandsBefore(name)}
             <div style={{
               position: "absolute", left: -pad * k, top: -pad * k, width: L.w * k, height: L.h * k,
               transformOrigin: `${cx}px ${cy}px`,
-              transform: `translate(${(cam.dx * off * k).toFixed(3)}px, ${(cam.dy * off * k).toFixed(3)}px) scale(${g.toFixed(6)})`,
+              transform: `translate(${(ox * k).toFixed(3)}px, ${(oy * k).toFixed(3)}px) scale(${g.toFixed(6)})`,
             }}>
               <Lottie animationData={data[L.file]} loop={false} renderer="svg"
                 style={{ width: L.w * k, height: L.h * k, lineHeight: 0, overflow: "hidden" }} />
@@ -197,7 +245,7 @@ function Viewport({ shot, vp, pad, k, t, data }) {
   );
 }
 
-const Depth = ({ shot: id, manifest, k }) => {
+const Depth = ({ shot: id, manifest, k, flat = false }) => {
   const shot = SHOTS[id];
   if (!shot) throw new Error(`no depth shot '${id}' (have: ${Object.keys(SHOTS).join(", ")})`);
   const frame = useCurrentFrame();
@@ -207,7 +255,7 @@ const Depth = ({ shot: id, manifest, k }) => {
   const t = frame / fps;
   return (
     <AbsoluteFill style={{ background: shot.BACKGROUND }}>
-      {data ? manifest.viewports.map((vp) => <Viewport key={vp.name} shot={shot} vp={vp} pad={manifest.pad} k={k} t={t} data={data} />) : null}
+      {data ? manifest.viewports.map((vp) => <Viewport key={vp.name} shot={shot} vp={vp} pad={manifest.pad} k={k} t={t} data={data} flat={flat} />) : null}
     </AbsoluteFill>
   );
 };
@@ -220,7 +268,7 @@ const Root = () => (
     height={1080}
     fps={30}
     durationInFrames={1}
-    defaultProps={{ shot: Object.keys(SHOTS)[0], manifest: null, k: 1 }}
+    defaultProps={{ shot: Object.keys(SHOTS)[0], manifest: null, k: 1, flat: false }}
     calculateMetadata={({ props }) => {
       const m = props.manifest;
       if (!m) return {};

@@ -11,7 +11,8 @@
 // L_Half / R_Half), each one is a viewport with its own camera and its children are the layers. Otherwise the
 // shot frame is the single viewport and its children are the layers. Each layer's Lottie is the viewport's
 // size plus `pad` on every side, with the viewport clip removed, so parallax can show a little past the edge
-// before the viewport's own (DOM) clip cuts it. The frame and viewport fills are dropped: the depth renderer
+// before the viewport's own (DOM) clip cuts it. --shapes names vector layers (without the L_/R_ prefix) whose
+// outlines go into the manifest in viewport coordinates, so the renderer can keep particles off them. The frame and viewport fills are dropped: the depth renderer
 // draws the background itself.
 import fs from "node:fs";
 import os from "node:os";
@@ -21,7 +22,7 @@ import { convert } from "../lottie/scene2lottie.mjs";
 
 const safe = (s) => s.replace(/[^A-Za-z0-9_-]+/g, "_");
 
-export function splitScene(scene, { pad = 160 } = {}) {
+export function splitScene(scene, { pad = 160, shapes = [] } = {}) {
   const kids = new Map();
   for (const n of scene.nodes) { if (!kids.has(n.parent)) kids.set(n.parent, []); kids.get(n.parent).push(n); }
   const root = scene.nodes.find((n) => n.id === scene.frame.id);
@@ -34,11 +35,16 @@ export function splitScene(scene, { pad = 160 } = {}) {
     if (Math.abs(a - 1) > 1e-3 || Math.abs(d - 1) > 1e-3 || Math.abs(b) > 1e-3 || Math.abs(c) > 1e-3) throw new Error(`viewport ${vp.name} is rotated or scaled; not supported`);
     if (vp.tracks && Object.keys(vp.tracks).length) throw new Error(`viewport ${vp.name} has keyframes; animate its children instead`);
     const layers = [];
+    const keep = [];   // vector outlines the renderer uses to keep particles off main objects (e.g. the map's land)
     for (const layer of kids.get(vp.id) || []) {
       const sub = [];
       const add = (n, depth) => {
         const m = [...n.m]; m[2] = Math.round((m[2] - vx + pad) * 1000) / 1000; m[5] = Math.round((m[5] - vy + pad) * 1000) / 1000;
         sub.push({ ...n, depth, m, parent: depth === 1 ? "root" : n.parent });
+        const bare = n.name.replace(/^[A-Z]_/, "");
+        if (shapes.includes(bare) && Array.isArray(n.paths)) {
+          keep.push({ name: bare, layer: layer.name.replace(/^[A-Z]_/, ""), m: [n.m[0], n.m[1], Math.round((n.m[2] - vx) * 1000) / 1000, n.m[3], n.m[4], Math.round((n.m[5] - vy) * 1000) / 1000], paths: n.paths });
+        }
         for (const k of kids.get(n.id) || []) add(k, depth + 1);
       };
       add(layer, 1);
@@ -53,7 +59,7 @@ export function splitScene(scene, { pad = 160 } = {}) {
         scene: { ...scene, frame: { id: "root", name: rootNode.name, w: W, h: H }, nodes: [rootNode, ...sub] },
       });
     }
-    out.push({ name: vp.name, x: vx, y: vy, w: vp.w, h: vp.h, layers });
+    out.push({ name: vp.name, x: vx, y: vy, w: vp.w, h: vp.h, layers, shapes: keep });
   }
   return { frame: scene.frame, duration: scene.duration, pad, viewports: out };
 }
@@ -62,19 +68,20 @@ function main(argv) {
   const args = argv.slice(2);
   const get = (f, dflt) => { const i = args.indexOf(f); return i >= 0 ? args.splice(i, 2)[1] : dflt; };
   const pad = Number(get("--pad", 160));
+  const shapes = (get("--shapes", "") || "").split(",").filter(Boolean);
   const exportsDir = get("--exports", path.join(os.homedir(), "MotionPipeline", "exports"));
   const stem = args[0];
-  if (!stem) { console.error("usage: node scripts/depth/split.mjs <JOB_S##_Name_v###> [--pad 160] [--exports dir]"); process.exit(2); }
+  if (!stem) { console.error("usage: node scripts/depth/split.mjs <JOB_S##_Name_v###> [--pad 160] [--shapes Layer_A,Layer_B] [--exports dir]"); process.exit(2); }
   const scene = JSON.parse(fs.readFileSync(path.join(exportsDir, `${stem}.scene.json`), "utf8"));
   const assetsDir = path.join(exportsDir, `${stem}.assets`);
   const outDir = path.join(exportsDir, `${stem}.layers`);
   fs.rmSync(outDir, { recursive: true, force: true });
   fs.mkdirSync(outDir, { recursive: true });
-  const s = splitScene(scene, { pad });
+  const s = splitScene(scene, { pad, shapes });
   const manifest = { stem, frame: { w: s.frame.w, h: s.frame.h, name: s.frame.name }, duration: s.duration, fps: 30, pad, viewports: [] };
   let n = 0;
   for (const vp of s.viewports) {
-    const mv = { name: vp.name, x: vp.x, y: vp.y, w: vp.w, h: vp.h, layers: [] };
+    const mv = { name: vp.name, x: vp.x, y: vp.y, w: vp.w, h: vp.h, layers: [], shapes: vp.shapes };
     for (const L of vp.layers) {
       const { lottie, report } = convert(L.scene, { assetsDir, fps: 30 });
       fs.writeFileSync(path.join(outDir, L.file), JSON.stringify(lottie));
