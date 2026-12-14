@@ -7,7 +7,7 @@ Read order: this file, then `BRAND.md`, then `brand_tokens.json`.
 ## Jobs
 | Job | What | State |
 |---|---|---|
-| `ESPGS` | Static "company name" header slides for the GS centre screen (screen 3, 3456×1920), built to look good behind a team photo | Figma page **ESP GS Screens**: looks S01–S08 (v001 contact sheet); S09–S13 = 5 s intro + hold animations of S01, S02, S03, S05, S07; S14–S21 = new statics (v002 contact sheet; S14–S17 riff on the strongest looks with S03 leading, S18–S21 dark with subtle 3D); S22–S29 = 8–10 s animated versions of S14–S21 (S23 and S25 move each finger of the hands separately). All 14 Dec 2026, awaiting Ian's pick |
+| `ESPGS` | Static "company name" header slides for the GS centre screen (screen 3, 3456×1920), built to look good behind a team photo | Figma page **ESP GS Screens**: looks S01–S08 (v001 contact sheet); S09–S13 = 5 s intro + hold animations of S01, S02, S03, S05, S07; S14–S21 = new statics (v002 contact sheet; S14–S17 riff on the strongest looks with S03 leading, S18–S21 dark with subtle 3D); S22–S29 = 8–12 s animated versions of S14–S21 (S23 and S25, 12 s: fingers start curled, uncurl one at a time with both hands in sync, then move subtly on their own). All 14 Dec 2026, awaiting Ian's pick |
 
 ## Source material
 - `ESPBrand_Guidelines.pdf` (20 pages, 1920×1080 pt), from Ian in `G:\My Drive\VividWorkspace_Delivery\ESPBrand_Guidelines.pdf`. A local copy and vector extracts (SVG per element) are in `MotionPipeline\clients_src\ESP\` on DESKTOP-0KMSU9O, not in git.
