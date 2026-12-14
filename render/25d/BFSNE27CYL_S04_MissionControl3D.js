@@ -1,5 +1,5 @@
-// Depth choreography for BFSNE27CYL S04 MissionControl3D (Figma frame [A] S04_R6_MissionControl, 305:43, unchanged).
-// Owner: B. Read by render/depth.jsx. Every function here is a pure function of t (seconds) and loops on the
+// 2.5D choreography for BFSNE27CYL S04 MissionControl3D (Figma frame [A] S04_R6_MissionControl, 305:43, unchanged).
+// Owner: B. Read by render/25d.jsx. Every function here is a pure function of t (seconds) and loops on the
 // 30 s timeline, so the cylinder loop stays seamless (frame 900 = frame 0).
 //
 // z is in design px, + toward the viewer. The map rig is the reference plane (z = 0): it keeps its Figma framing

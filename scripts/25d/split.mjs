@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Depth split: turns one vivid scene dump into one Lottie per layer, so the depth renderer (render/depth.jsx)
+// 2.5D split: turns one vivid scene dump into one Lottie per layer, so the 2.5D renderer (render/25d.jsx)
 // can place every layer on its own Z plane. The Figma frame is not touched.
 //
-//   node scripts/depth/split.mjs <JOB_S##_Name_v###> [--pad 160] [--exports <dir>]
+//   node scripts/25d/split.mjs <JOB_S##_Name_v###> [--pad 160] [--exports <dir>]
 //
 // Input:  <exports>/<stem>.scene.json (figma/scene-dump.js) and <stem>.assets/ (images, as for the pipeline).
 // Output: <exports>/<stem>.layers/<viewport>__<layer>.json, one Lottie per layer, and manifest.json.
@@ -71,7 +71,7 @@ function main(argv) {
   const shapes = (get("--shapes", "") || "").split(",").filter(Boolean);
   const exportsDir = get("--exports", path.join(os.homedir(), "MotionPipeline", "exports"));
   const stem = args[0];
-  if (!stem) { console.error("usage: node scripts/depth/split.mjs <JOB_S##_Name_v###> [--pad 160] [--shapes Layer_A,Layer_B] [--exports dir]"); process.exit(2); }
+  if (!stem) { console.error("usage: node scripts/25d/split.mjs <JOB_S##_Name_v###> [--pad 160] [--shapes Layer_A,Layer_B] [--exports dir]"); process.exit(2); }
   const scene = JSON.parse(fs.readFileSync(path.join(exportsDir, `${stem}.scene.json`), "utf8"));
   const assetsDir = path.join(exportsDir, `${stem}.assets`);
   const outDir = path.join(exportsDir, `${stem}.layers`);

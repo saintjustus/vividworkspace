@@ -1,5 +1,5 @@
-// Remotion entry for the depth renderer (scripts/depth/render.mjs). Plays a Figma shot that was split into one
-// Lottie per layer (scripts/depth/split.mjs) with every layer on its own Z plane, a drifting camera and a
+// Remotion entry for the 2.5D renderer (scripts/25d/render.mjs). Plays a Figma shot that was split into one
+// Lottie per layer (scripts/25d/split.mjs) with every layer on its own Z plane, a drifting camera and a
 // world-space particle field in depth bands between the layers, seen through the camera of the Figma zoom. The Figma design itself is unchanged; the depth is added here.
 //
 // Props: { shot: "<JOB>_S##_<Name>", manifest (the split's manifest.json), k: output px per design px }.
@@ -14,7 +14,7 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { registerRoot, Composition, AbsoluteFill, staticFile, delayRender, continueRender, cancelRender, useCurrentFrame, useVideoConfig } from "remotion";
 import { Lottie } from "@remotion/lottie";
-import * as MissionControl3D from "./depth/BFSNE27CYL_S04_MissionControl3D.js";
+import * as MissionControl3D from "./25d/BFSNE27CYL_S04_MissionControl3D.js";
 
 const SHOTS = { BFSNE27CYL_S04_MissionControl3D: MissionControl3D };
 
@@ -29,7 +29,7 @@ const stripTag = (name) => name.replace(/^[A-Z]_/, "");
 const cache = new Map();
 function useLayerData(files) {
   const [data, setData] = useState(null);
-  const [handle] = useState(() => delayRender("depth: loading layer Lotties", { timeoutInMilliseconds: 120000 }));
+  const [handle] = useState(() => delayRender("2.5d: loading layer Lotties", { timeoutInMilliseconds: 120000 }));
   useEffect(() => {
     let live = true;
     Promise.all(files.map((f) => {
@@ -306,9 +306,9 @@ function Viewport({ shot, vp, pad, k, t, data, flat }) {
   );
 }
 
-const Depth = ({ shot: id, manifest, k, flat = false }) => {
+const TwoFiveD = ({ shot: id, manifest, k, flat = false }) => {
   const shot = SHOTS[id];
-  if (!shot) throw new Error(`no depth shot '${id}' (have: ${Object.keys(SHOTS).join(", ")})`);
+  if (!shot) throw new Error(`no 2.5D shot '${id}' (have: ${Object.keys(SHOTS).join(", ")})`);
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const files = useMemo(() => manifest.viewports.flatMap((v) => v.layers.map((l) => l.file)), [manifest]);
@@ -323,8 +323,8 @@ const Depth = ({ shot: id, manifest, k, flat = false }) => {
 
 const Root = () => (
   <Composition
-    id="Depth"
-    component={Depth}
+    id="Parallax25D"
+    component={TwoFiveD}
     width={1920}
     height={1080}
     fps={30}

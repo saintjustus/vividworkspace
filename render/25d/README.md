@@ -1,4 +1,8 @@
-# Depth renderer: Figma shots with Z depth (Remotion)
+# 2.5D renderer: Figma shots as 3D layers with a camera (Remotion)
+
+Industry terms: **2.5D** (parallax: flat layers at different depths filmed by a moving 3D camera, like After Effects 3D
+layers + a camera) and the **dolly zoom** in the transitions. Called "depth pass" until 14 Dec 2026 and renamed on
+Ian's go: in VFX a depth pass is a Z-depth render pass, not this.
 
 Built 2026-12-13 by Agent B for BFSNE27CYL S04 MissionControl3D (Ian: "bring S04 R6 Mission Control into Remotion and
 add 3D depth between the layers, without changing the Figma design"). It takes a finished Figma Motion frame,
@@ -6,29 +10,29 @@ splits it into one Lottie per layer, and plays every layer on its own Z plane wi
 background particle field. The Figma frame is never edited.
 
 ```
-figma/scene-dump.js -> scripts/depth/split.mjs -> render/depth.jsx + render/depth/<shot>.js -> scripts/depth/render.mjs
+figma/scene-dump.js -> scripts/25d/split.mjs -> render/25d.jsx + render/25d/<shot>.js -> scripts/25d/render.mjs
    (read-only dump)     one Lottie per layer       per-layer Z, camera, particles              still / preview / master
 ```
 
 ## Steps
 1. Scene dump and images exactly as for the pipeline (scripts/README.md step 1): `exports/<stem>.scene.json` and
    `exports/<stem>.assets/`. Figma's reference render (`export_video`) is useful for side-by-side checks.
-2. `node scripts/depth/split.mjs <stem> [--shapes Map_US_Fill]` writes `exports/<stem>.layers/` (one Lottie per
+2. `node scripts/25d/split.mjs <stem> [--shapes Map_US_Fill]` writes `exports/<stem>.layers/` (one Lottie per
    layer + `manifest.json`). A frame whose direct children are all frames (the cylinder's `L_Half` / `R_Half`) gets
    one camera per half. `--shapes` copies those vector outlines into the manifest so particles can keep off them.
    The layer Lotties come from the standard vivid exporter (`scene2lottie.mjs`), the same one stage 3 uses.
-3. Write `render/depth/<JOB>_S##_<Name>.js` (copy the Mission Control one) and register it in `SHOTS` in
-   `render/depth.jsx`: a base `z` per layer name, the transition list (taken from the Figma keyframe times), the
+3. Write `render/25d/<JOB>_S##_<Name>.js` (copy the Mission Control one) and register it in `SHOTS` in
+   `render/25d.jsx`: a base `z` per layer name, the transition list (taken from the Figma keyframe times), the
    camera drift and the particle settings.
-4. `node scripts/depth/render.mjs layercheck <stem>` renders the split layers with depth, camera and particles OFF
+4. `node scripts/25d/render.mjs layercheck <stem>` renders the split layers with depth, camera and particles OFF
    and compares every frame with Figma's `export_video` (`v3/<stem>.figma.mp4` or `--ref`) at V3's SSIM bar (0.97).
    This proves the Figma layers came through the split and the exporter intact before any depth is added.
-5. `node scripts/depth/render.mjs still <stem> --at 3,8.2 --k 1` (PNG stills), `preview <stem> --k 0.5` (H.264),
+5. `node scripts/25d/render.mjs still <stem> --at 3,8.2 --k 1` (PNG stills), `preview <stem> --k 0.5` (H.264),
    `master <stem>` (ProRes 4444 at the jobs/specs.json size, review copy, V4). Masters, previews and review copies
    are BT.709 converted and tagged like the mograph renderer's (BFS YES_NO N15/Y23); `master` prints the tags and the
    decoded Dark Navy.
 
-## How the depth works
+## How the 2.5D works
 - One layer is the reference plane (z = 0, the map rig): it keeps its Figma framing exactly. Every other layer is
   scaled to compensate for its depth, so with the camera centred each layer sits exactly where Figma draws it.
 - Flat moments: the viewpoint drifts slowly (periods that divide the loop), so layers in front and behind the
@@ -52,5 +56,5 @@ figma/scene-dump.js -> scripts/depth/split.mjs -> render/depth.jsx + render/dept
 - Layers keep Figma's stacking order (each is flattened with its own perspective, so nothing is re-sorted in 3D)
   and vectors stay crisp (checked at master scale). Everything is a function of the frame, and the loop is seamless.
 
-Gates: V3 doesn't apply (the depth version differs from Figma on purpose); check stills/preview against Figma's
+Gates: V3 doesn't apply (the 2.5D version differs from Figma on purpose); check stills/preview against Figma's
 render, then V4 on the master as usual.

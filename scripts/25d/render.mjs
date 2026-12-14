@@ -1,18 +1,18 @@
 #!/usr/bin/env node
-// Depth renderer: renders a Figma shot split into per-layer Lotties (scripts/depth/split.mjs) with Z depth,
-// a drifting camera and a particle field (render/depth.jsx + render/depth/<shot>.js). The Figma frame is unchanged.
+// 2.5D renderer: renders a Figma shot split into per-layer Lotties (scripts/25d/split.mjs) with Z depth,
+// a drifting camera and a particle field (render/25d.jsx + render/25d/<shot>.js). The Figma frame is unchanged.
 //
-//   node scripts/depth/render.mjs still   <JOB_S##_Name_v###> --at <s>[,<s>...] [--k 1]   PNG stills (prints paths)
-//   node scripts/depth/render.mjs preview <stem> [--k 0.5]                               quick H.264 preview
-//   node scripts/depth/render.mjs master  <stem> [--size WxH] [--concurrency n]          ProRes 4444 + review + V4
-//   node scripts/depth/render.mjs layercheck <stem>     the split layers with depth, camera and particles OFF, at 1x,
+//   node scripts/25d/render.mjs still   <JOB_S##_Name_v###> --at <s>[,<s>...] [--k 1]   PNG stills (prints paths)
+//   node scripts/25d/render.mjs preview <stem> [--k 0.5]                               quick H.264 preview
+//   node scripts/25d/render.mjs master  <stem> [--size WxH] [--concurrency n]          ProRes 4444 + review + V4
+//   node scripts/25d/render.mjs layercheck <stem>     the split layers with depth, camera and particles OFF, at 1x,
 //        compared frame by frame with Figma's export_video (<v3>/<stem>.figma.mp4, or --ref): SSIM >= 0.97 (V3's bar)
 //
 // Colour: masters, previews and review copies are BT.709 converted and tagged, as the mograph renderer does
 // (BFS YES_NO N15/Y23: untagged encodes are read as BT.601 by some players and shift Dark Navy).
 //
-// The shot module is render/depth/<JOB>_S##_<Name>.js (no version); the stem's version is the render's.
-// Inputs: <exports>/<stem>.layers/ (from split.mjs). Outputs: stills/previews in <v3>/<stem>.depth/, masters and
+// The shot module is render/25d/<JOB>_S##_<Name>.js (no version); the stem's version is the render's.
+// Inputs: <exports>/<stem>.layers/ (from split.mjs). Outputs: stills/previews in <v3>/<stem>.25d/, masters and
 // review copies in <renders>/ (same names as scripts/render.mjs).
 import fs from "node:fs";
 import { spawnSync } from "node:child_process";
@@ -36,9 +36,9 @@ async function setup(stem, k, flat = false) {
   const dirs = defaultDirs();
   const layers = path.join(dirs.exports, `${stem}.layers`);
   const manifest = JSON.parse(fs.readFileSync(path.join(layers, "manifest.json"), "utf8"));
-  const serveUrl = await bundle({ entryPoint: path.join(repo, "render", "depth.jsx"), publicDir: layers, onProgress: () => {} });
+  const serveUrl = await bundle({ entryPoint: path.join(repo, "render", "25d.jsx"), publicDir: layers, onProgress: () => {} });
   const inputProps = { shot, manifest, k, flat };
-  const composition = await selectComposition({ serveUrl, id: "Depth", inputProps });
+  const composition = await selectComposition({ serveUrl, id: "Parallax25D", inputProps });
   return { job: m[1], shot, dirs, manifest, serveUrl, inputProps, composition };
 }
 
@@ -50,13 +50,13 @@ async function main() {
   const at = get("--at"), kArg = get("--k"), size = get("--size"), conc = get("--concurrency"), ref = get("--ref");
   const [mode, stem] = args;
   if (!stem || !["still", "preview", "master", "layercheck"].includes(mode)) {
-    console.error("usage: node scripts/depth/render.mjs still|preview|master|layercheck <JOB_S##_Name_v###> [--at s,s] [--k n] [--size WxH] [--concurrency n] [--ref figma.mp4]");
+    console.error("usage: node scripts/25d/render.mjs still|preview|master|layercheck <JOB_S##_Name_v###> [--at s,s] [--k n] [--size WxH] [--concurrency n] [--ref figma.mp4]");
     process.exit(2);
   }
   const concurrency = conc ? +conc : undefined;
   if (mode === "still") {
     const ctx = await setup(stem, kArg ? +kArg : 1);
-    const out = path.join(ctx.dirs.v3, `${stem}.depth`);
+    const out = path.join(ctx.dirs.v3, `${stem}.25d`);
     fs.mkdirSync(out, { recursive: true });
     const browser = await openBrowser("chrome");
     for (const s of (at || "0").split(",").map(Number)) {
@@ -70,7 +70,7 @@ async function main() {
   }
   if (mode === "preview") {
     const ctx = await setup(stem, kArg ? +kArg : 0.5);
-    const out = path.join(ctx.dirs.v3, `${stem}.depth`, `${stem}_preview.mp4`);
+    const out = path.join(ctx.dirs.v3, `${stem}.25d`, `${stem}_preview.mp4`);
     fs.mkdirSync(path.dirname(out), { recursive: true });
     await renderMedia({ serveUrl: ctx.serveUrl, composition: ctx.composition, inputProps: ctx.inputProps, codec: "h264", crf: 18, pixelFormat: "yuv420p", colorSpace: "bt709", imageFormat: "jpeg", jpegQuality: 92, outputLocation: out, overwrite: true, concurrency, onProgress: progress("preview") });
     console.log(out);
@@ -80,7 +80,7 @@ async function main() {
     const ctx = await setup(stem, 1, true);
     const figma = ref || path.join(ctx.dirs.v3, `${stem}.figma.mp4`);
     if (!fs.existsSync(figma)) throw new Error(`no Figma reference ${figma} (export_video at 1x, or --ref)`);
-    const dir = path.join(ctx.dirs.v3, `${stem}.depth`); fs.mkdirSync(dir, { recursive: true });
+    const dir = path.join(ctx.dirs.v3, `${stem}.25d`); fs.mkdirSync(dir, { recursive: true });
     const flatOut = path.join(dir, `${stem}_flat.mp4`);
     await renderMedia({ serveUrl: ctx.serveUrl, composition: ctx.composition, inputProps: ctx.inputProps, codec: "h264", crf: 8, pixelFormat: "yuv420p", colorSpace: "bt709", imageFormat: "png", outputLocation: flatOut, overwrite: true, concurrency, onProgress: progress("flat") });
     const stats = path.join(dir, "layercheck_ssim.txt");
@@ -91,7 +91,7 @@ async function main() {
     const worst = rows.reduce((a, b) => (b.all < a.all ? b : a));
     const mean = rows.reduce((a, b) => a + b.all, 0) / rows.length;
     const fails = rows.filter((x) => x.all < 0.97);
-    console.log(JSON.stringify({ gate: "layer check (depth off vs Figma)", frames: rows.length, meanSSIM: +mean.toFixed(4), worst: { frame: worst.n, ssim: worst.all }, below097: fails.length, verdict: fails.length ? "FAIL" : "PASS", flat: flatOut }, null, 1));
+    console.log(JSON.stringify({ gate: "layer check (2.5D off vs Figma)", frames: rows.length, meanSSIM: +mean.toFixed(4), worst: { frame: worst.n, ssim: worst.all }, below097: fails.length, verdict: fails.length ? "FAIL" : "PASS", flat: flatOut }, null, 1));
     return;
   }
   // master: k from the job spec (jobs/specs.json) or --size; the frame must have the master's aspect ratio.
