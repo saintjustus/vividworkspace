@@ -43,8 +43,14 @@ figma/scene-dump.js -> scripts/depth/split.mjs -> render/depth.jsx + render/dept
   `PARTICLES.keepOff` keeps them off the main objects (v003): no particle is drawn on a `--shapes` outline (the
   map's land, which moves with the Figma zoom), and the overlay band also skips visible text boxes and fades out
   while a named layer (the takeover photo) is up.
-- Layers stay 2D in Figma's stacking order, each with its own projected scale and offset, so nothing is
-  re-sorted and vectors stay crisp. Everything is a function of the frame, and the loop is seamless.
+- 3D motion (v004): every layer is a real CSS 3D plane (`perspective(P)` per layer, origin at the viewport centre).
+  The camera orbits the scene (`camera(t).rx/ry`, a slow figure-of-eight plus a swing per transition), and
+  `MOTION` gives each layer its own moves about its centre: Z travel and tilts as it enters and leaves (timed from
+  its own Figma OPACITY keys, or explicit `windows`), idle sways, and 3D spins (`spin`). Particles use the same
+  orbit (each one is rotated at its equivalent layer depth and projected again), so they move as one scene.
+  A layer with `orbit: false` (the full-screen takeover photo) skips the orbit so its edges never show the map.
+- Layers keep Figma's stacking order (each is flattened with its own perspective, so nothing is re-sorted in 3D)
+  and vectors stay crisp (checked at master scale). Everything is a function of the frame, and the loop is seamless.
 
 Gates: V3 doesn't apply (the depth version differs from Figma on purpose); check stills/preview against Figma's
 render, then V4 on the master as usual.

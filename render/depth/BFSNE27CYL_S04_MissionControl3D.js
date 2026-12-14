@@ -11,6 +11,11 @@
 // depth bands drawn between the Figma layers (most behind the dot grid and the map, a few in front), and they are
 // seen through a camera derived from the Figma map rig's own zoom (CAMERA_LAYER): a particle on the map plane moves
 // exactly with the map, deeper ones move slower and nearer ones faster, and the nearest fly past the viewer.
+//
+// v004 (Ian, 13 Dec): real 3D motion on the Figma layers themselves. Every layer is a plane in one CSS 3D scene:
+// the camera orbits slowly (rotateX/rotateY, stronger and swinging through the zooms), and each layer has its own
+// moves in MOTION: Z travel and tilts as it enters and leaves (timed from its own Figma opacity keys), small idle
+// sways, and 3D spins on the flying squares. The particles live in the same 3D space and orbit with the layers.
 
 const TAU = Math.PI * 2;
 export const P = 1600;            // perspective distance (design px) for a 1152 x 864 viewport
@@ -32,7 +37,7 @@ export const LAYERS = {
   State_Stat_STANDIN_unvalidated: { z: 110, float: 12 },
   Market_ORLANDO: { z: 150, float: 16 },
   Market_Sub_STANDIN: { z: 110, float: 12 },
-  Takeover: { z: 0, float: 0, spread: false },  // full-screen photo: stays on the reference plane (no edge reveal)
+  Takeover: { z: 0, float: 0, spread: false, orbit: false },  // full-screen photo: no depth or orbit (no edge reveal)
   Headline_OneDot: { z: 150, float: 10 },
   Headline_L1_Clip: { z: 120, float: 8 },
   Headline_L2_Clip: { z: 128, float: 8 },
@@ -47,14 +52,15 @@ export const LAYERS = {
 
 // The Figma transitions (keyframe times from the scene dump). dolly: extra camera push (+) / pull (-) in design px
 // at map scale 1, spread: extra depth separation of the layers (x base z) at the peak.
+// rx / ry: extra camera orbit (degrees) at the peak, so each move swings the whole scene in 3D.
 export const TRANSITIONS = [
-  { a: 6.0, b: 7.4, dolly: 50, spread: 0.25 },       // COAST / TO COAST slide out
-  { a: 7.0, b: 9.5, dolly: 210, spread: 0.8 },       // zoom national -> Florida (x3.2)
-  { a: 12.3, b: 14.3, dolly: 190, spread: 0.8 },     // zoom Florida -> Orlando (x2.5)
-  { a: 15.5, b: 17.3, dolly: 120, spread: 0.5 },     // photo takeover grows from the Orlando dot
-  { a: 24.0, b: 25.6, dolly: -110, spread: 0.45 },   // takeover shrinks back into the map
-  { a: 25.6, b: 28.2, dolly: -230, spread: 0.8 },    // zoom out Orlando -> national (x1/8)
-  { a: 27.6, b: 29.3, dolly: 40, spread: 0.25 },     // COAST / TO COAST slide back in
+  { a: 6.0, b: 7.4, dolly: 50, spread: 0.25, ry: -3 },          // COAST / TO COAST slide out
+  { a: 7.0, b: 9.5, dolly: 210, spread: 0.8, rx: 6, ry: 7 },    // zoom national -> Florida (x3.2)
+  { a: 12.3, b: 14.3, dolly: 190, spread: 0.8, rx: -5, ry: -7 },// zoom Florida -> Orlando (x2.5)
+  { a: 15.5, b: 17.3, dolly: 120, spread: 0.5, ry: 4 },         // photo takeover grows from the Orlando dot
+  { a: 24.0, b: 25.6, dolly: -110, spread: 0.45, ry: -4 },      // takeover shrinks back into the map
+  { a: 25.6, b: 28.2, dolly: -230, spread: 0.8, rx: -6, ry: 8 },// zoom out Orlando -> national (x1/8)
+  { a: 27.6, b: 29.3, dolly: 40, spread: 0.25, ry: 3 },         // COAST / TO COAST slide back in
 ];
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -71,15 +77,50 @@ function bump(t, { a, b }) {
 
 /** Camera and depth state at time t (seconds). */
 export function camera(t) {
-  let dolly = 0, spread = 0, energy = 0;
-  for (const tr of TRANSITIONS) { const e = bump(t, tr); dolly += tr.dolly * e; spread += tr.spread * e; energy = Math.max(energy, e * Math.min(1, Math.abs(tr.dolly) / 150)); }
+  let dolly = 0, spread = 0, energy = 0, tiltX = 0, tiltY = 0;
+  for (const tr of TRANSITIONS) {
+    const e = bump(t, tr); dolly += tr.dolly * e; spread += tr.spread * e; energy = Math.max(energy, e * Math.min(1, Math.abs(tr.dolly) / 150));
+    tiltX += (tr.rx || 0) * e; tiltY += (tr.ry || 0) * e;
+  }
   // Slow drift of the viewpoint (design px), periods that divide the 30 s loop; a little wider in the moves.
   const w = (p) => (TAU * t) / p;
   const amp = 1 + 0.5 * energy;
   const dx = amp * (58 * Math.sin(w(15) + 0.4) + 16 * Math.sin(w(7.5) + 1.3));
   const dy = amp * (30 * Math.sin(w(10) + 2.1) + 9 * Math.sin(w(6) + 0.2));
-  return { dolly, spread: 1 + spread, dx, dy };
+  // Camera orbit (degrees) about the map plane: a slow figure-of-eight, plus the swing of each move.
+  const rx = amp * (2.2 * Math.sin(w(10) + 0.7) + 0.8 * Math.sin(w(6) + 2.0)) + tiltX;
+  const ry = amp * (3.4 * Math.sin(w(15) + 1.1) + 1.0 * Math.sin(w(7.5) + 0.3)) + tiltY;
+  return { dolly, spread: 1 + spread, dx, dy, rx, ry };
 }
+
+// Per-layer 3D moves (layer names without L_/R_). `in` / `out`: the pose a layer travels from as it enters / to as
+// it leaves (z in design px, + toward the viewer; rx/ry/rz in degrees, about the layer's own centre). The windows
+// come from the layer's own Figma OPACITY keys unless `windows` gives them ([start, end, "in"|"out"], seconds).
+// `idle`: { key: [amplitude, period s, phase] } sways (periods divide the 30 s loop).
+const sway = (a, p, ph) => [a, p, ph];
+// Headline lines: the same windows as Figma's own slide-in / slide-out of each line in its clip (17.0 s + 0.22 s per
+// line in, 23.2 s + 0.06 s per line out), so the 3D move starts exactly as the line appears (no jump).
+const hl = (i) => ({
+  windows: [[17.0 + 0.22 * i, 18.2 + 0.22 * i, "in"], [23.2 + 0.06 * i, 24.0 + 0.06 * i, "out"]],
+  in: { z: -320, rx: 42 }, out: { z: 220, rx: -20 },
+  idle: { ry: sway(2.5, 10, 0.6 * i), rx: sway(1.5, 7.5, 1 + i) },
+});
+// spin: whole turns per 30 s loop about X / Y (the flying squares tumble in 3D), ph = start angle (degrees).
+const spin = (nx, ny, ph) => ({ spin: { rx: 360 * nx, ry: 360 * ny, ph: (ph * 180) / Math.PI } });
+export const MOTION = {
+  Far_DotGrid: { idle: { rz: sway(1.2, 30, 0.5), rx: sway(2, 15, 1.3) } },
+  National_COAST: { in: { z: -380, ry: -24, rx: 6 }, out: { z: 260, ry: 20 }, idle: { ry: sway(3, 10, 0.2), rx: sway(1.5, 15, 1) } },
+  National_TOCOAST: { in: { z: -380, ry: 24, rx: -6 }, out: { z: 260, ry: -20 }, idle: { ry: sway(3, 10, 2.4), rx: sway(1.5, 15, 3) } },
+  National_OneDot: { in: { z: -200, ry: 120, rz: 45 }, out: { z: 200, rz: -45 } },
+  State_FLORIDA: { in: { z: -340, rx: 30 }, out: { z: 240, rx: -16 }, idle: { ry: sway(3, 10, 1.1) } },
+  State_Stat_STANDIN_unvalidated: { in: { z: -260, rx: 38 }, out: { z: 200, rx: -16 }, idle: { ry: sway(2.5, 10, 1.6) } },
+  Market_ORLANDO: { in: { z: -340, ry: -26 }, out: { z: 240, ry: 16 }, idle: { rx: sway(2.5, 10, 0.4) } },
+  Market_Sub_STANDIN: { in: { z: -260, ry: -30 }, out: { z: 200, ry: 16 }, idle: { rx: sway(2, 10, 0.9) } },
+  Takeover: { windows: [[15.3, 17.3, "in"], [24.0, 25.7, "out"]], in: { z: -260, ry: 18, rx: -6 }, out: { z: -320, rx: 10, ry: -8 } },
+  Headline_OneDot: { in: { z: -200, ry: 140 }, out: { z: 180, ry: -60 } },
+  Headline_L1_Clip: hl(0), Headline_L2_Clip: hl(1), Headline_L3_Clip: hl(2), Headline_L4_Clip: hl(3),
+  Near_Fly_1: spin(2, 1, 0.3), Near_Fly_2: spin(1, 2, 1.9), Near_Fly_3: spin(3, 1, 4.1), Near_Fly_4: spin(1, 3, 2.6), Near_Fly_5: spin(2, 2, 5.0),
+};
 
 /** Z bob for a layer in flat moments (none during the moves, so the zooms stay clean). */
 export function floatZ(name, t, cam) {

@@ -79,6 +79,35 @@ function figmaCamera(base, t, vp, P) {
   return { S, Ax, Ay, ex: (vp.w / 2 - Ax) / S, ey: (vp.h / 2 - Ay) / S, D: P / S };
 }
 
+// ---------------------------------------------------------------- per-layer 3D moves (shot.MOTION)
+const easeOut3 = (u) => 1 - Math.pow(1 - u, 3), easeIn3 = (u) => u * u * u;
+function motionWindows(conf, base) {
+  if (conf.windows) return conf.windows;
+  const fr = base && base.tracks && base.tracks.OPACITY, out = [];
+  if (fr) for (let i = 0; i < fr.length - 1; i++) {
+    const v0 = num(fr[i][2]), v1 = num(fr[i + 1][2]);
+    if (v1 > v0 + 1e-3) out.push([fr[i][0], fr[i + 1][0], "in"]);
+    else if (v1 < v0 - 1e-3) out.push([fr[i][0], fr[i + 1][0], "out"]);
+  }
+  return out;
+}
+/** A layer's own 3D pose at t: { z, rx, ry, rz } (design px, degrees). Entries ease out of the `in` pose, exits
+ *  ease into the `out` pose, over the layer's Figma fade windows; idle sways and spins are periodic in the loop. */
+function layerPose(shot, name, base, t) {
+  const pose = { z: 0, rx: 0, ry: 0, rz: 0 };
+  const conf = (shot.MOTION || {})[name]; if (!conf) return pose;
+  for (const [a, b, kind] of motionWindows(conf, base)) {
+    if (t < a || t > b) continue;
+    const src = kind === "in" ? conf.in : conf.out; if (!src) continue;
+    const u = (t - a) / (b - a), w = kind === "in" ? 1 - easeOut3(u) : easeIn3(u);
+    for (const key of Object.keys(pose)) pose[key] += (src[key] || 0) * w;
+  }
+  const TAU = Math.PI * 2, L = shot.LOOP_SECONDS;
+  for (const [key, [amp, per, ph]] of Object.entries(conf.idle || {})) pose[key] += amp * Math.sin((TAU * t) / per + ph);
+  if (conf.spin) { pose.rx += (conf.spin.rx * t) / L + conf.spin.ph; pose.ry += (conf.spin.ry * t) / L + conf.spin.ph * 0.6; }
+  return pose;
+}
+
 // ---------------------------------------------------------------- particles (world space, in depth bands)
 function buildParticles(shot, vp, base) {
   const cfg = shot.PARTICLES, P = shot.P;
@@ -133,6 +162,8 @@ function ParticleBand({ shot, vp, k, t, cam, figCam, parts, keep, overlay }) {
     const D = (P - cam.dolly) / S;
     const cx = vp.w / 2, cy = vp.h / 2;
     const fade = overlay ? keep.fade : 1;
+    const rad = Math.PI / 180;
+    const orbit = (cam.rx || cam.ry) ? { cx: Math.cos(cam.rx * rad), sx: Math.sin(cam.rx * rad), cy: Math.cos(cam.ry * rad), sy: Math.sin(cam.ry * rad) } : null;
     if (fade < 0.01) return;
     // Keep particles off the main objects: a particle whose centre lands on a keep-off shape (the map's land) or,
     // for the overlay band, inside a visible text box, is not drawn at all (no half-cut squares).
@@ -150,15 +181,27 @@ function ParticleBand({ shot, vp, k, t, cam, figCam, parts, keep, overlay }) {
       const F = P / dist, M = F / (S * Rr);
       const x = p.x + cfg.wobble * Math.sin((TAU * t) / 15 + p.ph);
       const y = p.y + cfg.wobble * 0.7 * Math.cos((TAU * t) / 10 + 1.7 * p.ph);
-      const sx = (cx + (x - ex) * F / Rr + cam.dx * (1 - M)) * k;
-      const sy = (cy + (y - ey) * F / Rr + cam.dy * (1 - M)) * k;
-      const mag = F / Rr;   // on-screen magnification of the particle (design px per world px)
-      const size = p.s * (F / Rr) * k;
+      let sx = (cx + (x - ex) * F / Rr + cam.dx * (1 - M)) * k;
+      let sy = (cy + (y - ey) * F / Rr + cam.dy * (1 - M)) * k;
+      let mag = F / Rr;   // on-screen magnification of the particle (design px per world px)
+      let size = p.s * (F / Rr) * k;
+      const onObj = onObject(sx, sy);   // tested before the orbit (small angles: the map and text orbit alike)
+      if (orbit) {
+        // The camera orbit, exactly as the CSS layers get it: find the particle's equivalent layer depth Zc
+        // (M = P / (P - Zc - dolly) / R), rotate (X, Y, Zc) about the map-plane centre, project again.
+        const X = (x - ex) * F / Rr / M, Y = (y - ey) * F / Rr / M, Zc = P - P / (M * Rr) - cam.dolly;
+        const X1 = X * orbit.cy + Zc * orbit.sy, Z1 = -X * orbit.sy + Zc * orbit.cy;
+        const Y2 = Y * orbit.cx - Z1 * orbit.sx, Z2 = Y * orbit.sx + Z1 * orbit.cx;
+        const den = P - Z2 - cam.dolly; if (den <= 20) continue;
+        const M2 = P / den / Rr;
+        sx = (cx + X1 * M2 + cam.dx * (1 - M2)) * k; sy = (cy + Y2 * M2 + cam.dy * (1 - M2)) * k;
+        mag *= M2 / M; size *= M2 / M;
+      }
       const pad = size * 2 + 20;
       if (sx < -pad || sy < -pad || sx > cv.width + pad || sy > cv.height + pad) continue;
       const a = p.a * fade * ss(cfg.nearFade[0], cfg.nearFade[1], dist);
       if (a < 0.01) continue;
-      if (onObject(sx, sy)) continue;
+      if (onObj) continue;
       const c = mix(p.col, fog, cfg.fogMax * ss(cfg.fogNear, cfg.fogFar, dist));
       const blur = mag > cfg.blurFrom ? Math.min(14, (mag - cfg.blurFrom) * 2.2) * k : 0;
       ctx.filter = blur > 0.3 ? `blur(${blur.toFixed(2)}px)` : "none";
@@ -167,14 +210,14 @@ function ParticleBand({ shot, vp, k, t, cam, figCam, parts, keep, overlay }) {
       ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${a.toFixed(3)})`;
       ctx.fillRect(-size / 2, -size / 2, size, size);
     }
-  }, [t, cam.dx, cam.dy, cam.dolly, figCam.S, figCam.ex, figCam.ey, k, keep]);
+  }, [t, cam.dx, cam.dy, cam.dolly, cam.rx, cam.ry, figCam.S, figCam.ex, figCam.ey, k, keep]);
   return <canvas ref={ref} width={Math.round(vp.w * k)} height={Math.round(vp.h * k)} style={{ position: "absolute", left: 0, top: 0, width: vp.w * k, height: vp.h * k }} />;
 }
 
 // ---------------------------------------------------------------- one viewport (a screen half) with its layers
 function Viewport({ shot, vp, pad, k, t, data, flat }) {
   // flat: no depth, no camera move, no particles. The layers must then match Figma's own render (layer check).
-  const cam = flat ? { dolly: 0, spread: 1, dx: 0, dy: 0 } : shot.camera(t);
+  const cam = flat ? { dolly: 0, spread: 1, dx: 0, dy: 0, rx: 0, ry: 0 } : { rx: 0, ry: 0, ...shot.camera(t) };
   const P = shot.P;
   const R = P / (P - cam.dolly);
   const cx = (pad + vp.w / 2) * k, cy = (pad + vp.h / 2) * k;
@@ -225,14 +268,32 @@ function Viewport({ shot, vp, pad, k, t, data, flat }) {
     <div style={{ position: "absolute", left: vp.x * k, top: vp.y * k, width: vp.w * k, height: vp.h * k, overflow: "hidden", background: shot.BACKGROUND }}>
       {vp.layers.map((L) => {
         const name = stripTag(L.name);
-        const { g, ox, oy } = xform(name);
+        const conf = shot.LAYERS[name] || { z: 0 };
+        const pose = flat ? { z: 0, rx: 0, ry: 0, rz: 0 } : layerPose(shot, name, L.base, t);
+        const zb = conf.z * (conf.spread === false ? 1 : cam.spread);
+        const zl = zb + (flat ? 0 : shot.floatZ(name, t, cam)) + pose.z;
+        const s = (P - zb) / P, F = P / (P - (zl + cam.dolly));
+        const ox = cam.dx * (1 - F / R), oy = cam.dy * (1 - F / R);
+        // A real 3D plane per layer, read right to left: compensate for the base depth (scale s), the layer's own
+        // tilt about its centre, its depth, the camera orbit about the map-plane centre, the dolly, perspective P,
+        // then the dolly-zoom (1 / R) that keeps the map's framing. Layers keep Figma's stacking (no 3D re-sort).
+        const tr = (L.base && L.base.tracks) || {};
+        const isCam = name === shot.CAMERA_LAYER;
+        const pvx = isCam ? 0 : s * (L.base.m[2] + evalTrack(tr.TRANSLATION_X, t, 0) + L.base.w / 2 - vp.w / 2) * k;
+        const pvy = isCam ? 0 : s * (L.base.m[5] + evalTrack(tr.TRANSLATION_Y, t, 0) + L.base.h / 2 - vp.h / 2) * k;
+        const orb = conf.orbit === false ? "" : `rotateX(${cam.rx.toFixed(4)}deg) rotateY(${cam.ry.toFixed(4)}deg) `;
+        const local = (pose.rx || pose.ry || pose.rz)
+          ? `translate(${pvx.toFixed(2)}px, ${pvy.toFixed(2)}px) rotateX(${pose.rx.toFixed(4)}deg) rotateY(${pose.ry.toFixed(4)}deg) rotateZ(${pose.rz.toFixed(4)}deg) translate(${(-pvx).toFixed(2)}px, ${(-pvy).toFixed(2)}px) ` : "";
+        const transform = flat && !conf.z
+          ? `translate(${(ox * k).toFixed(3)}px, ${(oy * k).toFixed(3)}px) scale(${((s * F) / R).toFixed(6)})`
+          : `translate(${(ox * k).toFixed(3)}px, ${(oy * k).toFixed(3)}px) scale(${(1 / R).toFixed(6)}) perspective(${(P * k).toFixed(1)}px) translateZ(${(cam.dolly * k).toFixed(3)}px) ${orb}translateZ(${(zl * k).toFixed(3)}px) ${local}scale(${s.toFixed(6)})`;
         return (
           <React.Fragment key={L.file}>
             {bandsBefore(name)}
             <div style={{
               position: "absolute", left: -pad * k, top: -pad * k, width: L.w * k, height: L.h * k,
               transformOrigin: `${cx}px ${cy}px`,
-              transform: `translate(${(ox * k).toFixed(3)}px, ${(oy * k).toFixed(3)}px) scale(${g.toFixed(6)})`,
+              transform,
             }}>
               <Lottie animationData={data[L.file]} loop={false} renderer="svg"
                 style={{ width: L.w * k, height: L.h * k, lineHeight: 0, overflow: "hidden" }} />
