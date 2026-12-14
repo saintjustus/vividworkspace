@@ -27,6 +27,12 @@
 // swing), but keeps v005's longer, slower windows and tails, so every move is smaller and more fluid. The return to
 // COAST TO COAST is a gentle swing (no mirrored text). The Orlando marker is lifted off the map (BEACONS): a pin
 // hovering above the map plane, with a soft shadow on the map and rings that close in on it.
+//
+// v007 (Ian, 14 Dec): the beacon loses its shadow on the map (pin, glow and rings stay). The WE BRING MORE OF THE
+// JOB TOGETHER slide (photo takeover + headline, 15.3-25.7 s) goes back to the first Remotion pass (v001,
+// 69f9b76): the photo and headline lines keep only their v001 depths, the slow drift and the gentle Z float; no
+// per-layer flips, tilts or spins, no camera orbit on the headline, and the takeover's two camera moves are v001's
+// plain dolly (120 / -110, no swing). The rest of the shot is unchanged from v006.
 
 const TAU = Math.PI * 2;
 export const P = 1600;            // perspective distance (design px) for a 1152 x 864 viewport
@@ -49,11 +55,11 @@ export const LAYERS = {
   Market_ORLANDO: { z: 160, float: 14 },
   Market_Sub_STANDIN: { z: 115, float: 12 },
   Takeover: { z: 0, float: 0, spread: false, orbit: false },  // full-screen photo: no depth or orbit (no edge reveal)
-  Headline_OneDot: { z: 160, float: 10 },
-  Headline_L1_Clip: { z: 125, float: 8 },
-  Headline_L2_Clip: { z: 133, float: 8 },
-  Headline_L3_Clip: { z: 141, float: 8 },
-  Headline_L4_Clip: { z: 149, float: 8 },
+  Headline_OneDot: { z: 150, float: 10, orbit: false },  // v001
+  Headline_L1_Clip: { z: 120, float: 8, orbit: false },  // v001
+  Headline_L2_Clip: { z: 128, float: 8, orbit: false },  // v001
+  Headline_L3_Clip: { z: 136, float: 8, orbit: false },  // v001
+  Headline_L4_Clip: { z: 144, float: 8, orbit: false },  // v001
   Near_Fly_1: { z: 380, float: 30 },
   Near_Fly_2: { z: 300, float: 30 },
   Near_Fly_3: { z: 460, float: 30 },
@@ -68,8 +74,8 @@ export const TRANSITIONS = [
   { a: 5.6, b: 7.4, dolly: 55, spread: 0.3, ry: -3.5 },               // COAST / TO COAST slide out
   { a: 7.0, b: 9.5, dolly: 220, spread: 0.85, rx: 6, ry: 7.5 },        // zoom national -> Florida (x3.2)
   { a: 12.3, b: 14.3, dolly: 200, spread: 0.85, rx: -5, ry: -7.5 },    // zoom Florida -> Orlando (x2.5)
-  { a: 15.5, b: 17.3, dolly: 125, spread: 0.5, ry: 4 },                // photo takeover grows from the Orlando dot
-  { a: 24.0, b: 25.6, dolly: -115, spread: 0.45, ry: -5 },             // takeover shrinks back into the map
+  { a: 15.5, b: 17.3, dolly: 120, spread: 0.5 },                       // photo takeover grows from the Orlando dot (v001)
+  { a: 24.0, b: 25.6, dolly: -110, spread: 0.45 },                      // takeover shrinks back into the map (v001)
   { a: 25.6, b: 28.4, dolly: -240, spread: 0.85, rx: -6, ry: 10 },     // zoom out Orlando -> national
   { a: 27.4, b: 29.4, dolly: 45, spread: 0.25, ry: 3 },                // COAST / TO COAST swing back in
 ];
@@ -129,9 +135,6 @@ export const MOTION = {
   State_Stat_STANDIN_unvalidated: { windows: [[9.3, 11.3, "in"], [11.4, 12.5, "out"]], in: { z: -280, rx: 34 }, out: { z: 200, rx: -14 }, idle: { ry: sway(2.5, 10, 1.6) } },
   Market_ORLANDO: { windows: [[13.4, 15.0, "in"], [15.0, 16.0, "out"]], in: { z: -360, ry: -26 }, out: { z: 240, ry: 14 }, idle: { rx: sway(2.5, 10, 0.4) } },
   Market_Sub_STANDIN: { windows: [[13.6, 15.1, "in"], [15.1, 15.9, "out"]], in: { z: -280, ry: -28 }, out: { z: 200, ry: 14 }, idle: { rx: sway(2, 10, 0.9) } },
-  Takeover: { windows: [[15.3, 17.6, "in"], [24.0, 25.7, "out"]], in: { z: -280, ry: 16, rx: -5 }, out: { z: -340, rx: 8, ry: -12 } },
-  Headline_OneDot: { windows: [[17.6, 19.2, "in"], [22.8, 23.9, "out"]], in: { z: -220, ry: 130 }, out: { z: 180, ry: -60 } },
-  Headline_L1_Clip: hl(0), Headline_L2_Clip: hl(1), Headline_L3_Clip: hl(2), Headline_L4_Clip: hl(3),
   Near_Fly_1: spin(2, 1, 0.3), Near_Fly_2: spin(1, 2, 1.9), Near_Fly_3: spin(3, 1, 4.1), Near_Fly_4: spin(1, 3, 2.6), Near_Fly_5: spin(2, 2, 5.0),
 };
 
@@ -181,7 +184,7 @@ export const BEACONS = [
   {
     name: "Orlando", layer: CAMERA_LAYER, hide: ["Marker_Orlando", "Orlando_Pulse"],
     at: [896.64, 594.72], size: 8.64, color: "#A8D542",
-    hover: 7, maxHover: 56, bob: 0.18, bobPeriod: 3,
+    shadow: false, hover: 7, maxHover: 56, bob: 0.18, bobPeriod: 3,
     rings: { count: 3, period: 3, from: 4.2, alpha: [0.28, 0.55], focus: [[9.4, 25.6]] },
   },
 ];

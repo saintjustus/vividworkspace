@@ -217,7 +217,7 @@ function ParticleBand({ shot, vp, k, t, cam, figCam, parts, keep, overlay }) {
 // ---------------------------------------------------------------- beacons (shot.BEACONS)
 // A Figma marker lifted off its layer into the 3D space: the Figma marker (and its pulse) are hidden in that
 // layer's Lottie, and drawn here instead as a square pin hovering above the map plane, with a soft shadow on the
-// map below it and rings that close in on it. `at` is the marker centre in viewport coords at rest; it moves with
+// map below it (unless `shadow: false`) and rings that close in on it. `at` is the marker centre in viewport coords at rest; it moves with
 // the camera layer's Figma zoom (q = A + S * p), and its size and hover height scale with that zoom.
 /** A copy of a Lottie without the layers whose names (tag stripped) are in `hide`, in the root and in precomps. */
 function withoutLayers(json, hide) {
@@ -240,7 +240,7 @@ function Beacon({ b, t, figCam, k, pad, vp, place }) {
   // On the map plane: the shadow (offset away from the light, softer the higher the pin) and the inward rings.
   const shW = sz * (1.7 + hover / 80);
   const ground = [
-    <div key="shadow" style={at(qx + hover * 0.9, qy + hover * 1.2, shW, shW, {
+    b.shadow !== false && <div key="shadow" style={at(qx + hover * 0.9, qy + hover * 1.2, shW, shW, {
       borderRadius: "50%", background: `radial-gradient(circle, rgba(2,6,16,${(0.85 - Math.min(0.25, hover / 260)).toFixed(3)}) 0%, rgba(2,6,16,0.35) 32%, rgba(2,6,16,0) 66%)` })} />,
     // where the pin would touch the map: a faint footprint the rings close in on
     <div key="foot" style={at(qx, qy, sz * 0.55, sz * 0.55, { border: `${Math.max(1, sz * 0.05 * k).toFixed(2)}px solid rgba(${rgb},0.35)` })} />,
