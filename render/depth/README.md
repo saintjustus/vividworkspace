@@ -28,8 +28,11 @@ figma/scene-dump.js -> scripts/depth/split.mjs -> render/depth.jsx + render/dept
   reference plane slide against it (parallax); text layers also bob gently in Z.
 - Transitions: a dolly zoom. The camera pushes in (or pulls out on a zoom-out) while the reference plane holds
   its framing, and the depth separation grows, so near layers grow faster than the map and far layers slower.
-- Particles: small square light nodes like the end of BFSMOGRAPH S01 MosaicSlogan, fading into the navy with
-  distance, drifting toward the viewer and streaming through during the zooms (backwards on the zoom-out).
+- Particles (v002): small square light nodes like the end of BFSMOGRAPH S01 MosaicSlogan, placed in world space
+  in depth bands that are drawn between the Figma layers (most behind the dot grid and the map, a few between
+  map and type, a handful in front of everything). They are seen through a camera derived from a Figma layer's
+  own zoom keyframes (`CAMERA_LAYER`, here the map rig): a particle on the map plane moves exactly with the map,
+  deeper ones slower, nearer ones faster; the nearest go soft and fly past the viewer, fading out close up.
 - Layers stay 2D in Figma's stacking order, each with its own projected scale and offset, so nothing is
   re-sorted and vectors stay crisp. Everything is a function of the frame, and the loop is seamless.
 

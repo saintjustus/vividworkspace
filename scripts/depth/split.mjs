@@ -44,8 +44,11 @@ export function splitScene(scene, { pad = 160 } = {}) {
       add(layer, 1);
       const W = Math.round((vp.w + 2 * pad) * 1000) / 1000, H = Math.round((vp.h + 2 * pad) * 1000) / 1000;
       const rootNode = { id: "root", name: `${vp.name}/${layer.name}`, type: "FRAME", depth: 0, parent: null, m: [1, 0, 0, 0, 1, 0], w: W, h: H, o: vp.o ?? 1, clip: true, fills: [] };
+      // The layer's own box and keyframes in viewport coordinates (unpadded), so a shot can derive a camera
+      // from a Figma layer's motion (e.g. the map rig's zoom) and move particles with it.
+      const base = { m: [layer.m[0], layer.m[1], Math.round((layer.m[2] - vx) * 1000) / 1000, layer.m[3], layer.m[4], Math.round((layer.m[5] - vy) * 1000) / 1000], w: layer.w, h: layer.h, tracks: layer.tracks || null };
       layers.push({
-        name: layer.name,
+        name: layer.name, base,
         file: `${safe(vp.name)}__${safe(layer.name)}.json`,
         scene: { ...scene, frame: { id: "root", name: rootNode.name, w: W, h: H }, nodes: [rootNode, ...sub] },
       });
@@ -76,7 +79,7 @@ function main(argv) {
       const { lottie, report } = convert(L.scene, { assetsDir, fps: 30 });
       fs.writeFileSync(path.join(outDir, L.file), JSON.stringify(lottie));
       manifest.fps = lottie.fr;
-      mv.layers.push({ name: L.name, file: L.file, w: lottie.w, h: lottie.h });
+      mv.layers.push({ name: L.name, file: L.file, w: lottie.w, h: lottie.h, base: L.base });
       if (report.notes && report.notes.length) console.log(`${L.file}: ${report.notes.join("; ")}`);
       n++;
     }

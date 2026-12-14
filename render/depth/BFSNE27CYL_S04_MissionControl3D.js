@@ -6,10 +6,20 @@
 // exactly, and every other layer is compensated so that, with the camera centred, it also sits exactly where Figma
 // draws it. Depth shows as parallax when the camera drifts, and as a "dolly zoom" during the zooms: layers in front
 // of the map grow faster than it, layers behind it slower.
+//
+// v002 (Ian, 13 Dec): the particles are no longer a backdrop. They live in the same 3D space as the layers, in
+// depth bands drawn between the Figma layers (most behind the dot grid and the map, a few in front), and they are
+// seen through a camera derived from the Figma map rig's own zoom (CAMERA_LAYER): a particle on the map plane moves
+// exactly with the map, deeper ones move slower and nearer ones faster, and the nearest fly past the viewer.
 
 const TAU = Math.PI * 2;
 export const P = 1600;            // perspective distance (design px) for a 1152 x 864 viewport
 const LOOP = 30;
+
+// The Figma layer whose zoom/pan defines the camera (its scale S and offset): camera distance to the map = P / S.
+// With P = 1600, Figma's own dot grid zoom (1 -> 1.25 -> 1.6 while the map goes 1 -> 3.2 -> 8) is what a plane
+// 800 px behind the map does, so the camera and the design agree.
+export const CAMERA_LAYER = "Mid_MapRig";
 
 // Base depth per layer (name without the L_/R_ prefix); `float` = gentle Z bob in flat moments (design px).
 export const LAYERS = {
@@ -35,16 +45,16 @@ export const LAYERS = {
   Near_Fly_5: { z: 420, float: 30 },
 };
 
-// The Figma transitions (keyframe times from the scene dump). dolly: camera push (+) / pull (-) in design px,
-// spread: extra depth separation (x base z) at the peak, travel: particle-field travel (design px, + toward viewer).
+// The Figma transitions (keyframe times from the scene dump). dolly: extra camera push (+) / pull (-) in design px
+// at map scale 1, spread: extra depth separation of the layers (x base z) at the peak.
 export const TRANSITIONS = [
-  { a: 6.0, b: 7.4, dolly: 50, spread: 0.25, travel: 0 },       // COAST / TO COAST slide out
-  { a: 7.0, b: 9.5, dolly: 210, spread: 0.8, travel: 1500 },    // zoom national -> Florida (x3.2)
-  { a: 12.3, b: 14.3, dolly: 190, spread: 0.8, travel: 1300 },  // zoom Florida -> Orlando (x2.5)
-  { a: 15.5, b: 17.3, dolly: 120, spread: 0.5, travel: 500 },   // photo takeover grows from the Orlando dot
-  { a: 24.0, b: 25.6, dolly: -110, spread: 0.45, travel: -400 },// takeover shrinks back into the map
-  { a: 25.6, b: 28.2, dolly: -230, spread: 0.8, travel: -2400 },// zoom out Orlando -> national (x1/8)
-  { a: 27.6, b: 29.3, dolly: 40, spread: 0.25, travel: 0 },     // COAST / TO COAST slide back in
+  { a: 6.0, b: 7.4, dolly: 50, spread: 0.25 },       // COAST / TO COAST slide out
+  { a: 7.0, b: 9.5, dolly: 210, spread: 0.8 },       // zoom national -> Florida (x3.2)
+  { a: 12.3, b: 14.3, dolly: 190, spread: 0.8 },     // zoom Florida -> Orlando (x2.5)
+  { a: 15.5, b: 17.3, dolly: 120, spread: 0.5 },     // photo takeover grows from the Orlando dot
+  { a: 24.0, b: 25.6, dolly: -110, spread: 0.45 },   // takeover shrinks back into the map
+  { a: 25.6, b: 28.2, dolly: -230, spread: 0.8 },    // zoom out Orlando -> national (x1/8)
+  { a: 27.6, b: 29.3, dolly: 40, spread: 0.25 },     // COAST / TO COAST slide back in
 ];
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -80,25 +90,26 @@ export function floatZ(name, t, cam) {
   return L.float * calm * Math.sin((TAU * t) / 10 + ph) * (0.75 + 0.25 * Math.sin((TAU * t) / 7.5 + 2 * ph));
 }
 
-/** Total particle travel toward the viewer at time t; loops: travel(30) - travel(0) = PARTICLES.depth. */
-export function travel(t) {
-  let extra = 0, total = 0;
-  for (const tr of TRANSITIONS) { total += tr.travel; extra += tr.travel * cubicInOut(clamp((t - tr.a) / (tr.b - tr.a))); }
-  const v0 = (PARTICLES.depth - total) / LOOP;
-  return v0 * t + extra;
-}
-
-// Background light particles: the end of BFSMOGRAPH S01 MosaicSlogan (small square nodes drifting in depth,
-// fading into the navy with distance), here streaming toward the viewer during the zooms.
+// Light particles (the end of BFSMOGRAPH S01 MosaicSlogan: small square nodes fading into the navy with distance),
+// in world space. Each band is drawn just before the named Figma layer (null = above every layer), so particles
+// in it are covered by that layer and everything after it. z ranges are world depth (map plane = 0).
 export const PARTICLES = {
-  count: 560,
   seed: 2704,
-  near: -180, depth: 3200,        // z from near - depth (far) to near
-  size: [4.5, 11],               // design px at z = 0
+  size: [4, 10],                // design px at the map plane, camera at rest
   colors: [["#14C0FF", 0.68], ["#EFEFEF", 0.22], ["#A8D542", 0.10]],   // digital blue, limestone, safety green
   alpha: [0.4, 0.95],
-  fog: "#0C2747",                 // dark navy
-  fogMax: 0.55,                   // how far the farthest particles sink into the navy
+  fog: "#0C2747", fogMax: 0.7,    // far particles sink into the dark navy (by distance to the camera)
+  fogNear: 1300, fogFar: 4600,    // camera distance where the fog starts / is full
+  nearFade: [140, 420],           // camera distance: gone at 140, full at 420 (the nearest fly past, then vanish)
+  blurFrom: 1.7,                  // particles magnified more than this (very near the camera) go soft, like the Near_Fly squares
+  wobble: 14,                     // design px of slow drift in x/y
+  bands: [
+    // alpha: band opacity (the mid band shows through the 9 % map fill, so it stays quieter than the map's own dots)
+    { name: "far", z: [-3400, -820], count: 480, alpha: 1, before: "Far_DotGrid" },     // behind the dot grid (most)
+    { name: "mid", z: [-780, -60], count: 150, alpha: 0.6, before: "Mid_MapRig" },      // between the dot grid and the map
+    { name: "front", z: [60, 170], count: 40, alpha: 0.9, before: "National_COAST" },   // above the map, under the type
+    { name: "near", z: [190, 420], count: 18, alpha: 0.8, before: null },               // in front of everything (few)
+  ],
 };
 
 export const BACKGROUND = "#0C2747";

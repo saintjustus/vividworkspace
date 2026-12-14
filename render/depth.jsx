@@ -1,6 +1,6 @@
 // Remotion entry for the depth renderer (scripts/depth/render.mjs). Plays a Figma shot that was split into one
 // Lottie per layer (scripts/depth/split.mjs) with every layer on its own Z plane, a drifting camera and a
-// background particle field. The Figma design itself is unchanged; the depth is added here.
+// world-space particle field in depth bands between the layers, seen through the camera of the Figma zoom. The Figma design itself is unchanged; the depth is added here.
 //
 // Props: { shot: "<JOB>_S##_<Name>", manifest (the split's manifest.json), k: output px per design px }.
 // The layer Lotties are served from the bundle's public dir (the split's .layers folder).
@@ -43,51 +43,118 @@ function useLayerData(files) {
   return data;
 }
 
-// ---------------------------------------------------------------- particles
-function buildParticles(cfg, vp) {
-  const R = mulberry32(cfg.seed);
-  const far = cfg.near - cfg.depth;
-  const xr = (vp.w / 2 + 140) * (MissionControl3D.P - far) / MissionControl3D.P;   // covers the view at the far end
-  const yr = (vp.h / 2 + 140) * (MissionControl3D.P - far) / MissionControl3D.P;
-  const pickColor = () => { let u = R(), acc = 0; for (const [c, w] of cfg.colors) { acc += w; if (u <= acc) return hex(c); } return hex(cfg.colors[0][0]); };
-  return Array.from({ length: cfg.count }, () => ({
-    x: (R() * 2 - 1) * xr, y: (R() * 2 - 1) * yr, z0: R() * cfg.depth,
-    s: cfg.size[0] + (cfg.size[1] - cfg.size[0]) * Math.pow(R(), 1.6),
-    a: cfg.alpha[0] + (cfg.alpha[1] - cfg.alpha[0]) * R(),
-    col: pickColor(), rot: R() * Math.PI, spin: (R() < 0.5 ? -1 : 1) * (1 + Math.floor(R() * 2)),
-    ph: R() * Math.PI * 2, wob: 20 + R() * 50,
-  }));
+// ---------------------------------------------------------------- Figma keyframes -> camera
+// Figma easing belongs to the segment that ENDS at a keyframe (as in scripts/lottie/scene2lottie.mjs).
+function cubicBezier(x1, y1, x2, y2, x) {
+  const bx = (u) => 3 * x1 * u * (1 - u) * (1 - u) + 3 * x2 * u * u * (1 - u) + u * u * u;
+  const by = (u) => 3 * y1 * u * (1 - u) * (1 - u) + 3 * y2 * u * u * (1 - u) + u * u * u;
+  let lo = 0, hi = 1, u = x;
+  for (let i = 0; i < 40; i++) { u = (lo + hi) / 2; if (bx(u) < x) lo = u; else hi = u; }
+  return by(u);
+}
+const num = (v) => (v && typeof v === "object" ? v.x : v);
+function evalTrack(frames, t, dflt) {
+  if (!frames || !frames.length) return dflt;
+  if (t <= frames[0][0]) return num(frames[0][2]);
+  for (let i = 0; i < frames.length - 1; i++) {
+    const [t0, , v0] = frames[i], [t1, , v1, ease] = frames[i + 1];
+    if (t <= t1) {
+      let u = (t - t0) / (t1 - t0);
+      if (ease && ease.bezier && ease.type !== "LINEAR") u = cubicBezier(...ease.bezier, u);
+      else if (ease && ease.type === "HOLD") u = 0;
+      return num(v0) + (num(v1) - num(v0)) * u;
+    }
+  }
+  return num(frames[frames.length - 1][2]);
 }
 
-function Particles({ shot, vp, k, t, cam }) {
+/** The Figma camera from the camera layer's keyframes: map point p -> A + S * p (viewport coords). The camera
+ *  sits at distance P / S from the map plane, looking at e (viewport coords on the map plane). */
+function figmaCamera(base, t, vp, P) {
+  const tr = (base && base.tracks) || {};
+  const S = evalTrack(tr.SCALE_XY, t, 1);
+  const Tx = evalTrack(tr.TRANSLATION_X, t, 0), Ty = evalTrack(tr.TRANSLATION_Y, t, 0);
+  const cmx = base ? base.m[2] + base.w / 2 : vp.w / 2, cmy = base ? base.m[5] + base.h / 2 : vp.h / 2;
+  const Ax = cmx + Tx - S * cmx, Ay = cmy + Ty - S * cmy;
+  return { S, ex: (vp.w / 2 - Ax) / S, ey: (vp.h / 2 - Ay) / S, D: P / S };
+}
+
+// ---------------------------------------------------------------- particles (world space, in depth bands)
+function buildParticles(shot, vp, base) {
+  const cfg = shot.PARTICLES, P = shot.P;
+  const R = mulberry32(cfg.seed);
+  // Where the camera looks over the whole timeline, so every particle can be placed somewhere it will be seen.
+  const samples = [];
+  for (let t = 0; t <= shot.LOOP_SECONDS; t += 0.2) samples.push(figmaCamera(base, t, vp, P));
+  const pickColor = () => { let u = R(), acc = 0; for (const [c, w] of cfg.colors) { acc += w; if (u <= acc) return hex(c); } return hex(cfg.colors[0][0]); };
+  const out = {};
+  for (const band of cfg.bands) {
+    out[band.name] = Array.from({ length: band.count }, () => {
+      const z = band.z[0] + (band.z[1] - band.z[0]) * R();
+      let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+      for (const c of samples) {
+        const dist = c.D - z; if (dist < cfg.nearFade[0]) continue;
+        const hw = (vp.w / 2 + 90) * dist / P, hh = (vp.h / 2 + 90) * dist / P;
+        x0 = Math.min(x0, c.ex - hw); x1 = Math.max(x1, c.ex + hw); y0 = Math.min(y0, c.ey - hh); y1 = Math.max(y1, c.ey + hh);
+      }
+      if (!Number.isFinite(x0)) { x0 = 0; x1 = vp.w; y0 = 0; y1 = vp.h; }
+      return {
+        x: x0 + (x1 - x0) * R(), y: y0 + (y1 - y0) * R(), z,
+        s: cfg.size[0] + (cfg.size[1] - cfg.size[0]) * Math.pow(R(), 1.6),
+        a: (cfg.alpha[0] + (cfg.alpha[1] - cfg.alpha[0]) * R()) * (band.alpha ?? 1),
+        col: pickColor(), rot: R() * Math.PI, spin: (R() < 0.5 ? -1 : 1) * (1 + Math.floor(R() * 2)),
+        ph: R() * Math.PI * 2,
+      };
+    });
+  }
+  return out;
+}
+
+/**
+ * One band of particles, drawn on its own canvas between two Figma layers. Projection (map plane = z 0):
+ *   dist = (P - dolly) / S - z      the Figma camera (distance P / S), pushed by the depth dolly (scaled by 1 / S)
+ *   F = P / dist, M = F / (S * R)   M = magnification relative to the map plane (R = the layers' dolly zoom)
+ *   screen = centre + (p - e) * F / R + drift * (1 - M)
+ * A particle on the map plane moves exactly with the Figma map; deeper ones move less, nearer ones more.
+ */
+function ParticleBand({ shot, vp, k, t, cam, figCam, parts }) {
   const ref = useRef(null);
   const cfg = shot.PARTICLES;
-  const parts = useMemo(() => buildParticles(cfg, vp), [cfg, vp]);
   const fog = useMemo(() => hex(cfg.fog), [cfg]);
   useLayoutEffect(() => {
     const cv = ref.current; if (!cv) return;
     const ctx = cv.getContext("2d");
     ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.filter = "none";
     ctx.clearRect(0, 0, cv.width, cv.height);
-    const P = shot.P, far = cfg.near - cfg.depth, tr = shot.travel(t), TAU = Math.PI * 2, L = shot.LOOP_SECONDS;
-    const cx = (vp.w / 2) * k, cy = (vp.h / 2) * k;
+    const P = shot.P, TAU = Math.PI * 2, L = shot.LOOP_SECONDS, ss = MissionControl3D.smoothstep;
+    const { S, ex, ey } = figCam;
+    const Rr = P / (P - cam.dolly);
+    const D = (P - cam.dolly) / S;
+    const cx = vp.w / 2, cy = vp.h / 2;
     for (const p of parts) {
-      let z = far + ((((p.z0 + tr) % cfg.depth) + cfg.depth) % cfg.depth);
-      const F = P / (P - z);
-      const x = p.x + p.wob * Math.sin((TAU * t) / 15 + p.ph);
-      const y = p.y + p.wob * 0.6 * Math.cos((TAU * t) / 10 + p.ph);
-      const sx = cx + (x * F + cam.dx * (1 - F)) * k, sy = cy + (y * F + cam.dy * (1 - F)) * k;
-      const size = p.s * F * k;
-      if (sx < -size || sy < -size || sx > cv.width + size || sy > cv.height + size) continue;
-      const fade = MissionControl3D.smoothstep(far, far + 600, z) * (1 - MissionControl3D.smoothstep(cfg.near - 450, cfg.near, z));
-      const a = p.a * fade; if (a < 0.01) continue;
-      const c = mix(p.col, fog, cfg.fogMax * MissionControl3D.smoothstep(-300, far, z));
+      const dist = D - p.z;
+      if (dist <= cfg.nearFade[0]) continue;
+      const F = P / dist, M = F / (S * Rr);
+      const x = p.x + cfg.wobble * Math.sin((TAU * t) / 15 + p.ph);
+      const y = p.y + cfg.wobble * 0.7 * Math.cos((TAU * t) / 10 + 1.7 * p.ph);
+      const sx = (cx + (x - ex) * F / Rr + cam.dx * (1 - M)) * k;
+      const sy = (cy + (y - ey) * F / Rr + cam.dy * (1 - M)) * k;
+      const mag = F / Rr;   // on-screen magnification of the particle (design px per world px)
+      const size = p.s * (F / Rr) * k;
+      const pad = size * 2 + 20;
+      if (sx < -pad || sy < -pad || sx > cv.width + pad || sy > cv.height + pad) continue;
+      const a = p.a * ss(cfg.nearFade[0], cfg.nearFade[1], dist);
+      if (a < 0.01) continue;
+      const c = mix(p.col, fog, cfg.fogMax * ss(cfg.fogNear, cfg.fogFar, dist));
+      const blur = mag > cfg.blurFrom ? Math.min(14, (mag - cfg.blurFrom) * 2.2) * k : 0;
+      ctx.filter = blur > 0.3 ? `blur(${blur.toFixed(2)}px)` : "none";
       ctx.setTransform(1, 0, 0, 1, sx, sy);
       ctx.rotate(p.rot + (TAU * p.spin * t) / L);
       ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${a.toFixed(3)})`;
       ctx.fillRect(-size / 2, -size / 2, size, size);
     }
-  }, [t, cam.dx, cam.dy, k]);
+  }, [t, cam.dx, cam.dy, cam.dolly, figCam.S, figCam.ex, figCam.ey, k]);
   return <canvas ref={ref} width={Math.round(vp.w * k)} height={Math.round(vp.h * k)} style={{ position: "absolute", left: 0, top: 0, width: vp.w * k, height: vp.h * k }} />;
 }
 
@@ -97,9 +164,13 @@ function Viewport({ shot, vp, pad, k, t, data }) {
   const P = shot.P;
   const R = P / (P - cam.dolly);
   const cx = (pad + vp.w / 2) * k, cy = (pad + vp.h / 2) * k;
+  const camBase = useMemo(() => (vp.layers.find((L) => stripTag(L.name) === shot.CAMERA_LAYER) || {}).base || null, [vp, shot]);
+  const parts = useMemo(() => buildParticles(shot, vp, camBase), [shot, vp, camBase]);
+  const figCam = figmaCamera(camBase, t, vp, P);
+  const band = (b) => <ParticleBand key={`band_${b.name}`} shot={shot} vp={vp} k={k} t={t} cam={cam} figCam={figCam} parts={parts[b.name]} />;
+  const bandsBefore = (name) => shot.PARTICLES.bands.filter((b) => b.before === name).map(band);
   return (
     <div style={{ position: "absolute", left: vp.x * k, top: vp.y * k, width: vp.w * k, height: vp.h * k, overflow: "hidden", background: shot.BACKGROUND }}>
-      <Particles shot={shot} vp={vp} k={k} t={t} cam={cam} />
       {vp.layers.map((L) => {
         const name = stripTag(L.name);
         const conf = shot.LAYERS[name] || { z: 0 };
@@ -108,16 +179,20 @@ function Viewport({ shot, vp, pad, k, t, data }) {
         const F = P / (P - (zb + shot.floatZ(name, t, cam) + cam.dolly));
         const g = (s * F) / R, off = 1 - F / R;
         return (
-          <div key={L.file} style={{
-            position: "absolute", left: -pad * k, top: -pad * k, width: L.w * k, height: L.h * k,
-            transformOrigin: `${cx}px ${cy}px`,
-            transform: `translate(${(cam.dx * off * k).toFixed(3)}px, ${(cam.dy * off * k).toFixed(3)}px) scale(${g.toFixed(6)})`,
-          }}>
-            <Lottie animationData={data[L.file]} loop={false} renderer="svg"
-              style={{ width: L.w * k, height: L.h * k, lineHeight: 0, overflow: "hidden" }} />
-          </div>
+          <React.Fragment key={L.file}>
+            {bandsBefore(name)}
+            <div style={{
+              position: "absolute", left: -pad * k, top: -pad * k, width: L.w * k, height: L.h * k,
+              transformOrigin: `${cx}px ${cy}px`,
+              transform: `translate(${(cam.dx * off * k).toFixed(3)}px, ${(cam.dy * off * k).toFixed(3)}px) scale(${g.toFixed(6)})`,
+            }}>
+              <Lottie animationData={data[L.file]} loop={false} renderer="svg"
+                style={{ width: L.w * k, height: L.h * k, lineHeight: 0, overflow: "hidden" }} />
+            </div>
+          </React.Fragment>
         );
       })}
+      {bandsBefore(null)}
     </div>
   );
 }
