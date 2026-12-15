@@ -28,5 +28,7 @@ function setupTracker() {
   const howTo = ss.getSheetByName('How to use');
   if (howTo) lock(howTo.protect().setDescription('How to use: Vivid only'));
 
-  SpreadsheetApp.getUi().alert('Tracker set up: checkboxes added, Vivid columns locked.');
+  // The editor can't always show a pop-up (getUi fails when run from Apps Script), so log and toast instead.
+  Logger.log('Tracker set up: checkboxes added, Vivid columns locked.');
+  ss.toast('Checkboxes added, Vivid columns locked.', 'Tracker set up');
 }
