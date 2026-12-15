@@ -30,4 +30,17 @@ Frame.io: Brandon's Account › BFS National Event 2027 › **Content Tracker** 
 | HALO-1 | Halo: Fleet Loop | Halo S06 R6 Fleet Loop | none (not rendered) | none | Needs review |
 | HALO-2 | Halo: Stat Conveyor | Halo S04 Stat Conveyor | RING S04 v001 | f.io/O06QLzHN | In progress |
 
+## Figma pages: where to look (cleaned 15 Dec 2026)
+Working pages hold **only the current design for each theme plus what is under review now**. Everything older is on **🗄 Parked (not in use)**, never deleted, in three sections: HALLWAY, CYLINDER, OTHER JOBS. Each group has a label saying what replaced it, and each frame name ends "(previous version, parked 2026-12-15: superseded by …)" or "(earlier round …, not rejected)".
+
+| Page | What's on it now |
+|---|---|
+| NE27 Hallway Combined | H1–H4 Round 7 (S39–S50), H5 [A] S37 R6, hero [A] S38 R6 R3 |
+| NE27 Expo Cylinder | C2 [A] S04 R6 R3, C5 Round 7 (S05–S07), map home base S01 R2 |
+| NE27 Ideation Examples | Cylinder themes, latest round only: C3 E1 R2, C4 E2 R4, C1 S03 R4, C6 E4 R4, C7 E5 R4 |
+| NE27 Expo Halo | unchanged (S01–S06) |
+| NE27 Hallway (old split pages, empty) | empty; its [A] S01–S21 West/South frames are in Parked › HALLWAY. Ian (15 Dec): don't merge the pages yet |
+
+Parked on 15 Dec: hallway S01–S14 (v001, 7 Dec, earlier round), S27–S32 (superseded by S37), S38 R1–R2, A's split S01–S21; cylinder S01 R1, S02–S03 state zooms (earlier round), S04 R1–R2; ideation E2/E4/E5/C1 R1–R3, Cutout_Test. **When a new design becomes primary, park the old one into the matching section the same way.**
+
 Round 7 detail: `clients/BFS/NE27_THEMES_R7.md`. Plan and theme table: `clients/BFS/NE27_LED_PLAN.md` §1d.
