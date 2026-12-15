@@ -1,4 +1,4 @@
-// BFS NE27 content tracker: setup and note log (v3, 15 Dec 2026).
+// BFS NE27 content tracker: setup and note log (v4, 15 Dec 2026: colour per Status).
 // Paste over everything in the Sheet's Extensions > Apps Script, Save, choose restructureTracker, Run.
 // Columns are found by their header names, so moving columns around is fine. Re-running is safe.
 //
@@ -35,6 +35,8 @@ const FIRST_NOTE = {
   'HALO-2': '6 video/pictures of BFS operations (plants, yards, fleet, crews), plus the validated stats to show.',
 };
 const ORANGE = '#FDDCB5', GREEN = '#D3F0C4';
+// Status colours: blue = we're working, orange = waiting on BFS assets, yellow = waiting on BFS review, green = done.
+const STATUS_COLOURS = { 'In progress': '#D6E4FF', 'Awaiting Assets': ORANGE, 'Needs Review': '#FFF1A8', 'Complete': GREEN };
 
 const norm = (s) => String(s).toLowerCase().replace(/\s+/g, ' ').trim();
 function finder(sh) {
@@ -109,12 +111,14 @@ function restructureTracker() {
   // 6. Colours: orange = waiting on BFS, green = done.
   const L = (c) => sh.getRange(1, c).getA1Notation().replace(/\d+/g, '');
   const rule = (ranges, formula, color) => SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied(formula).setBackground(color).setRanges(ranges).build();
-  const assetCells = [col(add), col(notes), col(up), col(del)], reviewCells = [col(st), col(rev)];
+  const assetCells = [col(add), col(notes), col(up), col(del)];
   sh.setConditionalFormatRules([
     rule(assetCells, `=$${L(del)}2="Yes"`, GREEN),
     rule(assetCells, `=AND($${L(st)}2="Awaiting Assets",$${L(del)}2<>"Yes")`, ORANGE),
-    rule(reviewCells, `=OR($${L(rev)}2=TRUE,$${L(st)}2="Complete")`, GREEN),
-    rule(reviewCells, `=$${L(st)}2="Needs Review"`, ORANGE),
+    rule([col(rev)], `=$${L(rev)}2=TRUE`, GREEN),
+    rule([col(rev)], `=$${L(st)}2="Needs Review"`, STATUS_COLOURS['Needs Review']),
+    ...Object.entries(STATUS_COLOURS).map(([v, c]) =>
+      SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo(v).setBackground(c).setRanges([col(st)]).build()),
   ]);
   sh.autoResizeRows(2, n);
 
