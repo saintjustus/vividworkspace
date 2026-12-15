@@ -101,7 +101,9 @@ function restructureTracker() {
     return [old && ESP_START[ids[i]] ? `TBD – awaiting assets: ${ESP_START[ids[i]]}` : r[0]];
   })).setWrap(true).setHorizontalAlignment('left').setVerticalAlignment('top');
 
-  col(bfs).clearDataValidations().setWrap(true).setHorizontalAlignment('left').setVerticalAlignment('top');
+  const bR = col(bfs), bV = bR.getValues();
+  bR.clearDataValidations().setValues(bV.map((r) => [typeof r[0] === 'boolean' || /^(true|false)$/i.test(String(r[0])) ? '' : r[0]]))
+    .setWrap(true).setHorizontalAlignment('left').setVerticalAlignment('top');
 
   const dR = col(del), dV = dR.getValues();
   dR.clearDataValidations();
