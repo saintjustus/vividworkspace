@@ -29,10 +29,12 @@ Hallway frames: page **NE27 Hallway Combined**, 4032×1024 (West 2432 + South 16
 | `[B] S42_H2A_Audiences_TypeAsWindow` | H2 Builder Audiences | ONE WAY TO BUILD. is a window onto 4 builders cycling, each with its line | Built |
 | `[B] S43_H2B_Audiences_DepthCarousel` | H2 | Builder cards on a 2.5D ring turn a step; copy follows the front card | Built |
 | `[B] S44_H2C_Audiences_TakeoverToLockup` | H2 | Full-bleed builder + line pulls back into an outcrop card; BFS + Built for How You Build™ lands | Built |
-| `[B] S45_H3A_Breadth_ThroughTheWindow` | H3 Breadth of Offering | Push through window and door openings: framing → windows & doors → interiors | Building |
-| `[B] S46_H3B_Breadth_StageDolly` | H3 | Continuous camera dolly along the build stages, parallax layers, ends on the headline | Building |
-| `[B] S47_H3C_Breadth_RelayToTogether` | H3 | Red One Dot relays through 6 stages; the stages slide into one stack as JOB TOGETHER. lands | Building |
-| `[B] S48`–`S50` | H4 National Scale & Local Expertise | Field of light push-in to a market; wide-and-close fleet ↔ local specialist; stat deck (national vs single-facility) | Planned |
+| `[B] S45_H3A_Breadth_ThroughTheWindow` | H3 Breadth of Offering | Push through window and door openings: framing → windows & doors → interiors | Built |
+| `[B] S46_H3B_Breadth_StageDolly` | H3 | Continuous camera dolly along the build stages, parallax layers, ends on the headline | Built |
+| `[B] S47_H3C_Breadth_RelayToTogether` | H3 | Red One Dot relays through 6 stages; the stages slide into one stack as JOB TOGETHER. lands | Built |
+| `[B] S48_H4A_National_FieldOfLight` | H4 National Scale & Local Expertise | Fly through a national field of points into one market; a local specialist card steps forward with a chat bubble | Built |
+| `[B] S49_H4B_National_WideAndClose` | H4 | West pulls back on the fleet; the One Dot runs the route round the corner; South pushes in on a local specialist | Built |
+| `[B] S50_H4C_National_StatDeck` | H4 | National stat cards (Accent Blue, NATIONWIDE chip, working figures to validate) fly past the camera; South answers with one local card | Built |
 | `[B] S05`–`S07` (cylinder) | C5 Delivery & Installed Services | Day-on-schedule conveyor (staged, loaded, delivered, set, installed); crane set; yard-to-jobsite route | Planned |
 
 No renders this round unless Ian asks. Figma previews only.
