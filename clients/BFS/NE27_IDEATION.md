@@ -63,6 +63,8 @@ Assets: estimating and design screen captures, plan drawings, a designer at a de
 - **Stat (optional):** estimating volume, as a Builder Blue bubble.
 
 ### E3 Delivery & Installed Services: WE BRING MORE OF THE JOB TOGETHER.
+
+> **Relabelled 15 Dec 2026 (Ian):** this content is now for **C1 Enterprise Capabilities** (all BFS services as a whole). New C5 Delivery & Installed examples: `NE27_THEMES_R7.md`.
 Assets: delivery trucks, a crane, install crews, the Install Services composite (in `transfer`), the delivery-fleet stat.
 - **Converging tiles** (Hall S19 idea, rebuilt for 1080 high): six tiles (truck, crane, framing, windows, millwork, install crew) drift in from around the cylinder at different depths and lock into one mosaic on each half. The headline builds beside it.
 - **Map variant:** trucks are small Digital Blue squares that travel the network lines (Kit S08 tracer) from yards to jobsites. When one arrives, the tile for that delivery pops up as a chat-bubble box.

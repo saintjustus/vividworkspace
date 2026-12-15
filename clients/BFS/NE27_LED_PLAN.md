@@ -56,15 +56,17 @@ Taken from `NE 2027_LED Creative Brief for Ian.docx` (re-sent by Ian 14 Dec 2026
 | H3 | Hallway | Breadth of Offering | WE BRING MORE OF THE JOB TOGETHER. | Stages of residential construction: design and structural framing through windows, doors, siding, millwork, finished interiors |
 | H4 | Hallway | National Scale & Local Expertise | NATIONAL RESOURCES. LOCAL EXPERTISE. | Aerial footage of BFS facilities, lumberyards, delivery fleets, local specialists, employees with customers |
 | H5 | Hallway | Sponsor Recognition ✅ | THANK YOU TO OUR SPONSORS | Sponsor logos in a clean, consistent treatment, by tier (Platinum, Gold, etc.); logos and placement rules to follow |
-| C1 | Cylinder | Enterprise Capabilities | OUR CAPABILITIES. YOUR COMPETITIVE ADVANTAGE. | Used periodically through the loop with the BFS logo and Built for How You Build™ ("the whole enchilada") |
+| C1 | Cylinder | Enterprise Capabilities | OUR CAPABILITIES. YOUR COMPETITIVE ADVANTAGE. | Used periodically through the loop with the BFS logo and Built for How You Build™ ("the whole enchilada"): all the services BFS offers as a whole. **Relabelled 15 Dec 2026 (Ian):** the E3 examples (Ideation S03 R1, NetworkCarousel R2–R4) now belong here |
 | C2 | Cylinder | National Network ✅ | NATIONAL RESOURCES. LOCAL EXPERTISE. | U.S. map, facility locations, aerials of manufacturing, distribution centres, lumberyards; national footprint stats (Jack to validate) |
 | C3 | Cylinder | Advanced Manufacturing ✅ | MORE PRECISION. LESS WORK ON SITE. | Truss and wall panel production, READY-FRAME®, EWP processing, door manufacturing, custom millwork; automated equipment, lines, capacity stats, components installed on site |
 | C4 | Cylinder | Design & Estimating ✅ | SOLVE IT ON PAPER. NOT ON THE JOBSITE. | Designers with architectural plans, 3D models, structural designs, material takeoffs |
-| C5 | Cylinder | Delivery & Installed Services ✅ | WE BRING MORE OF THE JOB TOGETHER. | Material staging, loading trucks, coordinated jobsite deliveries, crane lifts, BFS installation crews |
+| C5 | Cylinder | Delivery & Installed Services (new examples in progress, Round 7) | WE BRING MORE OF THE JOB TOGETHER. | Material staging, loading trucks, coordinated jobsite deliveries, crane lifts, BFS installation crews |
 | C6 | Cylinder | People & Expertise ✅ | EXPERTISE BEYOND THE PRODUCT. | Window and door specialists, custom millwork experts, sales reps reviewing plans with builders, BFS people on jobsites with customers |
 | C7 | Cylinder | Digital Solutions ✅ | MORE CONTROL OVER EVERY JOB. | Real interfaces and demos of myBLDR, Digs, Paradigm Vendo (quoting, estimating, project management, collaboration); Jack and Pedro to supply |
 
-Mapping to the older ideation codes (`NE27_IDEATION.md`): E1 = C3, E2 = C4, E3 = C5, E4 = C6, E5 = C7, E6 = H1, E7 = H2, E8 = H3, E9 = H4. The ideation had no entries for H5, C1 or C2: Sponsor Recognition was built as sponsor slides (Hall S27–S32), and Enterprise Capabilities and National Network were treated as the cylinder's recurring logo lockup and U.S. map home base (Cyl S01) rather than themes of their own.
+**Relabel, 15 Dec 2026 (Ian):** the content made for Delivery & Installed Services (E3) is now for **C1 Enterprise Capabilities**, which covers all the services BFS offers as a whole, including those in that piece. C5 Delivery & Installed Services, H1, H2, H3 and H4 get new examples in Round 7 (`NE27_THEMES_R7.md`).
+
+Mapping to the older ideation codes (`NE27_IDEATION.md`): E1 = C3, E2 = C4, E3 = C1 (was C5 until 15 Dec), E4 = C6, E5 = C7, E6 = H1, E7 = H2, E8 = H3, E9 = H4. The ideation had no entries for H5, C1 or C2: Sponsor Recognition was built as sponsor slides (Hall S27–S32), and Enterprise Capabilities and National Network were treated as the cylinder's recurring logo lockup and U.S. map home base (Cyl S01) rather than themes of their own.
 
 Asset sources (brief): Pedro, builder, jobsite, facility and customer footage; Carney, photography, logos and graphic assets; Jack, validated statistics and digital-product assets. Working stats needing validation: lumber 2.55 billion board feet capacity; 270,000 truss packages a year; 12,600 wall panel packages a year; 2.75 million+ window units in 2025; 10 million+ doors a year; about 572,000 home door packages a year. Jack also to source: total locations and states, manufacturing facilities by type, design and estimating headcount, fleet size and annual deliveries, installed services volume, on-time-in-full %. Keep national figures visually distinct from single-facility figures.
 
@@ -167,7 +169,8 @@ These are the building blocks for every later scene, so they go first.
 Layout and animation ideas per theme, written for the assets we expect. Written up in `clients/BFS/NE27_IDEATION.md`.
 - [x] E1 Cylinder: Advanced Manufacturing (MORE PRECISION. LESS WORK ON SITE.)
 - [x] E2 Cylinder: Design & Estimating (SOLVE IT ON PAPER. NOT ON THE JOBSITE.)
-- [x] E3 Cylinder: Delivery & Installed Services (WE BRING MORE OF THE JOB TOGETHER.)
+- [x] E3 Cylinder: now C1 Enterprise Capabilities (relabelled 15 Dec; was Delivery & Installed Services)
+- [ ] C5 Cylinder: Delivery & Installed Services, new examples in Round 7 (`NE27_THEMES_R7.md`)
 - [x] E4 Cylinder: People & Expertise (EXPERTISE BEYOND THE PRODUCT.)
 - [x] E5 Cylinder: Digital Solutions (MORE CONTROL OVER EVERY JOB.; myBLDR, Digs, Paradigm Vendo)
 - [x] E6 Hallway: Evolving Capabilities, per face, in and out of the sponsor logos
