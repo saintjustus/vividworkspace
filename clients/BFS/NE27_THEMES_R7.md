@@ -35,6 +35,17 @@ Hallway frames: page **NE27 Hallway Combined**, 4032×1024 (West 2432 + South 16
 | `[B] S48_H4A_National_FieldOfLight` | H4 National Scale & Local Expertise | Fly through a national field of points into one market; a local specialist card steps forward with a chat bubble | Built |
 | `[B] S49_H4B_National_WideAndClose` | H4 | West pulls back on the fleet; the One Dot runs the route round the corner; South pushes in on a local specialist | Built |
 | `[B] S50_H4C_National_StatDeck` | H4 | National stat cards (Accent Blue, NATIONWIDE chip, working figures to validate) fly past the camera; South answers with one local card | Built |
-| `[B] S05`–`S07` (cylinder) | C5 Delivery & Installed Services | Day-on-schedule conveyor (staged, loaded, delivered, set, installed); crane set; yard-to-jobsite route | Planned |
+| `[B] S05_C5A_Delivery_DayOnSchedule` (cylinder) | C5 Delivery & Installed Services | The day runs past a fixed "now" on both halves: staged, loaded, delivered, set, installed (seamless wrap) | Built |
+| `[B] S06_C5B_Delivery_CraneSet` (cylinder) | C5 | Message panels lowered slowly on cables over a crane lift and a wall set, then settle with a slight sway | Built |
+| `[B] S07_C5C_Delivery_YardToJobsite` (cylinder) | C5 | The One Dot leads the delivery route from the staging yard to the install crew; ON-TIME IN-FULL chip is a placeholder for a validated stat | Built |
+
+Preflight v2 (15 Dec): all 15 frames **READY, 0 BLOCK**. WARNs are only raster images (stand-ins) and animated layer blurs (S39, S41, S43, S50). Checked with low-res Figma `export_video` previews only.
+Contact sheet (local, render PC): `MotionPipeline/contact_sheets/BFSNE27_R7_ThemeExamples_contact_sheet.png`.
+
+Open items:
+- Stats in S50 (2.55B board feet, 270,000 truss packages, 12,600 wall panel packages) are working figures, marked `_STANDIN`; Jack to validate. The S07 ON-TIME IN-FULL chip needs a real figure.
+- C5 uses the WE BRING MORE OF THE JOB TOGETHER. headline, as do H3 and the relabelled C1 frames. Ian to confirm which theme keeps that line.
+- All photos are stand-ins; final images go through gate V2a when supplied.
+- 2.5D/3D lift ideas (Remotion/three.js): S39/S45 push-throughs as true camera dollies through layered planes; S43 carousel as a real 3D ring; S48 light field as a three.js point cloud; S06 panels with real cable physics and depth of field.
 
 No renders this round unless Ian asks. Figma previews only.
