@@ -48,4 +48,14 @@ Open items:
 - All photos are stand-ins; final images go through gate V2a when supplied.
 - 2.5D/3D lift ideas (Remotion/three.js): S39/S45 push-throughs as true camera dollies through layered planes; S43 carousel as a real 3D ring; S48 light field as a three.js point cloud; S06 panels with real cable physics and depth of field.
 
+## 3. Ian's review (Figma comments, 15 Dec 2026)
+| Frame | Comment (verbatim) | Status |
+|---|---|---|
+| `[B] S41_H1C_Evolving_ComponentsAssemble` | "This one is good." | Approved |
+| `[B] S46_H3B_Breadth_StageDolly` | "This one is good" | Approved |
+| `[B] S47_H3C_Breadth_RelayToTogether` | "This one is 'good'" | Approved |
+| `[B] S48_H4A_National_FieldOfLight` | "3D on this one is good, otherwise there's not really a concept here..." | Keep the 3D fly-through; needs a real concept (story). Open, waiting on Ian's direction |
+
+Not commented yet: S39, S40, S42–S45, S49, S50 and cylinder S05–S07.
+
 No renders this round unless Ian asks. Figma previews only.

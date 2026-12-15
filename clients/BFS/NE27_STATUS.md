@@ -15,10 +15,10 @@ Frame.io: Brandon's Account › BFS National Event 2027 › **Content Tracker** 
 
 | Row | Theme | Primary design (Figma) | Clip in tracker | Frame.io link | State |
 |---|---|---|---|---|---|
-| H1 | Evolving Capabilities | Round 7 S39–S41 built 15 Dec (Hallway Combined, preflight READY). Old E6 R1–R3 parked 15 Dec | none | none | Needs review |
+| H1 | Evolving Capabilities | Round 7 S39–S41 built 15 Dec (Hallway Combined, preflight READY). Ian: S41 good (15 Dec comment). Old E6 R1–R3 parked 15 Dec | none | none | Needs review |
 | H2 | Builder Audiences | Round 7 S42–S44 built 15 Dec (preflight READY). Old E7 R1–R3 parked 15 Dec | none | none | Needs review |
-| H3 | Breadth of Offering | Round 7 S45–S47 built 15 Dec (preflight READY). Old E8 R1–R2 parked 15 Dec | none | none | Needs review |
-| H4 | National Scale & Local Expertise | Round 7 S48–S50 built 15 Dec (preflight READY; stats are stand-ins for Jack to validate). Old E9 parked 15 Dec | none | none | Needs review |
+| H3 | Breadth of Offering | Round 7 S45–S47 built 15 Dec (preflight READY). Ian: S46 and S47 good (15 Dec comments). Old E8 R1–R2 parked 15 Dec | none | none | Needs review |
+| H4 | National Scale & Local Expertise | Round 7 S48–S50 built 15 Dec (preflight READY; stats are stand-ins for Jack to validate). Ian on S48: 3D good, no real concept yet; rework open. Old E9 parked 15 Dec | none | none | Needs review |
 | H5 | Sponsor Recognition | Hall S37 R6 sponsor tiers (S27–S32 earlier) | none | none | Awaiting sponsor logos |
 | C1 | Enterprise Capabilities | E3 Network Carousel R4 (Ideation, `[B] S03_C1_EnterpriseCap_NetworkCarousel_R4`). Relabelled from C5 on 15 Dec (Ian). Headline still WE BRING MORE OF THE JOB TOGETHER. (open, Ian to decide) | IDEA S03 v004 | f.io/UsiTtCFz | Needs review |
 | C2 | National Network | Cyl S04 Mission Control (R6 R3) | CYL S04 MissionControl3D v007 | f.io/SjG1qwQm | Awaiting assets |
