@@ -16,7 +16,7 @@ Event: 2027 BFS National Event, Caesars Forum, Las Vegas, **11–14 Jan 2027** (
 | Full raster | **12096 × 3072**, one hard 90° corner at **x = 7296** |
 | West face | 7296 × 3072 (62'4" × 26'2", 2.5 mm pitch) |
 | South face | 4800 × 3072 (39'4" × 26'2") |
-| Door dead zones | **TBD from Encore.** Measured from last year's loop (±20 px): West ≈ x 3515–4765, South ≈ x 9490–10775 (South-local 2194–3479), both y ≈ 2240–3072 (bottom ~830 px). Encore's "4K window centred over each door" option confirms they sit centred under the content areas |
+| Door dead zones | **From the Forum spec's own pixel map** (`Caesars Forum LED Wall Technical  Pricing 2021.pdf`, 12096×3072 tile map, measured 16 Dec 2026): **West door cutout x 3535–4746, South door cutout x 9462–10664 (South-local 2166–3368), both y 2304–3072** (bottom 768 px, 4 tile rows of 192). In 4032×1024 frame space: West x 1178–1582, South x 3154–3555, y 768–1024. The door opening itself sits inside (West 3716–4573, South 9638–10496). Our old guides (`W_GUIDE_DeadZone` 1172–1589, `S_GUIDE_DeadZone` 3163–3592, y 747–1024) were estimates from last year's loop: West covers the spec; **South starts 9 frame px (27 raster px) too far right** and needs moving to 3154–3555. Spec presets also include a 3840×2160 4K window centred over each door |
 | Playback | Resolume Arena. Preferred codec **DXV3** (alpha optional); MOV/MP4/WMV accepted |
 | Content deadline | **10 business days before the event**: about **Thu 24 Dec 2026** if 25 Dec and 1 Jan count as holidays. Confirm with Encore (and whether the wall runs before 11 Jan) |
 | Content | 5 themes rotating every 10–30 s, **5 min unique loop**, 30 fps |
