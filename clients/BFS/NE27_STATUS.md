@@ -1,6 +1,6 @@
 # NE27 content status board (one row per tracker theme)
 
-**Every agent and chat: read this before NE27 work, and update your row when something changes** (new primary design, new clip, link change, parked frames). Commit, then log with `ctx.mjs log`. Last updated 15 Dec 2026 by Agent B (tracker / Frame.io chat).
+**Every agent and chat: read this before NE27 work, and update your row when something changes** (new primary design, new clip, link change, parked frames). Commit, then log with `ctx.mjs log`. Last updated 16 Dec 2026 by Agent B (tracker / Frame.io chat).
 
 Live tracker (client-facing Sheet, owner ian@vividlv.com): https://docs.google.com/spreadsheets/d/1PAD30maAT4zEx17qMJgEvWzNNHVG9k4NHLtlgjraLPk
 Frame.io: Brandon's Account › BFS National Event 2027 › **Content Tracker** (old clips in its `_Previous versions` subfolder).
@@ -20,11 +20,11 @@ Frame.io: Brandon's Account › BFS National Event 2027 › **Content Tracker** 
 | H3 | Breadth of Offering | Round 7 S45–S47 built 15 Dec (preflight READY). Ian: S46 and S47 good (15 Dec comments). Old E8 R1–R2 parked 15 Dec | none | none | Needs review |
 | H4 | National Scale & Local Expertise | Round 7 S48–S50 built 15 Dec (preflight READY; stats are stand-ins for Jack to validate). Ian on S48: 3D good, no real concept yet; rework open. Old E9 parked 15 Dec | none | none | Needs review |
 | H5 | Sponsor Recognition | Hall S37 R6 sponsor tiers (S27–S32 earlier) | none | none | Awaiting sponsor logos |
-| C1 | Enterprise Capabilities | E3 Network Carousel R4 (Ideation, `[B] S03_C1_EnterpriseCap_NetworkCarousel_R4`). Relabelled from C5 on 15 Dec (Ian). Headline still WE BRING MORE OF THE JOB TOGETHER. (open, Ian to decide) | IDEA S03 v004 | f.io/UsiTtCFz | Needs review |
+| C1 | Enterprise Capabilities | E3 Network Carousel R4 (Ideation, `[B] S03_C1_EnterpriseCap_NetworkCarousel_R4`). This is the former Delivery & Installed Services clip, now Enterprise Capabilities (Ian, 15–16 Dec). **Open: on-screen headline is wrong** (still WE BRING MORE OF THE JOB TOGETHER.; brief says OUR CAPABILITIES. YOUR COMPETITIVE ADVANTAGE.). Ian: fix later, not now | IDEA S03 v004 | f.io/UsiTtCFz | Needs review |
 | C2 | National Network | Cyl S04 Mission Control (R6 R3) | CYL S04 MissionControl3D v007 | f.io/SjG1qwQm | Awaiting assets |
 | C3 | Advanced Manufacturing | E1 Precision Scan R2 | IDEA S01 v002 | f.io/gY8QUsSg | Awaiting assets |
 | C4 | Design & Estimating | E2 Blueprint R4 | IDEA S02 v004 | f.io/xxk69KTt | Awaiting assets |
-| C5 | Delivery & Installed Services | Round 7 cylinder S05–S07 built 15 Dec (page NE27 Expo Cylinder, preflight READY) | none | none | Needs review |
+| C5 | Delivery & Installed Services | **Needs a new video** (the earlier Delivery clip became C1, Ian 16 Dec). Round 7 cylinder S05–S07 built 15 Dec (page NE27 Expo Cylinder, preflight READY) are the candidates | none | none | Needs review |
 | C6 | People & Expertise | E4 People Quadrants R4 | IDEA S04 v004 | f.io/7r-UhKfz | Awaiting assets |
 | C7 | Digital Solutions | E5 Interface Grid R4 | IDEA S05 v004 | f.io/kyerGqee | Awaiting assets |
 | HALO-1 | Halo: Fleet Loop | Halo S06 R6 Fleet Loop | none (not rendered) | none | Needs review |
