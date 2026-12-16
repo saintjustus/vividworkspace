@@ -17,9 +17,9 @@ Frame.io: Brandon's Account › BFS National Event 2027 › **Content Tracker** 
 
 | Row | Theme | Primary design (Figma) | Clip in tracker | Frame.io link | State |
 |---|---|---|---|---|---|
-| H1 | Evolving Capabilities | Round 7 S39–S41 built 15 Dec (Hallway Combined, preflight READY). Ian: S41 good (15 Dec comment). Old E6 R1–R3 parked 15 Dec | none | none | Needs review |
-| H2 | Builder Audiences | Round 7 S42–S44 built 15 Dec (preflight READY). Old E7 R1–R3 parked 15 Dec | none | none | Needs review |
-| H3 | Breadth of Offering | Round 7 S45–S47 built 15 Dec (preflight READY). Ian: S46 and S47 good (15 Dec comments). Old E8 R1–R2 parked 15 Dec | none | none | Needs review |
+| H1 | Evolving Capabilities | Round 7 S39–S41 built 15 Dec (Hallway Combined, preflight READY). Ian: S41 good (15 Dec comment). Old E6 R1–R3 parked 15 Dec. **R8 16 Dec: `[B] S51_H1_Evolving_BuildFlyThrough_R8` (24 s) from Ian's board notes, preflight READY, door check clean (`NE27_THEMES_R8.md`)** | none | none | Needs review |
+| H2 | Builder Audiences | Round 7 S42–S44 built 15 Dec (preflight READY). Old E7 R1–R3 parked 15 Dec. **R8 16 Dec: `[B] S52_H2_Audiences_CarouselTakeover_R8` (26 s, S43 carousel + S44 takeovers), preflight READY, door check clean** | none | none | Needs review |
+| H3 | Breadth of Offering | Round 7 S45–S47 built 15 Dec (preflight READY). Ian: S46 and S47 good (15 Dec comments). Old E8 R1–R2 parked 15 Dec. **R8 16 Dec: `[B] S53_H3_Breadth_FlyThrough_R8` (14 s, forward fly-through, bigger cards, ramped timeline), preflight READY, door check clean** | none | none | Needs review |
 | H4 | National Scale & Local Expertise | Round 7 S48–S50 built 15 Dec (preflight READY; stats are stand-ins for Jack to validate). Ian on S48: 3D good, no real concept yet; rework open. Old E9 parked 15 Dec | none | none | Needs review |
 | H5 | Sponsor Recognition | Hall S37 R6 sponsor tiers (S27–S32 earlier) | none | none | Awaiting sponsor logos |
 | C1 | Enterprise Capabilities | E3 Network Carousel R4 (Ideation, `[B] S03_C1_EnterpriseCap_NetworkCarousel_R4`). This is the former Delivery & Installed Services clip, now Enterprise Capabilities (Ian, 15–16 Dec). **Open: on-screen headline is wrong** (still WE BRING MORE OF THE JOB TOGETHER.; brief says OUR CAPABILITIES. YOUR COMPETITIVE ADVANTAGE.). Ian: fix later, not now | IDEA S03 v004 | f.io/UsiTtCFz | Needs review |
@@ -39,7 +39,7 @@ Working pages hold **only the current design for each theme plus what is under r
 |---|---|
 | ★ Content Board (by screen area) | Review copies of every tracker row: Confirmed Concept + To review (latest only, max 3). Built 16 Dec |
 | Review Board archive (by round) | The old ★ Review Board, Rounds 1–6, kept for the record |
-| NE27 Hallway Combined | H1–H4 Round 7 (S39–S50), H5 [A] S37 R6, hero [A] S38 R6 R3 |
+| NE27 Hallway Combined | H1–H3 Round 8 (S51–S53, column x 26696), H1–H4 Round 7 (S39–S50), H5 [A] S37 R6, hero [A] S38 R6 R3 |
 | NE27 Expo Cylinder | C2 [A] S04 R6 R3, C5 Round 7 (S05–S07), map home base S01 R2 |
 | NE27 Ideation Examples | Cylinder themes, latest round only: C3 E1 R2, C4 E2 R4, C1 S03 R4, C6 E4 R4, C7 E5 R4 |
 | NE27 Expo Halo | unchanged (S01–S06) |
