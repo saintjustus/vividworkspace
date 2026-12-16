@@ -44,3 +44,14 @@ Draw the piece as a real component-manufacturer drawing set, which is what BFS p
 - H-C ties them together: the truss lands on the wall's double top plate.
 
 Status: waiting on Ian's picks. Door cutouts for the hallway version are in NE27_LED_PLAN.md §1a.
+
+## Ian's picks and brief for the scenes (16 Dec 2026)
+- **Drawing style: H-B** (dimensioned 2D framing elevation) for both the house (wall framing) and the roof. The roof is a **scissor truss** drawn in the same H-B style.
+- **Deliverable:** 3 scene examples, 20–30 s each, hallway first (4032×1024, door cutouts per NE27_LED_PLAN §1a); the cylinder copy comes later.
+- **3D space, not left-to-right pans.** Built as **2.5D in Figma**: scale, parallax and blur on named far/mid/near layers. It is planned for a later handoff to the 2.5D Remotion renderer (render/25d, as Mission Control S04), so keep one named layer per depth plane.
+- **No picture assets yet:** 2–3 image/video placeholder boxes per scene (IMG_/VID_), in **Hulu-style borders** (draw on, chase, lead the exit).
+- **Hero:** only **one full-face hero, at the end**. Before that, the placeholders are **"half-heroes"**: big, but not full screen, so the house build stays visible.
+- **The houses are drawn in / built up** on screen.
+- **Headlines: both, "H1 then C3"** (H1 AS THE WAY YOU BUILD EVOLVES, SO DO WE. first, then C3 MORE PRECISION. LESS WORK ON SITE. at the end). The option text Ian picked said the reverse order, so the order is flagged to him and is easy to swap.
+- **Colour: varies across the 3 scenes:** Navy lines on Limestone (paper), white + Digital Blue lines on Dark Navy (blueprint), and one mixed.
+- Note: YES_NO N6 (no self-drawing blueprints in graphic-only work) is overridden here by Ian's direct request.
