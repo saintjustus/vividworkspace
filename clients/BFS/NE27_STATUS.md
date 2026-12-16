@@ -10,6 +10,7 @@ Frame.io: Brandon's Account › BFS National Event 2027 › **Content Tracker** 
 - **Clips:** only the latest clip of each theme is in Frame.io › Content Tracker, named `<row> <theme> v###.mp4`, Notes field = WIP note + tracker link. Older clips move to `_Previous versions`; old Drive review copies move to the job's `_archive` (rclone move, never delete).
 - **Tracker links:** the Video (Frame.io) column holds a **public Frame.io share link with downloads off**, one per clip (no Frame.io sign-in for clients). A theme being remade has no link.
 - **Who edits what in the Sheet:** column D (Video) belongs to the tracker/Frame.io chat; asset notes columns (BFS Notes, ESP Notes) to whoever is updating asset requests. Say in the log when you change the Sheet.
+- **ESP Notes format (Ian, 16 Dec):** no "TBD". First line is `Asset Ideas: …` (the possible assets from that row's creative brief); any other note goes below it after a blank line.
 
 ## Status
 
