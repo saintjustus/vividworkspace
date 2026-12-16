@@ -10,6 +10,7 @@ Frame.io: Brandon's Account › BFS National Event 2027 › **Content Tracker** 
 - **Clips:** only the latest clip of each theme is in Frame.io › Content Tracker, named `<row> <theme> v###.mp4`, Notes field = WIP note + tracker link. Older clips move to `_Previous versions`; old Drive review copies move to the job's `_archive` (rclone move, never delete).
 - **Tracker links:** the Video (Frame.io) column holds a **public Frame.io share link with downloads off**, one per clip (no Frame.io sign-in for clients). A theme being remade has no link.
 - **Who edits what in the Sheet:** column D (Video) belongs to the tracker/Frame.io chat; asset notes columns (BFS Notes, ESP Notes) to whoever is updating asset requests. Say in the log when you change the Sheet.
+- **Content Board (Ian, 16 Dec):** Figma page **★ Content Board (by screen area)** is the review page: big header per screen area (Hallway, Cylinder, Halo), one block per tracker row, a green **CONFIRMED CONCEPT** band first, then a yellow **TO REVIEW** band. Confirmed = Ian picked it (it has a clip on the tracker); "good" in a comment does **not** mean confirmed. To review holds only the latest versions of that theme, max 3; when a newer version lands, drop the oldest copy. Everything on it is a REVIEW COPY: change the original, then refresh the copy. The old round-by-round board is now page **Review Board archive (by round)** (kept, not deleted).
 - **ESP Notes format (Ian, 16 Dec):** no "TBD". First line is `Asset Ideas: …` (the possible assets from that row's creative brief); any other note goes below it after a blank line.
 
 ## Status
@@ -36,6 +37,8 @@ Working pages hold **only the current design for each theme plus what is under r
 
 | Page | What's on it now |
 |---|---|
+| ★ Content Board (by screen area) | Review copies of every tracker row: Confirmed Concept + To review (latest only, max 3). Built 16 Dec |
+| Review Board archive (by round) | The old ★ Review Board, Rounds 1–6, kept for the record |
 | NE27 Hallway Combined | H1–H4 Round 7 (S39–S50), H5 [A] S37 R6, hero [A] S38 R6 R3 |
 | NE27 Expo Cylinder | C2 [A] S04 R6 R3, C5 Round 7 (S05–S07), map home base S01 R2 |
 | NE27 Ideation Examples | Cylinder themes, latest round only: C3 E1 R2, C4 E2 R4, C1 S03 R4, C6 E4 R4, C7 E5 R4 |
