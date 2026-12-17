@@ -1,6 +1,6 @@
 # NE27 hallway sponsor logos: size spec (H5)
 
-Set 16 Dec 2026 from Ian's H5 board note: strict, rigid logo sizes by tier; logos must be readable; Bronze and Outside Booth smallest, Gold and Silver medium, Platinum larger, Diamond extra large. First used in `[B] S61_H5_Sponsors_TierGrid_R9` (page NE27 Hallway Combined). Border layout examples: S62 (blueprint ruler), S63 (roofline), S64 (light sweep). **Revised 17 Dec (Ian): no logos beside the doors; the bottom strip is for the banner.** Current frame: `[B] S65_H5_Sponsors_BannerCycle_R10`, with the banner changing at each tier.
+Set 16 Dec 2026 from Ian's H5 board note: strict, rigid logo sizes by tier; logos must be readable; Bronze and Outside Booth smallest, Gold and Silver medium, Platinum larger, Diamond extra large. First used in `[B] S61_H5_Sponsors_TierGrid_R9` (page NE27 Hallway Combined). Border layout examples: S62 (blueprint ruler), S63 (roofline), S64 (light sweep). **Revised 17 Dec (Ian): no logos beside the doors; the bottom strip is for the banner.** Current frame: `[B] S65_HALL-5_Sponsors_BannerCycle_R10`, with the banner changing at each tier.
 
 All numbers are on the 4032×1024 build canvas (the master renders at 3×, 12096×3072). A logo slot is a fixed box; each logo is scaled to fit inside it, centred, never stretched.
 
