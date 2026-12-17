@@ -12,6 +12,8 @@ Rows are named **HALL-1 to HALL-5** (Hallway LED wall), **CYL-1 to CYL-7** (Expo
 ## Next phase: concept to final (on hold, 17 Dec)
 `NE27_FINALS_PLAN.md` is **on hold**: it misread Ian's ask. Ian wants the bare-bones, rough-looking clips brought up to the richness of our other finals, not one style copied everywhere. Agent B is collecting clarifying questions; the real plan comes after the client design review call. No 3D on the Halo or sponsors; 3D on the others only after frames are final.
 
+**Polish work in progress (17 Dec, Agent B, nothing pushed):** variation A (add-on-top) example on CYL-1 is `[B] S68_CYL-1_EnterpriseCap_NetworkCarousel_R5A_AddOn` (582:2, NE27 Expo Cylinder), a copy of R4, which is untouched. v3 follows Ian's notes: particles behind the photos, Hulu animated smoothly and subtly on text and header boxes only, picture frames and styled slots treated alike (navy keyline, no Hulu). Still open on S68: the trace-line redraw (no repeated jigsaw) and the old headline inherited from R4. Beat sheets B/C for HALL-4, CYL-1, 3, 4, 5, 6 are in `NE27_REWORK_BEATS.md`; their rough storyboards are on page **NE27 Storyboards (draft)**. Waiting on Ian to pick which variations to build.
+
 ## Rules for keeping it clean
 - **Nothing goes live without an instruction (Ian, 17 Dec):** "For changes in Figma don't push to Frame or Drive until you've been instructed to. This is to avoid changes being pushed to live client links." A Figma change stops at Figma, the Content Board and the repo. Don't upload a new clip to Frame.io, swap a share's file, change the Sheet's Video cell or copy to Drive until Ian or Isaiah says to push that change. "Fix it in Figma" is not that instruction. When a change is ready, say so and wait.
 - **Watch for drift (Ian, 17 Dec):** keep up with newer Figma versions. When a confirmed frame has changed but the older clip is still live on Frame.io or the tracker, call it out to Ian and Isaiah so they can decide whether to make it live. `scripts/ne27-audit.mjs check --figma` flags it as DRIFT: each clip in the registry stores the source frame it was made from (plus the code file and commit for Remotion clips) and that frame's fingerprint. When a new clip goes live on instruction, run `baseline <ROW> --figma` so the fingerprint matches the new clip.
@@ -56,7 +58,8 @@ Working pages hold **only the current design for each theme plus what is under r
 | Review Board archive (by round) | The old ★ Review Board, Rounds 1–6, kept for the record with the old IDs |
 | NE27 Hallway Combined (11 frames) | HALL-1 S54 · HALL-2 S52 · HALL-3 S53, S57, S66 · HALL-4 S58–S60 · HALL-5 S62, S63, S65. All carry the Forum door guides |
 | Transitions (16 frames) | S15–S26, S33–S36. **In use (Ian, 17 Dec):** these transitions go between the final versions when we make each screen's long-format video. Ian says when we're at that point. Door guides moved to the Forum spec 17 Dec |
-| NE27 Expo Cylinder | CYL-2 [A] S04 R6 R3 · CYL-3 S08 · CYL-5 S05–S07 |
+| NE27 Expo Cylinder | CYL-2 [A] S04 R6 R3 · CYL-3 S08 · CYL-5 S05–S07 · CYL-1 add-on-top example S68 (582:2, draft) |
+| NE27 Storyboards (draft) | 12 rough storyboard sheets `[B] SB_<row><B/C>_<name>`: HALL-4 B/C, CYL-1 B/C, CYL-3 B/C, CYL-4 B/C, CYL-5 B/C, CYL-6 B/C. Planning only, never rendered |
 | NE27 Ideation Examples | CYL-1 S03 R4 · CYL-4 S02 R4 · CYL-6 S04 R5 · CYL-7 S05 R4 |
 | NE27 Expo Halo | HALO-2 S04 Stat Conveyor · HALO-1 [A] S06 R6 Fleet Loop |
 | Static Assets | 54 frames of shared building blocks (logos, audience cards, layout pieces) |
