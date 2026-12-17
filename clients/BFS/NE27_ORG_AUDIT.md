@@ -243,4 +243,4 @@ Follow `NE27_BOARD_NOTES.md`: read every Board notes box, copy each note there w
 
 **Still open:**
 - Ian's call on CYL-1 (R4 or the sine wave) and on the CYL-6 outro.
-- HALL-3 still has R8 S53 and R9 S57 on the working page next to R10 S66 (tracker chat's row).
+- HALL-3's R8 S53 and R9 S57 stay on Hallway Combined while they're in the HALL-3 To review band (latest 3). The tracker chat parks them when they drop off (its decision, 17 Dec). Its audit and motion door check on S65 and S66 came back clean (log 20261217T021842Z-B).
