@@ -6,6 +6,15 @@ Ian asked for 2–3 variations each of HALL-4, CYL-1, CYL-3, CYL-4, CYL-5 and CY
 
 Nothing here is locked; the client design review call (Thu 17 Dec) may change it.
 
+## Ian's picks from the storyboards (17 Dec)
+Rough storyboards of every B and C are on Figma page **NE27 Storyboards (draft)**.
+- **HALL-4: B (Streams to the corner)**, changed: viewers never see both walls at once, so the main content must not be split across the corner. The whole idea plays fully on the large West wall. South gets *something* related, but it doesn't need to carry the whole idea.
+- **CYL-1: C (Capability index)** as a new direction ("I like the vertical list for once"). It must be **quadranted**: the final cylinder will have **4 vertical TV totems** in front of it in quadrant formation, blocking the view. Exact pixel points aren't known; the media server team adjusts on site. **Keep CYL-1 A (S68) too**: fix the trace line (no copy-paste jigsaw) and fix the animation of the pictures' extending borders.
+- **CYL-3: C (Four lines)**, changed: all four quadrants start building **at the same time** (no wave), drawn in accurate blueprint style matching HALL-1 Evolving Capabilities (S54 drawing set).
+- **CYL-4: none.** B and C stray too far. The correct direction is still the original: a zoomed-in blueprint whose frames stretch and turn into video/photo placeholders (S02 R4). Only change: make it look like a real blueprint (mostly accurate rooms, layout and text, drawing style like Evolving Capabilities). It stays zoomed in, and room sizes adjust to fit the frames.
+- **CYL-5: neither.** Go for new directions with more depth: 2.5D/3D camera movement, motion and effects.
+- **CYL-6:** no pick yet.
+
 Every variation gets the locked checks:
 - **Atmosphere, never static:** glow, drifting brand squares, twinkling nodes, layered depth.
 - **Brand pieces used with purpose:** Hulu borders on the text and header boxes, animated smoothly and subtly (slow chase, gentle node pulse); the One Dot; rings.
