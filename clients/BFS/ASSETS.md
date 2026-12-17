@@ -10,6 +10,9 @@
 | `01_brand_identity/logos/`, `emblem/` | BFS logo SVG/PNGs (horizontal, vertical, mark; colour and reversed); BLDR LISTED NYSE emblem (use `*_full.svg`) |
 | `01_brand_identity/typography/` | `brother1816_glyphs.json` (outlines), the embedded CFF subsets, the lockup glyph runs |
 | `01_brand_identity/brand_references/` | Investor Day 2026 **Corridor Screen PSD** (3072×1024: the source of the Option 2 layout and the agency cut-outs), **Broad Street PSD** (5760×1080), the Investor Day **social post** mp4 (tagline-reveal reference), Media Cube and billboard artwork |
+| `01_brand_identity/brand_references/NE27_client_files_2026-12-17/` | Client files sent 16–17 Dec: **`BFS-National_Event_2027-Capabilities_Motion.jpg` (our original vs the client's corrected style, the reference for every NE27 screen)**, `Map_Motion.jpg` (client map design), foyer wall, wayfinding cube, hat station, A588 event lockup, PPT speaker slide, registration desk + aisle sign PDFs. Notes: `NE27_CLIENT_STYLE_17DEC.md` |
+| `01_brand_identity/brand_guide/BFHYB Brand Design Update V6.pdf` | The brand update guide as the client sent it 17 Dec (differs from the 68850-26 V6 file above) |
+| `03_assets/map_data/` | **Location data for the map scenes only, not design references:** `BFS_LocationData_12.16.2026.xlsx` (567 locations, Line of Business, Lat/Long) and `2194-25-BFS-New_Capability_Maps_August_26-V1.ai` |
 | `02_projects/docs/` | Text history (NYSE README versions v0–v3, Rev F notes, NE27 doc, Option 4 status) and the NE27 run of show `BFS27_ROS_v1_2026-11-13.pdf` |
 | `02_projects/approved_style_frames/` | Full-res end frames of the finals. **Rev J is the house style** |
 | `02_projects/iteration_frames/` | A 4-frame sheet for every iteration (33), plus `R0-R3_exploration/` (concept boards A/B/C, R1 and R2–R3 contact sheets) |
