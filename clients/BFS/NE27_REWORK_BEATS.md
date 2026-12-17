@@ -8,7 +8,8 @@ Nothing here is locked; the client design review call (Thu 17 Dec) may change it
 
 Every variation gets the locked checks:
 - **Atmosphere, never static:** glow, drifting brand squares, twinkling nodes, layered depth.
-- **Brand pieces used with purpose:** Hulu borders on every box and slot, the One Dot, rings.
+- **Brand pieces used with purpose:** Hulu borders on the text and header boxes, animated smoothly and subtly (slow chase, gentle node pulse); the One Dot; rings.
+- **Like elements treated alike:** picture frames don't need Hulu borders (sometimes they can), but every frame of the same kind gets the same treatment, styled slots included (Ian, 16 Dec).
 - **Styled slots,** not grey placeholders.
 - Layers built far / mid / near, so the later 2.5D pass drops in.
 
@@ -40,6 +41,8 @@ Purpose: makes the headline literal, big resources and personal service, using t
 ## CYL-1 Enterprise Capabilities: "OUR CAPABILITIES. YOUR COMPETITIVE ADVANTAGE." (40 s)
 
 Now: R4 is a carousel with copy-pasted line work and no story, and it borrows the HALL-3 headline.
+
+**A (add-on-top, S68):** also redraw the network trace line so it stops repeating the same copy-pasted jigsaw pattern (Ian, 16 Dec).
 
 **B: One order's journey** (halves, split + pan)
 1. **0–4 s:** the line becomes a route with a direction, and one traveller appears: a Safety Green square with a ring, YOUR ORDER.
