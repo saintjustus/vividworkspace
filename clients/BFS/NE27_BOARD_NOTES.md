@@ -18,3 +18,11 @@ H4, H5, C3, C4, C5, C7, HALO-1 and HALO-2 boxes were empty.
 
 ## Checked 17 Dec 2026 (Agent B, after the HALL/CYL relabel)
 No new notes in any box.
+
+## Ingested 17 Dec 2026 (Agent B), overnight run
+
+| Theme | Note (verbatim) | Status |
+|---|---|---|
+| CYL-4 | "Need to find and use a reference file of an actual blue print to make this realistic. It doesn’t make sense there’s no doors or hallways and that all rooms are just squares, ,and that a pantry is as big as a dining room. Following the technique earlier to copy the blueprint styling of the house frame, do the same to copy the blueprint style of actual blueprints for the text type and drawing style. " | **Done**: this is the note behind `[B] S72_CYL-4_DesignEstimating_Blueprint_R5_RealPlan` (617:2): a real plan with halls, doors and real room sizes, in real blueprint type and line style. Ian confirmed S72 on 17 Dec (CYL-4 v005 live). Box cleared |
+
+All other boxes empty.

@@ -745,11 +745,12 @@
       "display": "Advanced Manufacturing",
       "previous_confirmed": [
         {
-          "page": "40:4",
+          "page": "182:3",
           "id": "524:7191",
-          "name": "[B] S08_CYL-3_HouseFrame_BlueprintAssembly",
+          "name": "[B] S08_CYL-3_HouseFrame_BlueprintAssembly (parked 2026-12-17: superseded by S70)",
           "superseded": "2026-12-17",
-          "why": "Ian (17 Dec): place the polish draft as the confirmed design; no client notes on the old clip"
+          "why": "Ian (17 Dec): place the polish draft as the confirmed design; no client notes on the old clip",
+          "parked": "2026-12-17"
         }
       ]
     },
@@ -805,11 +806,12 @@
       "display": "Design & Estimating",
       "previous_confirmed": [
         {
-          "page": "157:2",
+          "page": "182:3",
           "id": "247:32",
-          "name": "[B] S02_CYL-4_DesignEstimating_Blueprint_R4",
+          "name": "[B] S02_CYL-4_DesignEstimating_Blueprint_R4 (parked 2026-12-17: superseded by S72)",
           "superseded": "2026-12-17",
-          "why": "Ian (17 Dec): place the polish draft as the confirmed design; no client notes on the old clip"
+          "why": "Ian (17 Dec): place the polish draft as the confirmed design; no client notes on the old clip",
+          "parked": "2026-12-17"
         }
       ]
     },

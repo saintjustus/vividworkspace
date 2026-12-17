@@ -170,6 +170,24 @@ Best fit for the wrapped cylinder, and the only one of the three with a seamless
 
 Most literal "we bring it together" story. Uses the S70/S72 line-art language in iso, and real footage arrives only at the end.
 
+### CYL-5 F in real 3D (mograph: Remotion + three.js), Ian 17 Dec: "make it look like a real 3D design … a house in 3D being built", built overnight
+Shot file `mograph/shots/BFSNE27CYL_S73_CYL5F_HouseBuild3D.jsx` (owner B). 4606×1728, 30 fps, 40 s seamless loop. Two halves (2303 each), each with its own camera on the same 3D scene: half A sees the front of the house, half B the back (180° apart), so each side of the cylinder sees the house from its own side. The halves fade out at their edges over a background that wraps, so there's no seam at x 0 / 2303 / 4606.
+
+**The house (real platform framing, in feet, checked against the H-B / R-B references):** 32'×24' single storey on a concrete stem wall. 2x6 sill plate, 2x10 rim and floor joists at 16" o.c. on a centre girder over piers, 23/32" OSB subfloor in staggered 4×8 sheets. 2x6 wall panels (studs at 16" o.c., single bottom plate, double top plate, 92-5/8" studs), king and jack studs, 2-2x10 headers, rough sills and cripples. Openings: front, 3050 SH windows and a 3068 entry door; back, two windows; one window each side. Roof: **Fink (W) trusses, 6/12, 24" o.c.**, flat bottom chord, 12" overhang, gable-end trusses with studs at 16" (not scissor).
+
+**Look:** blueprint ground (Builder Blue, static wrap-safe grid). Members are solid light "model" lumber with soft real shadows, outlined in thin Digital Blue. A dashed Digital Blue ghost of the finished house ("the plan") sits where each piece will land and fades as it lands. Fog in depth: far pieces dim into the blue. Roboto Condensed CAD callouts in the S70/S72 style, and the headline in Brother 1816 outlines.
+
+**Beats** (camera: slow orbit sway, ±16°, periodic in 40 s; push in for the build, pull back for the end card):
+1. **0–5 s, exploded in depth.** The foundation sits on the plan grid with ground dimensions (32'-0", 24'-0"). Every delivered piece hovers around it at its own depth and bobs: floor sheets low and wide, wall panels out to the sides, trusses fanned high above, windows and door outside their openings. Header box (Hulu, One Dot): DELIVERY & INSTALLED SERVICES.
+2. **5–10 s, 06:30 STAGED.** The floor system flies in on curves and lands: sill/rim/girder, joist bundles, then the subfloor rows. Callout: 2x10 FLOOR JOISTS @ 16" O.C.
+3. **10.5–18 s, 07:15 LOADED and 09:00 DELIVERED.** Wall panels land in two batches (front and left, then back and right). Edges flash Digital Blue on landing, with a ring at the landing point. Callouts: 2x6 STUDS @ 16" O.C., 2-2x10 HEADER.
+4. **18.5–25.5 s, 10:30 CRANE SET.** The camera rises. Seventeen trusses glide in under crane cables and set one after another, with a soft settle. Callout: FINK TRUSS · 6/12 · 24" O.C.
+5. **25–29 s, 13:00 INSTALLED.** Windows and the door slide in from outside and click into their openings. Callouts: 3050 SH WINDOW, 3068 ENTRY DOOR.
+6. **29–34.5 s, together.** Chips exit (the border leads). The headline box lands: WE BRING MORE OF THE / JOB TOGETHER. A styled VID_01 slot (installed home, video placeholder) draws on. The finished frame holds while the camera orbits.
+7. **34.5–40 s, loop.** The headline and slot exit, and the pieces exhale back out to their exploded positions (reverse order), landing exactly on frame 0.
+
+Atmosphere throughout, behind the content: drifting brand squares, twinkling grid nodes, faint layered outlines and a breathing glow behind the house. Hulu borders on the header, chips and headline (slow chase, soft corner-node pulse). Nothing key below the bottom-15 % line. Internal preview only: no Frame.io, Drive or tracker push until Ian or Isaiah says so.
+
 ## CYL-6 People & Expertise: "EXPERTISE BEYOND THE PRODUCT." (32 s)
 
 Now: R5 uses slanted cards and diagonal stripes (the client said no slashes, 12 Dec), with grey person placeholders.
