@@ -5,6 +5,8 @@
 Live tracker (client-facing Sheet, owner ian@vividlv.com): https://docs.google.com/spreadsheets/d/1PAD30maAT4zEx17qMJgEvWzNNHVG9k4NHLtlgjraLPk
 Frame.io: Brandon's Account › BFS National Event 2027 › **Content Tracker** (old clips in its `_Previous versions` subfolder).
 
+> **Organisation audit, 16 Dec 2026:** `NE27_ORG_AUDIT.md` lists where every NE27 frame, clip and folder is, the gaps found (old clips visible on the public Content Tracker share, a stale Sheet Status, door guides out of date on S39–S53, S57 and the Transitions page, and more), and a proposed fix plan waiting on Ian. Until those fixes land: hallway-size frames are on **NE27 Hallway Combined (28) and Transitions (16)**, not only the first page.
+
 ## Rules for keeping it clean
 - **One primary design per theme.** When a new design becomes primary, move the old frames (with captions) to Figma page **🗄 Parked (not in use)**, renamed `… (previous version, superseded YYYY-MM-DD: reason)`, and put a dated note on that page.
 - **Clips:** only the latest clip of each theme is in Frame.io › Content Tracker, named `<row> <theme> v###.mp4`, Notes field = WIP note + tracker link. Older clips move to `_Previous versions`; old Drive review copies move to the job's `_archive` (rclone move, never delete).
