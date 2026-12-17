@@ -1,0 +1,130 @@
+# NE27 rework beat sheets (draft for Ian's OK, Agent B, 17 Dec 2026)
+
+Ian asked for 2–3 variations each of HALL-4, CYL-1, CYL-3, CYL-4, CYL-5 and CYL-6:
+- **A** is the current concept with the add-on-top polish (see S68 for CYL-1). It needs no beat sheet.
+- **B** and **C** are reworks. Each needs Ian's OK on its beat sheet before it's built.
+
+Nothing here is locked; the client design review call (Thu 17 Dec) may change it.
+
+Every variation gets the locked checks:
+- **Atmosphere, never static:** glow, drifting brand squares, twinkling nodes, layered depth.
+- **Brand pieces used with purpose:** Hulu borders on every box and slot, the One Dot, rings.
+- **Styled slots,** not grey placeholders.
+- Layers built far / mid / near, so the later 2.5D pass drops in.
+
+Other rules that apply:
+- Cylinder: halves with split + pan, or static exact quadrants; seamless wrap; bottom 15 % clear.
+- Hallway: West 0–2432, South 2432–4032 (built size); nothing over the doors (W x 1178–1582, S x 3154–3555, y 768–1024).
+- Lengths follow the runtime-plan draft (not approved).
+
+## HALL-4 National Scale & Local Expertise: "NATIONAL RESOURCES. LOCAL EXPERTISE." (40 s)
+
+Now: S58–S60 put small cards and a dot map on a mostly empty wall, so the content is too small for the wall. HALL-3 R10 already uses the Coast to Coast map, so these variations avoid a map-led layout.
+
+**B: Streams to the corner** (grows out of S59)
+1. **0–8 s:** on West, three large Hulu video slots rise (MANUFACTURING, DISTRIBUTION, DELIVERY FLEET), each with a big Accent Blue stat box and a NATIONWIDE chip (Y28 national style, stand-in figures).
+2. **8–16 s:** Digital Blue flow lines draw from each slot toward the corner, with brand squares travelling along them, and merge into one line.
+3. **16–26 s:** the line turns the corner onto South and ends at a local-yard node with a ring. The node opens into a portrait slot, YOUR LOCAL TEAM, with Builder Blue chat-bubble chips (Y28 single-facility style).
+4. **26–36 s:** headline line 1 sits on West, line 2 on South, while the whole system keeps flowing.
+5. **36–40 s:** the slots trade footage and the clip loops.
+
+Purpose: national scale funnels down to people you know. All lines run above the doors.
+
+**C: Call and response across the corner**
+1. **0–27 s:** three pairs, one every 9 s. West shows a big aerial slot with one national stat (Accent Blue box and NATIONWIDE chip). Each time a stat lands, South answers with a matching local moment: a person slot and a chat bubble. For example, a national location count is answered by "Your yard: 12 miles away" (stand-in).
+2. **27–36 s:** both faces lock up: NATIONAL RESOURCES. on West, LOCAL EXPERTISE. on South. The atmosphere swells.
+3. **36–40 s:** out, and loop.
+
+Purpose: makes the headline literal, big resources and personal service, using the client's own national-vs-local stat formats.
+
+## CYL-1 Enterprise Capabilities: "OUR CAPABILITIES. YOUR COMPETITIVE ADVANTAGE." (40 s)
+
+Now: R4 is a carousel with copy-pasted line work and no story, and it borrows the HALL-3 headline.
+
+**B: One order's journey** (halves, split + pan)
+1. **0–4 s:** the line becomes a route with a direction, and one traveller appears: a Safety Green square with a ring, YOUR ORDER.
+2. **4–16 s:** stations 1–3 (DESIGNED, BUILT, STAGED). As the traveller arrives at each, its node ring pops, its Hulu card draws on, and its photo slot rises from the far layer and settles.
+3. **16–28 s:** stations 4–6 (LOADED, DELIVERED, INSTALLED). Stations already passed dim slightly.
+4. **28–36 s:** the headline box lands with the BFS logo and the Built for How You Build™ lockup.
+5. **36–40 s:** the route fades and the clip loops.
+
+Purpose: one partner carries the job end to end.
+
+**C: Capability index** (halves, static)
+1. **0–4 s:** the header and a Hulu-bordered list of six capabilities draw on, with a Safety Green Scroll Bar (a brand element) beside the list.
+2. **4–31 s:** the bar steps down the list, one item every ~4.5 s. A large slot beside the list cross-fades to each capability's footage, with a one-line proof chip and a slow push.
+3. **31–37 s:** the list collapses into the headline box and the logo lockup.
+4. **37–40 s:** loop.
+
+Purpose: "everything BFS does" at a glance, legible from booth distance.
+
+## CYL-3 Advanced Manufacturing: "MORE PRECISION. LESS WORK ON SITE." (35 s)
+
+Now: S08 ignores the cylinder format, leaves no room for headers or text boxes, and has no Hulu effects.
+
+**B: Plant floor** (halves, split + pan)
+1. **0–4 s:** a header box is fixed top-left of each half (One Dot + MORE PRECISION.). A production line starts panning, drawn in blueprint line style from real plant references: truss table, saw, wall-panel line, READY-FRAME® cut station, door assembly.
+2. **4–18 s:** stations 1–3. As each station reaches the centre, a Hulu video slot rises above it and a capacity stat chip (stand-in) snaps beside it.
+3. **18–27 s:** stations 4–5, the same way.
+4. **27–33 s:** the last station hands a finished truss onto a truck, and line 2, LESS WORK ON SITE., lands.
+5. **33–35 s:** loop.
+
+**C: Four lines** (static exact quadrants, 575.75 px each; the wrap seam falls on a quadrant edge)
+1. One product line per quadrant: Q1 Trusses, Q2 Wall panels, Q3 READY-FRAME® / EWP, Q4 Doors & millwork.
+2. In each quadrant, a real-reference line drawing appears and its dimension callouts snap in. A Hulu video slot slides over half the drawing, then one stat chip lands. The quadrants run as a wave, Q1 to Q4.
+3. All four quadrants dim, and the header spans each half with a slow push.
+
+## CYL-4 Design & Estimating: "SOLVE IT ON PAPER. NOT ON THE JOBSITE." (35 s)
+
+Board note (Ian): base it on a real blueprint, with doors, hallways and believable room sizes, in true blueprint type and drawing style.
+
+**B: Plan to takeoff** (halves, split + pan)
+1. **0–5 s:** a title block and a real single-family floor plan draw on, taken from a reference plan: wall thickness, door swings, windows, hallway, stair, garage, correct proportions. White line work on Builder Blue, architectural lettering, dimension strings.
+2. **5–22 s:** a scan line passes over the plan. Rooms highlight one by one with Hulu borders while a takeoff box tallies line items: studs, trusses, sheathing, windows, doors (stand-in counts).
+3. **22–28 s:** an estimate summary card lands.
+4. **28–35 s:** the headline.
+
+**C: Catch it early** (halves, the same real plan, static with a slow push)
+1. Three design issues appear on the plan as redline clouds in Builder Red, for example: a beam meets the stair opening, a window lands on a shear wall, a door swing hits a cabinet.
+2. Each issue gets a chat bubble, "Flagged in design", then resolves: the cloud turns Digital Blue and a "Solved on paper" chip lands.
+3. Throughout, a Hulu slot beside the plan shows designers at work.
+4. The headline.
+
+Purpose: problems found in design cost nothing on site.
+
+## CYL-5 Delivery & Installed Services: "WE BRING MORE OF THE JOB TOGETHER." (40 s)
+
+Now: photos move along a simple line over a static background (5A–5C).
+
+**B: Dispatch board** (halves, split + pan)
+1. **0–4 s:** a header box top-left and a jobsite time ruler (6 AM to 3 PM) that pans slowly, with a Safety Green NOW line held at the centre.
+2. **4–20 s:** events arrive on time as Hulu chips: 06:30 STAGED, 07:15 LOADED, 09:00 DELIVERED. Each opens its video slot above the ruler.
+3. **20–32 s:** 10:30 CRANE SET and 13:00 INSTALLED, the same way.
+4. **32–38 s:** an ON-TIME IN-FULL chip stamps, then the headline.
+5. **38–40 s:** loop.
+
+Purpose: coordination you can see.
+
+**C: Around the cylinder** (full wrap, continuous)
+1. A road band at mid-height wraps the whole cylinder. A BFS truck (side view, stand-in art) drives one lap per loop, seamless because the screen wraps.
+2. Stations rise behind the truck as it passes: yard staging, loading, jobsite drop, crane lift (the panel lifts out of the truck into its slot), install crew. Each station is a Hulu slot with a label.
+3. The headline box travels with the truck.
+
+⚠ This is close to the HALO-1 Fleet Loop idea (trucks circling).
+
+## CYL-6 People & Expertise: "EXPERTISE BEYOND THE PRODUCT." (32 s)
+
+Now: R5 uses slanted cards and diagonal stripes (the client said no slashes, 12 Dec), with grey person placeholders.
+
+**B: Expert spotlight** (halves, static with a slow push)
+1. Four experts, about 7 s each, one at a time per half. Each gets a large portrait slot with a Hulu border, a name and role chip, and three "Ask me about" chips that pop in. For example, a window & door specialist: sizing, code, lead times.
+2. Behind each expert, faint real-reference drawings of their product drift in the far layer: a window section, a door, a trim profile, a plan sheet.
+3. The Hulu border carries each change: the outgoing expert's border leads the exit into the next.
+4. The headline.
+
+**C: Team wall** (halves, split + pan)
+1. A wall of many small team-portrait slots pans slowly in the mid layer.
+2. Every few seconds one tile is picked out: its Hulu border draws and its ring pops, and an info card slides out beside it (role and one line of expertise). No tile grows (N7).
+3. The headline stays fixed in a header box throughout.
+
+Purpose: many experts, each one a real face.
