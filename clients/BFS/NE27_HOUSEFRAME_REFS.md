@@ -55,3 +55,23 @@ Status: waiting on Ian's picks. Door cutouts for the hallway version are in NE27
 - **Headlines: both, "H1 then C3"** (H1 AS THE WAY YOU BUILD EVOLVES, SO DO WE. first, then C3 MORE PRECISION. LESS WORK ON SITE. at the end). The option text Ian picked said the reverse order, so the order is flagged to him and is easy to swap.
 - **Colour: varies across the 3 scenes:** Navy lines on Limestone (paper), white + Digital Blue lines on Dark Navy (blueprint), and one mixed.
 - Note: YES_NO N6 (no self-drawing blueprints in graphic-only work) is overridden here by Ian's direct request.
+
+## Built scenes (16 Dec 2026)
+All on page NE27 Hallway Combined, column at x 31200 (A at y 0, B at y 1300, C at y 2600), 4032×1024, 24 s, West_Face + South_Face. Preflight v2 READY on all three (0 BLOCK; WARN is animated layer blur only). Door check: no text in the door zones at rest, and the camera holds in C are framed so held drawing text stays clear of the West door. Previews (Figma export_video, not renders) and contact sheets are in the local `MotionPipeline/contact_sheets/NE27_HouseFrame_S54-S56`.
+
+| Frame | Colour | Flow |
+|---|---|---|
+| `[B] S54_H1C3_HouseFrame_A_DrawingSet` | Paper: Navy lines on Limestone | Sheet + title block draw on → wall framing and scissor truss draw in → dims and labels → H1 on South → VID_01 half-hero (West) and IMG_01 (South) → camera dives through the window into a MiTek-style T-01 truss design sheet → VID_02 half-hero → full-face hero opens from the corner → C3 |
+| `[B] S55_H1C3_HouseFrame_B_AssemblyInDepth` | Blueprint: white + Digital Blue on Dark Navy | Framing members fly in from depth in build order (plates, studs, openings, headers, top plates, chords, webs), then plates, dims and labels draw on → H1 → half-heroes enter from deep with blur → camera pushes through the wall into a row of 7 scissor trusses at 24" o.c. receding to a vanishing point (rails drawn), dolly through, near trusses fade as they pass → VID_02 → hero → C3 |
+| `[B] S56_H1C3_HouseFrame_C_SheetToDetail` | Mixed: Limestone sheet on Dark Navy | Sheet with elevation + T-01 profile draws in → H1 → detail bubbles 1 and 2 → camera moves to bubble 1 while South opens "DETAIL 1 — WINDOW HEADER" (blueprint panel, (2) 1-3/4x9-1/4 LSL, VID_01 box) → bubble 2 with "DETAIL 2 — SCISSOR HEEL @ BEARING" (5X8 plate, 0-05-08 heel, IMG_01 box) → camera dives through the door opening, which fills with the hero → C3 |
+
+### 2.5D handoff notes (for the Remotion renderer later)
+- One named group per depth plane: `W_/S_Z0_Far_*` (grid / sheet), `W_Z1_Mid_*` (house elevation, truss detail, truss row, sheet), `W_/S_Z2_Near_*` (half-hero placeholders and detail panels), `W_/S_Z3_Hero_*`, `W_/S_Z4_Text_*`. Placeholder names end `_VID_##_PLACEHOLDER` / `_IMG_##_PLACEHOLDER` for asset swap.
+- Camera moves are SCALE_XY + TRANSLATION on the plane groups, with a fixed point (T = (s−1)(c−p)); far planes move less than mid (parallax). In Remotion these become a real camera z-move with the planes at different depths, and the truss row in B becomes real 3D instances.
+- Layer blur on half-hero entries stands in for depth of field.
+- The build kit (house, scissor truss, dims, Hulu half-hero, hero, headlines) is stored in the file as shared plugin data `vivid.hf/lib`, so more scenes or the cylinder copy reuse the same drawing.
+
+### Open points for Ian
+- Headline order: H1 first, C3 last (easy to swap).
+- C3 line 1 is in Brother 1816 **Regular**: the glyph kit has no Medium C and P.
+- Placeholder boxes inside C's detail panels are smaller (510×287) than the half-heroes in A and B.
