@@ -1,890 +1,891 @@
 {
- "_about": "NE27 content tracker registry: machine-readable source of truth (audit 3.2). Human view: NE27_STATUS.md. Update this file with every state change, then run scripts/ne27-audit.mjs.",
- "updated": "2026-12-17",
- "updated_by": "Agent B",
- "id_map": {
-  "H1": "HALL-1",
-  "H2": "HALL-2",
-  "H3": "HALL-3",
-  "H4": "HALL-4",
-  "H5": "HALL-5",
-  "C1": "CYL-1",
-  "C2": "CYL-2",
-  "C3": "CYL-3",
-  "C4": "CYL-4",
-  "C5": "CYL-5",
-  "C6": "CYL-6",
-  "C7": "CYL-7"
- },
- "figma": {
-  "file_key": "CTcVYJUV92nVf6J8hKyAXQ",
-  "pages": {
-   "content_board": "469:2",
-   "review_board_archive": "182:2",
-   "hallway_combined": "83:146",
-   "transitions": "97:2",
-   "expo_cylinder": "40:4",
-   "ideation_examples": "157:2",
-   "expo_halo": "192:15",
-   "parked": "182:3",
-   "static_assets": "192:16",
-   "animated_assets": "192:17"
+  "_about": "NE27 content tracker registry: machine-readable source of truth (audit 3.2). Human view: NE27_STATUS.md. Update this file with every state change, then run scripts/ne27-audit.mjs.",
+  "updated": "2026-12-17",
+  "updated_by": "B",
+  "id_map": {
+    "H1": "HALL-1",
+    "H2": "HALL-2",
+    "H3": "HALL-3",
+    "H4": "HALL-4",
+    "H5": "HALL-5",
+    "C1": "CYL-1",
+    "C2": "CYL-2",
+    "C3": "CYL-3",
+    "C4": "CYL-4",
+    "C5": "CYL-5",
+    "C6": "CYL-6",
+    "C7": "CYL-7"
   },
-  "parked_sections": {
-   "hallway": "461:51",
-   "cylinder": "461:57",
-   "other_jobs": "461:67",
-   "halo": "556:6",
-   "scrap": "556:8"
+  "figma": {
+    "file_key": "CTcVYJUV92nVf6J8hKyAXQ",
+    "pages": {
+      "content_board": "469:2",
+      "review_board_archive": "182:2",
+      "hallway_combined": "83:146",
+      "transitions": "97:2",
+      "expo_cylinder": "40:4",
+      "ideation_examples": "157:2",
+      "expo_halo": "192:15",
+      "parked": "182:3",
+      "static_assets": "192:16",
+      "animated_assets": "192:17"
+    },
+    "parked_sections": {
+      "hallway": "461:51",
+      "cylinder": "461:57",
+      "other_jobs": "461:67",
+      "halo": "556:6",
+      "scrap": "556:8"
+    },
+    "named_versions": [
+      {
+        "id": "2433755442857737189",
+        "label": "NE27 audit baseline 16 Dec"
+      }
+    ]
   },
-  "named_versions": [
-   {
-    "id": "2433755442857737189",
-    "label": "NE27 audit baseline 16 Dec"
-   }
-  ]
- },
- "frameio": {
-  "account_id": "11ddbb37-da3c-40d3-9164-162ee5494764",
-  "project_id": "0a2335ed-bec7-449d-9a42-db1c5320108f",
-  "content_tracker_folder": "a25e26c0-0072-4281-ba5e-b36c22493bec",
-  "archive_folder": "fcbf9025-7e45-4f53-b412-fd9228300e16",
-  "archive_folder_name": "_Archive (not shared) - NE27 tracker previous versions",
-  "notes_field": "c184c3cd-3f1b-4bdd-9944-84cc7d2e2b97",
-  "folder_shares": [
-   {
-    "share_id": "8e4e2e96-ab66-4948-83be-f2a2ecaa1a1b",
-    "link": "https://f.io/f6q5egt3"
-   },
-   {
-    "share_id": "0b8ebb20-92a5-4eb0-862d-d571e50f0117",
-    "link": "https://f.io/Bh-83Mja"
-   },
-   {
-    "share_id": "27391f95-0e32-4330-8877-9827fe777614",
-    "link": "https://f.io/5VWSqMcU"
-   },
-   {
-    "share_id": "6d0c5f3d-751b-4d7d-8f40-8f01947aa731",
-    "link": "https://f.io/1jAkLQaK"
-   },
-   {
-    "share_id": "aea8c393-3f0d-45d6-aefe-7040eb964628",
-    "link": "https://f.io/hsHIPH6v"
-   }
-  ],
-  "rule": "public, downloads off; current clips only in the Content Tracker folder"
- },
- "sheet": {
-  "spreadsheet_id": "1PAD30maAT4zEx17qMJgEvWzNNHVG9k4NHLtlgjraLPk",
-  "tab": "Tracker",
-  "row_of": {
-   "HALL-1": 2,
-   "HALL-2": 3,
-   "HALL-3": 4,
-   "HALL-4": 5,
-   "HALL-5": 6,
-   "CYL-1": 7,
-   "CYL-2": 8,
-   "CYL-3": 9,
-   "CYL-4": 10,
-   "CYL-5": 11,
-   "CYL-6": 12,
-   "CYL-7": 13,
-   "HALO-1": 14,
-   "HALO-2": 15
-  },
-  "columns": {
-   "id": "A",
-   "video": "D",
-   "status": "G",
-   "bfs_notes": "H",
-   "esp_notes": "I"
-  }
- },
- "drive": {
-  "tracker_root": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/",
-  "client_uploads": "G:/My Drive/VividWorkspace_Delivery/BFSNE27_Client/Uploads/<ID Theme>/"
- },
- "hallway": {
-  "frame_size": [
-   4032,
-   1024
-  ],
-  "door_zones": {
-   "W": {
-    "x": [
-     1178,
-     1582
+  "frameio": {
+    "account_id": "11ddbb37-da3c-40d3-9164-162ee5494764",
+    "project_id": "0a2335ed-bec7-449d-9a42-db1c5320108f",
+    "content_tracker_folder": "a25e26c0-0072-4281-ba5e-b36c22493bec",
+    "archive_folder": "fcbf9025-7e45-4f53-b412-fd9228300e16",
+    "archive_folder_name": "_Archive (not shared) - NE27 tracker previous versions",
+    "notes_field": "c184c3cd-3f1b-4bdd-9944-84cc7d2e2b97",
+    "folder_shares": [
+      {
+        "share_id": "8e4e2e96-ab66-4948-83be-f2a2ecaa1a1b",
+        "link": "https://f.io/f6q5egt3"
+      },
+      {
+        "share_id": "0b8ebb20-92a5-4eb0-862d-d571e50f0117",
+        "link": "https://f.io/Bh-83Mja"
+      },
+      {
+        "share_id": "27391f95-0e32-4330-8877-9827fe777614",
+        "link": "https://f.io/5VWSqMcU"
+      },
+      {
+        "share_id": "6d0c5f3d-751b-4d7d-8f40-8f01947aa731",
+        "link": "https://f.io/1jAkLQaK"
+      },
+      {
+        "share_id": "aea8c393-3f0d-45d6-aefe-7040eb964628",
+        "link": "https://f.io/hsHIPH6v"
+      }
     ],
-    "y": [
-     768,
-     1024
-    ]
-   },
-   "S": {
-    "x": [
-     3154,
-     3555
-    ],
-    "y": [
-     768,
-     1024
-    ]
-   }
+    "rule": "public, downloads off; current clips only in the Content Tracker folder"
   },
-  "guide_layers": [
-   "W_GUIDE_DoorCutout",
-   "S_GUIDE_DoorCutout"
+  "sheet": {
+    "spreadsheet_id": "1PAD30maAT4zEx17qMJgEvWzNNHVG9k4NHLtlgjraLPk",
+    "tab": "Tracker",
+    "row_of": {
+      "HALL-1": 2,
+      "HALL-2": 3,
+      "HALL-3": 4,
+      "HALL-4": 5,
+      "HALL-5": 6,
+      "CYL-1": 7,
+      "CYL-2": 8,
+      "CYL-3": 9,
+      "CYL-4": 10,
+      "CYL-5": 11,
+      "CYL-6": 12,
+      "CYL-7": 13,
+      "HALO-1": 14,
+      "HALO-2": 15
+    },
+    "columns": {
+      "id": "A",
+      "video": "D",
+      "status": "G",
+      "bfs_notes": "H",
+      "esp_notes": "I"
+    }
+  },
+  "drive": {
+    "tracker_root": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/",
+    "client_uploads": "G:/My Drive/VividWorkspace_Delivery/BFSNE27_Client/Uploads/<ID Theme>/"
+  },
+  "hallway": {
+    "frame_size": [
+      4032,
+      1024
+    ],
+    "door_zones": {
+      "W": {
+        "x": [
+          1178,
+          1582
+        ],
+        "y": [
+          768,
+          1024
+        ]
+      },
+      "S": {
+        "x": [
+          3154,
+          3555
+        ],
+        "y": [
+          768,
+          1024
+        ]
+      }
+    },
+    "guide_layers": [
+      "W_GUIDE_DoorCutout",
+      "S_GUIDE_DoorCutout"
+    ],
+    "next_shot": "S68",
+    "live_frames": [
+      {
+        "page": "83:146",
+        "id": "503:2",
+        "name": "[B] S54_HALL-1_CYL-3_HouseFrame_A_DrawingSet",
+        "row": "HALL-1"
+      },
+      {
+        "page": "83:146",
+        "id": "475:2",
+        "name": "[B] S52_HALL-2_Audiences_CarouselTakeover_R8",
+        "row": "HALL-2"
+      },
+      {
+        "page": "83:146",
+        "id": "547:2",
+        "name": "[B] S66_HALL-3_Breadth_CoastToCoast_R10",
+        "row": "HALL-3"
+      },
+      {
+        "page": "83:146",
+        "id": "507:5",
+        "name": "[B] S57_HALL-3_Breadth_FlyThrough_R9",
+        "row": "HALL-3"
+      },
+      {
+        "page": "83:146",
+        "id": "479:2",
+        "name": "[B] S53_HALL-3_Breadth_FlyThrough_R8",
+        "row": "HALL-3"
+      },
+      {
+        "page": "83:146",
+        "id": "528:3896",
+        "name": "[B] S58_HALL-4D_National_ConstellationToLocal",
+        "row": "HALL-4"
+      },
+      {
+        "page": "83:146",
+        "id": "530:2",
+        "name": "[B] S59_HALL-4E_National_StreamsToLocal",
+        "row": "HALL-4"
+      },
+      {
+        "page": "83:146",
+        "id": "531:2",
+        "name": "[B] S60_HALL-4F_National_RackFocusToLocal",
+        "row": "HALL-4"
+      },
+      {
+        "page": "83:146",
+        "id": "565:2",
+        "name": "[B] S67_HALL-5_Sponsors_OnePerTier_West_R11",
+        "row": "HALL-5"
+      },
+      {
+        "page": "83:146",
+        "id": "543:2",
+        "name": "[B] S65_HALL-5_Sponsors_BannerCycle_R10",
+        "row": "HALL-5"
+      },
+      {
+        "page": "83:146",
+        "id": "524:2",
+        "name": "[B] S62_HALL-5_Sponsors_Border_A_BlueprintRuler",
+        "row": "HALL-5"
+      },
+      {
+        "page": "97:2",
+        "id": "97:3",
+        "name": "[B] S15_Trans_BandsSweep",
+        "row": "TRANSITIONS"
+      },
+      {
+        "page": "97:2",
+        "id": "97:323",
+        "name": "[B] S16_Trans_SplitDoors",
+        "row": "TRANSITIONS"
+      },
+      {
+        "page": "97:2",
+        "id": "97:607",
+        "name": "[B] S17_Trans_TileGrid",
+        "row": "TRANSITIONS"
+      },
+      {
+        "page": "97:2",
+        "id": "97:1427",
+        "name": "[B] S18_Trans_SlashInterlock",
+        "row": "TRANSITIONS"
+      },
+      {
+        "page": "97:2",
+        "id": "110:2",
+        "name": "[B] S19_Trans_SlashWave",
+        "row": "TRANSITIONS"
+      },
+      {
+        "page": "97:2",
+        "id": "110:331",
+        "name": "[B] S20_Trans_SlashChevron",
+        "row": "TRANSITIONS"
+      },
+      {
+        "page": "97:2",
+        "id": "111:2",
+        "name": "[B] S21_Trans_GridAssemble",
+        "row": "TRANSITIONS"
+      },
+      {
+        "page": "97:2",
+        "id": "111:931",
+        "name": "[B] S22_Trans_GridColumns",
+        "row": "TRANSITIONS"
+      },
+      {
+        "page": "97:2",
+        "id": "114:260",
+        "name": "[B] S23_Trans_BlueprintBlocks",
+        "row": "TRANSITIONS"
+      },
+      {
+        "page": "97:2",
+        "id": "114:1066",
+        "name": "[B] S24_Trans_BoxBuild",
+        "row": "TRANSITIONS"
+      },
+      {
+        "page": "97:2",
+        "id": "115:2",
+        "name": "[B] S25_Trans_ZoomPlates",
+        "row": "TRANSITIONS"
+      },
+      {
+        "page": "97:2",
+        "id": "115:466",
+        "name": "[B] S26_Trans_ZoomIris",
+        "row": "TRANSITIONS"
+      },
+      {
+        "page": "97:2",
+        "id": "139:2",
+        "name": "[B] S33_Trans_MosaicPanLeft",
+        "row": "TRANSITIONS"
+      },
+      {
+        "page": "97:2",
+        "id": "139:990",
+        "name": "[B] S34_Trans_ParallaxRight",
+        "row": "TRANSITIONS"
+      },
+      {
+        "page": "97:2",
+        "id": "139:2011",
+        "name": "[B] S35_Trans_GridZoomIn",
+        "row": "TRANSITIONS"
+      },
+      {
+        "page": "97:2",
+        "id": "140:2",
+        "name": "[B] S36_Trans_NetworkHop",
+        "row": "TRANSITIONS"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "HALL-1",
+      "old_id": "H1",
+      "area": "Hallway",
+      "theme": "Evolving Capabilities",
+      "concept": "Confirmed",
+      "sheet_status": "Awaiting Assets",
+      "owner": "Agent B",
+      "confirmed": [
+        {
+          "page": "83:146",
+          "id": "503:2",
+          "name": "[B] S54_HALL-1_CYL-3_HouseFrame_A_DrawingSet"
+        }
+      ],
+      "candidates": [],
+      "board": {
+        "section": "469:11",
+        "copies": [
+          "528:5"
+        ]
+      },
+      "clip": {
+        "version": "v004",
+        "frameio_file_id": "f9b875f3-c9c4-403e-937c-4ad0a188168c",
+        "bytes": 6473998,
+        "share_id": "5af930d6-4453-43a6-8ab4-a60eb0ae719e",
+        "link": "https://f.io/WoNCNsim",
+        "file_name": "HALL-1 Evolving Capabilities v004.mp4",
+        "local": "MotionPipeline/renders/BFSNE27_Tracker/HALL-1 Evolving Capabilities/",
+        "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/HALL-1 Evolving Capabilities/"
+      },
+      "archived_clips": [
+        {
+          "version": "v003",
+          "frameio_file_id": "6e6ad39c"
+        }
+      ],
+      "parked": [
+        "423:51",
+        "425:52",
+        "425:139",
+        "482:2",
+        "508:2",
+        "509:2"
+      ],
+      "display": "Evolving Capabilities"
+    },
+    {
+      "id": "HALL-2",
+      "old_id": "H2",
+      "area": "Hallway",
+      "theme": "Builder Audiences",
+      "concept": "Confirmed",
+      "sheet_status": "Awaiting Assets",
+      "owner": "Agent B",
+      "confirmed": [
+        {
+          "page": "83:146",
+          "id": "475:2",
+          "name": "[B] S52_HALL-2_Audiences_CarouselTakeover_R8"
+        }
+      ],
+      "candidates": [],
+      "board": {
+        "section": "469:889",
+        "copies": [
+          "504:2"
+        ]
+      },
+      "clip": {
+        "version": "v004",
+        "frameio_file_id": "58540a2c-4890-4993-99a3-3dfbe38053f2",
+        "bytes": 15822516,
+        "share_id": "2496ba96-587a-41fc-8b9d-20b2c8ab17fb",
+        "link": "https://f.io/Hw9B5uoq",
+        "note": "Renumbered from v001 on 17 Dec so versions only go up (v003 is archived). Local and Drive backups hold the 144,689,022-byte high-bitrate export of the same render; Frame.io holds a 15.8 MB encode.",
+        "file_name": "HALL-2 Builder Audiences v004.mp4",
+        "local": "MotionPipeline/renders/BFSNE27_Tracker/HALL-2 Builder Audiences/",
+        "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/HALL-2 Builder Audiences/"
+      },
+      "archived_clips": [
+        {
+          "version": "v003",
+          "frameio_file_id": "c4c059dc"
+        }
+      ],
+      "parked": [
+        "428:51",
+        "428:385",
+        "429:139"
+      ],
+      "display": "Builder Audiences"
+    },
+    {
+      "id": "HALL-3",
+      "old_id": "H3",
+      "area": "Hallway",
+      "theme": "Breadth of Offering",
+      "concept": "In review",
+      "sheet_status": "In progress",
+      "owner": "tracker chat (Agent B)",
+      "confirmed": [],
+      "candidates": [
+        {
+          "page": "83:146",
+          "id": "547:2",
+          "name": "[B] S66_HALL-3_Breadth_CoastToCoast_R10"
+        },
+        {
+          "page": "83:146",
+          "id": "507:5",
+          "name": "[B] S57_HALL-3_Breadth_FlyThrough_R9"
+        },
+        {
+          "page": "83:146",
+          "id": "479:2",
+          "name": "[B] S53_HALL-3_Breadth_FlyThrough_R8"
+        }
+      ],
+      "board": {
+        "section": "469:1839",
+        "copies": [
+          "549:54",
+          "509:1537",
+          "483:4219"
+        ]
+      },
+      "clip": null,
+      "archived_clips": [
+        {
+          "version": "v002",
+          "frameio_file_id": "17f8ba00"
+        }
+      ],
+      "parked": [
+        "431:54",
+        "431:342",
+        "431:582"
+      ],
+      "display": "Breadth of Offering"
+    },
+    {
+      "id": "HALL-4",
+      "old_id": "H4",
+      "area": "Hallway",
+      "theme": "National Scale & Local Expertise",
+      "concept": "In review",
+      "sheet_status": "In progress",
+      "owner": "Agent B",
+      "confirmed": [],
+      "candidates": [
+        {
+          "page": "83:146",
+          "id": "528:3896",
+          "name": "[B] S58_HALL-4D_National_ConstellationToLocal"
+        },
+        {
+          "page": "83:146",
+          "id": "530:2",
+          "name": "[B] S59_HALL-4E_National_StreamsToLocal"
+        },
+        {
+          "page": "83:146",
+          "id": "531:2",
+          "name": "[B] S60_HALL-4F_National_RackFocusToLocal"
+        }
+      ],
+      "board": {
+        "section": "469:2951",
+        "copies": [
+          "532:2467",
+          "532:748",
+          "532:8"
+        ]
+      },
+      "clip": null,
+      "archived_clips": [],
+      "parked": [
+        "432:99",
+        "432:496",
+        "432:610"
+      ],
+      "display": "National Scale & Local Expertise"
+    },
+    {
+      "id": "HALL-5",
+      "old_id": "H5",
+      "area": "Hallway",
+      "theme": "Sponsor Recognition",
+      "concept": "In review",
+      "sheet_status": "In progress",
+      "owner": "tracker chat (Agent B)",
+      "confirmed": [],
+      "candidates": [
+        {
+          "page": "83:146",
+          "id": "565:2",
+          "name": "[B] S67_HALL-5_Sponsors_OnePerTier_West_R11"
+        },
+        {
+          "page": "83:146",
+          "id": "543:2",
+          "name": "[B] S65_HALL-5_Sponsors_BannerCycle_R10"
+        },
+        {
+          "page": "83:146",
+          "id": "524:2",
+          "name": "[B] S62_HALL-5_Sponsors_Border_A_BlueprintRuler"
+        }
+      ],
+      "board": {
+        "section": "469:3929",
+        "copies": [
+          "568:2",
+          "545:5",
+          "525:2523"
+        ]
+      },
+      "clip": null,
+      "archived_clips": [],
+      "parked": [
+        "301:43",
+        "512:5",
+        "524:4760",
+        "524:2376"
+      ],
+      "display": "Sponsor Recognition"
+    },
+    {
+      "id": "CYL-1",
+      "old_id": "C1",
+      "area": "Expo Cylinder",
+      "theme": "Enterprise Capabilities",
+      "concept": "In review",
+      "sheet_status": "Awaiting Assets",
+      "owner": "Agent B",
+      "confirmed": [
+        {
+          "page": "157:2",
+          "id": "248:32",
+          "name": "[B] S03_CYL-1_EnterpriseCap_NetworkCarousel_R4"
+        }
+      ],
+      "candidates": [
+        {
+          "page": "182:3",
+          "id": "210:18",
+          "name": "[B] S03_CYL-1_EnterpriseCap_NetworkCarousel_R2 (sine wave, possible Confirmed per Ian 17 Dec)"
+        }
+      ],
+      "board": {
+        "section": "469:6414",
+        "copies": [
+          "469:6417",
+          "552:5"
+        ]
+      },
+      "clip": {
+        "version": "v004",
+        "frameio_file_id": "8e3f0bdc-6f52-4ca5-846c-24c92c55e68d",
+        "bytes": 22133897,
+        "share_id": "b6582c00-2de0-450b-83eb-e60174be3372",
+        "link": "https://f.io/UsiTtCFz",
+        "note": "Former Delivery & Installed Services clip; on-screen headline still to fix",
+        "file_name": "CYL-1 Enterprise Capabilities v004.mp4",
+        "local": "MotionPipeline/renders/BFSNE27_Tracker/CYL-1 Enterprise Capabilities/",
+        "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/CYL-1 Enterprise Capabilities/"
+      },
+      "archived_clips": [],
+      "parked": [],
+      "display": "Enterprise Capabilities"
+    },
+    {
+      "id": "CYL-2",
+      "old_id": "C2",
+      "area": "Expo Cylinder",
+      "theme": "National Network",
+      "concept": "Confirmed",
+      "sheet_status": "Awaiting Assets",
+      "owner": "Agent A (Isaiah)",
+      "confirmed": [
+        {
+          "page": "40:4",
+          "id": "330:49",
+          "name": "[A] S04_R6_MissionControl_R3"
+        }
+      ],
+      "candidates": [],
+      "board": {
+        "section": "469:7333",
+        "copies": [
+          "469:7336"
+        ]
+      },
+      "clip": {
+        "version": "v007",
+        "frameio_file_id": "be3dcacd-32dc-4d70-ad7d-d95362aecad6",
+        "bytes": 17875743,
+        "share_id": "f3e3a30f-bd44-4349-9f63-f85d5f358257",
+        "link": "https://f.io/SjG1qwQm",
+        "file_name": "CYL-2 National Network v007.mp4",
+        "local": "MotionPipeline/renders/BFSNE27_Tracker/CYL-2 National Network/",
+        "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/CYL-2 National Network/"
+      },
+      "archived_clips": [],
+      "parked": [
+        "256:32"
+      ],
+      "display": "National Network"
+    },
+    {
+      "id": "CYL-3",
+      "old_id": "C3",
+      "area": "Expo Cylinder",
+      "theme": "Advanced Manufacturing",
+      "concept": "Confirmed",
+      "sheet_status": "Awaiting Assets",
+      "owner": "Agent B",
+      "confirmed": [
+        {
+          "page": "40:4",
+          "id": "524:7191",
+          "name": "[B] S08_CYL-3_HouseFrame_BlueprintAssembly"
+        }
+      ],
+      "candidates": [],
+      "board": {
+        "section": "469:11545",
+        "copies": [
+          "528:1617"
+        ]
+      },
+      "clip": {
+        "version": "v003",
+        "frameio_file_id": "492dbf6d-bc77-4968-b1b5-60d8296bf478",
+        "bytes": 9138248,
+        "share_id": "861e9f4b-db8d-49ba-89d5-e48d77f01856",
+        "link": "https://f.io/H6NHKvDV",
+        "other_shares": [
+          {
+            "share_id": "8d0c16c3-b796-4678-bdd1-cea788e12d71",
+            "link": "https://f.io/gY8QUsSg",
+            "note": "old v002 link, now shows v003"
+          }
+        ],
+        "file_name": "CYL-3 Advanced Manufacturing v003.mp4",
+        "local": "MotionPipeline/renders/BFSNE27_Tracker/CYL-3 Advanced Manufacturing/",
+        "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/CYL-3 Advanced Manufacturing/"
+      },
+      "archived_clips": [
+        {
+          "version": "v002",
+          "frameio_file_id": "1735e23f"
+        }
+      ],
+      "parked": [],
+      "display": "Advanced Manufacturing"
+    },
+    {
+      "id": "CYL-4",
+      "old_id": "C4",
+      "area": "Expo Cylinder",
+      "theme": "Design & Estimating",
+      "concept": "Confirmed",
+      "sheet_status": "Awaiting Assets",
+      "owner": "Agent B",
+      "confirmed": [
+        {
+          "page": "157:2",
+          "id": "247:32",
+          "name": "[B] S02_CYL-4_DesignEstimating_Blueprint_R4"
+        }
+      ],
+      "candidates": [],
+      "board": {
+        "section": "469:12459",
+        "copies": [
+          "469:12462"
+        ]
+      },
+      "clip": {
+        "version": "v004",
+        "frameio_file_id": "7479f7cc-fe9c-456f-a638-2df6b29b6cd7",
+        "bytes": 10878484,
+        "share_id": "40ff7c9b-4a75-411f-a4ac-ff9ffed66bc7",
+        "link": "https://f.io/xxk69KTt",
+        "file_name": "CYL-4 Design & Estimating v004.mp4",
+        "local": "MotionPipeline/renders/BFSNE27_Tracker/CYL-4 Design & Estimating/",
+        "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/CYL-4 Design & Estimating/"
+      },
+      "archived_clips": [],
+      "parked": [],
+      "display": "Design & Estimating"
+    },
+    {
+      "id": "CYL-5",
+      "old_id": "C5",
+      "area": "Expo Cylinder",
+      "theme": "Delivery & Installed Services",
+      "concept": "In review",
+      "sheet_status": "In progress",
+      "owner": "Agent B",
+      "confirmed": [],
+      "candidates": [
+        {
+          "page": "40:4",
+          "id": "435:51",
+          "name": "[B] S05_CYL-5A_Delivery_DayOnSchedule"
+        },
+        {
+          "page": "40:4",
+          "id": "435:206",
+          "name": "[B] S06_CYL-5B_Delivery_CraneSet"
+        },
+        {
+          "page": "40:4",
+          "id": "436:59",
+          "name": "[B] S07_CYL-5C_Delivery_YardToJobsite"
+        }
+      ],
+      "board": {
+        "section": "469:17843",
+        "copies": [
+          "469:17846",
+          "469:17976",
+          "469:18026"
+        ]
+      },
+      "clip": null,
+      "archived_clips": [],
+      "parked": [],
+      "display": "Delivery & Installed Services"
+    },
+    {
+      "id": "CYL-6",
+      "old_id": "C6",
+      "area": "Expo Cylinder",
+      "theme": "People & Expertise",
+      "concept": "Confirmed",
+      "sheet_status": "Awaiting Assets",
+      "owner": "Agent B",
+      "confirmed": [
+        {
+          "page": "157:2",
+          "id": "550:21",
+          "name": "[B] S04_CYL-6_PeopleQuadrants_R5"
+        }
+      ],
+      "candidates": [],
+      "board": {
+        "section": "469:18218",
+        "copies": [
+          "554:5"
+        ]
+      },
+      "clip": {
+        "version": "v005",
+        "frameio_file_id": "54ec7891-f75b-44e6-864a-5a1187fd54f2",
+        "bytes": 7684693,
+        "share_id": "5e91085c-24b7-4943-bcc5-029de1ab8ab9",
+        "link": "https://f.io/7r-UhKfz",
+        "note": "Intro slash transition removed 17 Dec; outro slash transition still in",
+        "file_name": "CYL-6 People & Expertise v005.mp4",
+        "local": "MotionPipeline/renders/BFSNE27_Tracker/CYL-6 People & Expertise/",
+        "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/CYL-6 People & Expertise/"
+      },
+      "archived_clips": [
+        {
+          "version": "v004",
+          "frameio_file_id": "14915c2d"
+        }
+      ],
+      "parked": [
+        "251:2914"
+      ],
+      "display": "People & Expertise"
+    },
+    {
+      "id": "CYL-7",
+      "old_id": "C7",
+      "area": "Expo Cylinder",
+      "theme": "Digital Solutions",
+      "concept": "Confirmed",
+      "sheet_status": "Awaiting Assets",
+      "owner": "Agent B",
+      "confirmed": [
+        {
+          "page": "157:2",
+          "id": "252:2396",
+          "name": "[B] S05_CYL-7_DigitalSolutions_InterfaceGrid_R4"
+        }
+      ],
+      "candidates": [],
+      "board": {
+        "section": "469:20900",
+        "copies": [
+          "469:20903"
+        ]
+      },
+      "clip": {
+        "version": "v004",
+        "frameio_file_id": "e5744bed-f60c-48d0-b6bc-03c8ca7e230d",
+        "bytes": 1551085,
+        "share_id": "47c0d1c1-5393-4cb7-918b-e42ccd55b75f",
+        "link": "https://f.io/kyerGqee",
+        "file_name": "CYL-7 Digital Solutions v004.mp4",
+        "local": "MotionPipeline/renders/BFSNE27_Tracker/CYL-7 Digital Solutions/",
+        "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/CYL-7 Digital Solutions/"
+      },
+      "archived_clips": [],
+      "parked": [],
+      "display": "Digital Solutions"
+    },
+    {
+      "id": "HALO-1",
+      "old_id": "HALO-1",
+      "area": "Expo Halo",
+      "theme": "Halo: Fleet Loop",
+      "concept": "In review",
+      "sheet_status": "In progress",
+      "owner": "Agent A (Isaiah)",
+      "confirmed": [],
+      "candidates": [
+        {
+          "page": "192:15",
+          "id": "296:43",
+          "name": "[A] S06_R6_Halo_FleetLoop"
+        }
+      ],
+      "board": {
+        "section": "469:23144",
+        "copies": [
+          "469:23147"
+        ]
+      },
+      "clip": null,
+      "archived_clips": [],
+      "parked": [],
+      "display": "Fleet Loop"
+    },
+    {
+      "id": "HALO-2",
+      "old_id": "HALO-2",
+      "area": "Expo Halo",
+      "theme": "Halo: Stat Conveyor",
+      "concept": "Confirmed",
+      "sheet_status": "Awaiting Assets",
+      "owner": "Agent B",
+      "confirmed": [
+        {
+          "page": "192:15",
+          "id": "259:314",
+          "name": "[B] S04_Halo_StatConveyor"
+        }
+      ],
+      "candidates": [],
+      "board": {
+        "section": "469:24723",
+        "copies": [
+          "469:24726"
+        ]
+      },
+      "clip": {
+        "version": "v001",
+        "frameio_file_id": "1d44788c-0e9e-4d02-9362-3e7d0b1c6a22",
+        "bytes": 2719555,
+        "share_id": "d45dbe25-f67e-463c-bf88-3564eeef670d",
+        "link": "https://f.io/O06QLzHN",
+        "file_name": "HALO-2 Stat Conveyor v001.mp4",
+        "local": "MotionPipeline/renders/BFSNE27_Tracker/HALO-2 Stat Conveyor/",
+        "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/HALO-2 Stat Conveyor/"
+      },
+      "archived_clips": [],
+      "parked": [
+        "69:2",
+        "258:32",
+        "258:288",
+        "259:551"
+      ],
+      "display": "Stat Conveyor"
+    }
   ],
-  "next_shot": "S67",
-  "live_frames": [
-   {
-    "page": "83:146",
-    "id": "503:2",
-    "name": "[B] S54_HALL-1_CYL-3_HouseFrame_A_DrawingSet",
-    "row": "HALL-1"
-   },
-   {
-    "page": "83:146",
-    "id": "475:2",
-    "name": "[B] S52_HALL-2_Audiences_CarouselTakeover_R8",
-    "row": "HALL-2"
-   },
-   {
-    "page": "83:146",
-    "id": "547:2",
-    "name": "[B] S66_HALL-3_Breadth_CoastToCoast_R10",
-    "row": "HALL-3"
-   },
-   {
-    "page": "83:146",
-    "id": "507:5",
-    "name": "[B] S57_HALL-3_Breadth_FlyThrough_R9",
-    "row": "HALL-3"
-   },
-   {
-    "page": "83:146",
-    "id": "479:2",
-    "name": "[B] S53_HALL-3_Breadth_FlyThrough_R8",
-    "row": "HALL-3"
-   },
-   {
-    "page": "83:146",
-    "id": "528:3896",
-    "name": "[B] S58_HALL-4D_National_ConstellationToLocal",
-    "row": "HALL-4"
-   },
-   {
-    "page": "83:146",
-    "id": "530:2",
-    "name": "[B] S59_HALL-4E_National_StreamsToLocal",
-    "row": "HALL-4"
-   },
-   {
-    "page": "83:146",
-    "id": "531:2",
-    "name": "[B] S60_HALL-4F_National_RackFocusToLocal",
-    "row": "HALL-4"
-   },
-   {
-    "page": "83:146",
-    "id": "543:2",
-    "name": "[B] S65_HALL-5_Sponsors_BannerCycle_R10",
-    "row": "HALL-5"
-   },
-   {
-    "page": "83:146",
-    "id": "524:2",
-    "name": "[B] S62_HALL-5_Sponsors_Border_A_BlueprintRuler",
-    "row": "HALL-5"
-   },
-   {
-    "page": "83:146",
-    "id": "524:2376",
-    "name": "[B] S63_HALL-5_Sponsors_Border_B_Roofline",
-    "row": "HALL-5"
-   },
-   {
-    "page": "97:2",
-    "id": "97:3",
-    "name": "[B] S15_Trans_BandsSweep",
-    "row": "TRANSITIONS"
-   },
-   {
-    "page": "97:2",
-    "id": "97:323",
-    "name": "[B] S16_Trans_SplitDoors",
-    "row": "TRANSITIONS"
-   },
-   {
-    "page": "97:2",
-    "id": "97:607",
-    "name": "[B] S17_Trans_TileGrid",
-    "row": "TRANSITIONS"
-   },
-   {
-    "page": "97:2",
-    "id": "97:1427",
-    "name": "[B] S18_Trans_SlashInterlock",
-    "row": "TRANSITIONS"
-   },
-   {
-    "page": "97:2",
-    "id": "110:2",
-    "name": "[B] S19_Trans_SlashWave",
-    "row": "TRANSITIONS"
-   },
-   {
-    "page": "97:2",
-    "id": "110:331",
-    "name": "[B] S20_Trans_SlashChevron",
-    "row": "TRANSITIONS"
-   },
-   {
-    "page": "97:2",
-    "id": "111:2",
-    "name": "[B] S21_Trans_GridAssemble",
-    "row": "TRANSITIONS"
-   },
-   {
-    "page": "97:2",
-    "id": "111:931",
-    "name": "[B] S22_Trans_GridColumns",
-    "row": "TRANSITIONS"
-   },
-   {
-    "page": "97:2",
-    "id": "114:260",
-    "name": "[B] S23_Trans_BlueprintBlocks",
-    "row": "TRANSITIONS"
-   },
-   {
-    "page": "97:2",
-    "id": "114:1066",
-    "name": "[B] S24_Trans_BoxBuild",
-    "row": "TRANSITIONS"
-   },
-   {
-    "page": "97:2",
-    "id": "115:2",
-    "name": "[B] S25_Trans_ZoomPlates",
-    "row": "TRANSITIONS"
-   },
-   {
-    "page": "97:2",
-    "id": "115:466",
-    "name": "[B] S26_Trans_ZoomIris",
-    "row": "TRANSITIONS"
-   },
-   {
-    "page": "97:2",
-    "id": "139:2",
-    "name": "[B] S33_Trans_MosaicPanLeft",
-    "row": "TRANSITIONS"
-   },
-   {
-    "page": "97:2",
-    "id": "139:990",
-    "name": "[B] S34_Trans_ParallaxRight",
-    "row": "TRANSITIONS"
-   },
-   {
-    "page": "97:2",
-    "id": "139:2011",
-    "name": "[B] S35_Trans_GridZoomIn",
-    "row": "TRANSITIONS"
-   },
-   {
-    "page": "97:2",
-    "id": "140:2",
-    "name": "[B] S36_Trans_NetworkHop",
-    "row": "TRANSITIONS"
-   }
-  ]
- },
- "rows": [
-  {
-   "id": "HALL-1",
-   "old_id": "H1",
-   "area": "Hallway",
-   "theme": "Evolving Capabilities",
-   "concept": "Confirmed",
-   "sheet_status": "Awaiting Assets",
-   "owner": "Agent B",
-   "confirmed": [
-    {
-     "page": "83:146",
-     "id": "503:2",
-     "name": "[B] S54_HALL-1_CYL-3_HouseFrame_A_DrawingSet"
-    }
-   ],
-   "candidates": [],
-   "board": {
-    "section": "469:11",
-    "copies": [
-     "528:5"
-    ]
-   },
-   "clip": {
-    "version": "v004",
-    "frameio_file_id": "f9b875f3-c9c4-403e-937c-4ad0a188168c",
-    "bytes": 6473998,
-    "share_id": "5af930d6-4453-43a6-8ab4-a60eb0ae719e",
-    "link": "https://f.io/WoNCNsim",
-    "file_name": "HALL-1 Evolving Capabilities v004.mp4",
-    "local": "MotionPipeline/renders/BFSNE27_Tracker/HALL-1 Evolving Capabilities/",
-    "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/HALL-1 Evolving Capabilities/"
-   },
-   "archived_clips": [
-    {
-     "version": "v003",
-     "frameio_file_id": "6e6ad39c"
-    }
-   ],
-   "parked": [
-    "423:51",
-    "425:52",
-    "425:139",
-    "482:2",
-    "508:2",
-    "509:2"
-   ],
-   "display": "Evolving Capabilities"
-  },
-  {
-   "id": "HALL-2",
-   "old_id": "H2",
-   "area": "Hallway",
-   "theme": "Builder Audiences",
-   "concept": "Confirmed",
-   "sheet_status": "Awaiting Assets",
-   "owner": "Agent B",
-   "confirmed": [
-    {
-     "page": "83:146",
-     "id": "475:2",
-     "name": "[B] S52_HALL-2_Audiences_CarouselTakeover_R8"
-    }
-   ],
-   "candidates": [],
-   "board": {
-    "section": "469:889",
-    "copies": [
-     "504:2"
-    ]
-   },
-   "clip": {
-    "version": "v004",
-    "frameio_file_id": "58540a2c-4890-4993-99a3-3dfbe38053f2",
-    "bytes": 15822516,
-    "share_id": "2496ba96-587a-41fc-8b9d-20b2c8ab17fb",
-    "link": "https://f.io/Hw9B5uoq",
-    "note": "Renumbered from v001 on 17 Dec so versions only go up (v003 is archived). Local and Drive backups hold the 144,689,022-byte high-bitrate export of the same render; Frame.io holds a 15.8 MB encode.",
-    "file_name": "HALL-2 Builder Audiences v004.mp4",
-    "local": "MotionPipeline/renders/BFSNE27_Tracker/HALL-2 Builder Audiences/",
-    "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/HALL-2 Builder Audiences/"
-   },
-   "archived_clips": [
-    {
-     "version": "v003",
-     "frameio_file_id": "c4c059dc"
-    }
-   ],
-   "parked": [
-    "428:51",
-    "428:385",
-    "429:139"
-   ],
-   "display": "Builder Audiences"
-  },
-  {
-   "id": "HALL-3",
-   "old_id": "H3",
-   "area": "Hallway",
-   "theme": "Breadth of Offering",
-   "concept": "In review",
-   "sheet_status": "In progress",
-   "owner": "tracker chat (Agent B)",
-   "confirmed": [],
-   "candidates": [
-    {
-     "page": "83:146",
-     "id": "547:2",
-     "name": "[B] S66_HALL-3_Breadth_CoastToCoast_R10"
-    },
-    {
-     "page": "83:146",
-     "id": "507:5",
-     "name": "[B] S57_HALL-3_Breadth_FlyThrough_R9"
-    },
-    {
-     "page": "83:146",
-     "id": "479:2",
-     "name": "[B] S53_HALL-3_Breadth_FlyThrough_R8"
-    }
-   ],
-   "board": {
-    "section": "469:1839",
-    "copies": [
-     "549:54",
-     "509:1537",
-     "483:4219"
-    ]
-   },
-   "clip": null,
-   "archived_clips": [
-    {
-     "version": "v002",
-     "frameio_file_id": "17f8ba00"
-    }
-   ],
-   "parked": [
-    "431:54",
-    "431:342",
-    "431:582"
-   ],
-   "display": "Breadth of Offering"
-  },
-  {
-   "id": "HALL-4",
-   "old_id": "H4",
-   "area": "Hallway",
-   "theme": "National Scale & Local Expertise",
-   "concept": "In review",
-   "sheet_status": "In progress",
-   "owner": "Agent B",
-   "confirmed": [],
-   "candidates": [
-    {
-     "page": "83:146",
-     "id": "528:3896",
-     "name": "[B] S58_HALL-4D_National_ConstellationToLocal"
-    },
-    {
-     "page": "83:146",
-     "id": "530:2",
-     "name": "[B] S59_HALL-4E_National_StreamsToLocal"
-    },
-    {
-     "page": "83:146",
-     "id": "531:2",
-     "name": "[B] S60_HALL-4F_National_RackFocusToLocal"
-    }
-   ],
-   "board": {
-    "section": "469:2951",
-    "copies": [
-     "532:2467",
-     "532:748",
-     "532:8"
-    ]
-   },
-   "clip": null,
-   "archived_clips": [],
-   "parked": [
-    "432:99",
-    "432:496",
-    "432:610"
-   ],
-   "display": "National Scale & Local Expertise"
-  },
-  {
-   "id": "HALL-5",
-   "old_id": "H5",
-   "area": "Hallway",
-   "theme": "Sponsor Recognition",
-   "concept": "In review",
-   "sheet_status": "In progress",
-   "owner": "tracker chat (Agent B)",
-   "confirmed": [],
-   "candidates": [
-    {
-     "page": "83:146",
-     "id": "543:2",
-     "name": "[B] S65_HALL-5_Sponsors_BannerCycle_R10"
-    },
-    {
-     "page": "83:146",
-     "id": "524:2",
-     "name": "[B] S62_HALL-5_Sponsors_Border_A_BlueprintRuler"
-    },
-    {
-     "page": "83:146",
-     "id": "524:2376",
-     "name": "[B] S63_HALL-5_Sponsors_Border_B_Roofline"
-    }
-   ],
-   "board": {
-    "section": "469:3929",
-    "copies": [
-     "545:5",
-     "525:2523",
-     "525:2658"
-    ]
-   },
-   "clip": null,
-   "archived_clips": [],
-   "parked": [
-    "301:43",
-    "512:5",
-    "524:4760"
-   ],
-   "display": "Sponsor Recognition"
-  },
-  {
-   "id": "CYL-1",
-   "old_id": "C1",
-   "area": "Expo Cylinder",
-   "theme": "Enterprise Capabilities",
-   "concept": "In review",
-   "sheet_status": "Awaiting Assets",
-   "owner": "Agent B",
-   "confirmed": [
-    {
-     "page": "157:2",
-     "id": "248:32",
-     "name": "[B] S03_CYL-1_EnterpriseCap_NetworkCarousel_R4"
-    }
-   ],
-   "candidates": [
-    {
-     "page": "182:3",
-     "id": "210:18",
-     "name": "[B] S03_CYL-1_EnterpriseCap_NetworkCarousel_R2 (sine wave, possible Confirmed per Ian 17 Dec)"
-    }
-   ],
-   "board": {
-    "section": "469:6414",
-    "copies": [
-     "469:6417",
-     "552:5"
-    ]
-   },
-   "clip": {
-    "version": "v004",
-    "frameio_file_id": "8e3f0bdc-6f52-4ca5-846c-24c92c55e68d",
-    "bytes": 22133897,
-    "share_id": "b6582c00-2de0-450b-83eb-e60174be3372",
-    "link": "https://f.io/UsiTtCFz",
-    "note": "Former Delivery & Installed Services clip; on-screen headline still to fix",
-    "file_name": "CYL-1 Enterprise Capabilities v004.mp4",
-    "local": "MotionPipeline/renders/BFSNE27_Tracker/CYL-1 Enterprise Capabilities/",
-    "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/CYL-1 Enterprise Capabilities/"
-   },
-   "archived_clips": [],
-   "parked": [],
-   "display": "Enterprise Capabilities"
-  },
-  {
-   "id": "CYL-2",
-   "old_id": "C2",
-   "area": "Expo Cylinder",
-   "theme": "National Network",
-   "concept": "Confirmed",
-   "sheet_status": "Awaiting Assets",
-   "owner": "Agent A (Isaiah)",
-   "confirmed": [
-    {
-     "page": "40:4",
-     "id": "330:49",
-     "name": "[A] S04_R6_MissionControl_R3"
-    }
-   ],
-   "candidates": [],
-   "board": {
-    "section": "469:7333",
-    "copies": [
-     "469:7336"
-    ]
-   },
-   "clip": {
-    "version": "v007",
-    "frameio_file_id": "be3dcacd-32dc-4d70-ad7d-d95362aecad6",
-    "bytes": 17875743,
-    "share_id": "f3e3a30f-bd44-4349-9f63-f85d5f358257",
-    "link": "https://f.io/SjG1qwQm",
-    "file_name": "CYL-2 National Network v007.mp4",
-    "local": "MotionPipeline/renders/BFSNE27_Tracker/CYL-2 National Network/",
-    "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/CYL-2 National Network/"
-   },
-   "archived_clips": [],
-   "parked": [
-    "256:32"
-   ],
-   "display": "National Network"
-  },
-  {
-   "id": "CYL-3",
-   "old_id": "C3",
-   "area": "Expo Cylinder",
-   "theme": "Advanced Manufacturing",
-   "concept": "Confirmed",
-   "sheet_status": "Awaiting Assets",
-   "owner": "Agent B",
-   "confirmed": [
-    {
-     "page": "40:4",
-     "id": "524:7191",
-     "name": "[B] S08_CYL-3_HouseFrame_BlueprintAssembly"
-    }
-   ],
-   "candidates": [],
-   "board": {
-    "section": "469:11545",
-    "copies": [
-     "528:1617"
-    ]
-   },
-   "clip": {
-    "version": "v003",
-    "frameio_file_id": "492dbf6d-bc77-4968-b1b5-60d8296bf478",
-    "bytes": 9138248,
-    "share_id": "861e9f4b-db8d-49ba-89d5-e48d77f01856",
-    "link": "https://f.io/H6NHKvDV",
-    "other_shares": [
-     {
-      "share_id": "8d0c16c3-b796-4678-bdd1-cea788e12d71",
-      "link": "https://f.io/gY8QUsSg",
-      "note": "old v002 link, now shows v003"
-     }
-    ],
-    "file_name": "CYL-3 Advanced Manufacturing v003.mp4",
-    "local": "MotionPipeline/renders/BFSNE27_Tracker/CYL-3 Advanced Manufacturing/",
-    "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/CYL-3 Advanced Manufacturing/"
-   },
-   "archived_clips": [
-    {
-     "version": "v002",
-     "frameio_file_id": "1735e23f"
-    }
-   ],
-   "parked": [],
-   "display": "Advanced Manufacturing"
-  },
-  {
-   "id": "CYL-4",
-   "old_id": "C4",
-   "area": "Expo Cylinder",
-   "theme": "Design & Estimating",
-   "concept": "Confirmed",
-   "sheet_status": "Awaiting Assets",
-   "owner": "Agent B",
-   "confirmed": [
-    {
-     "page": "157:2",
-     "id": "247:32",
-     "name": "[B] S02_CYL-4_DesignEstimating_Blueprint_R4"
-    }
-   ],
-   "candidates": [],
-   "board": {
-    "section": "469:12459",
-    "copies": [
-     "469:12462"
-    ]
-   },
-   "clip": {
-    "version": "v004",
-    "frameio_file_id": "7479f7cc-fe9c-456f-a638-2df6b29b6cd7",
-    "bytes": 10878484,
-    "share_id": "40ff7c9b-4a75-411f-a4ac-ff9ffed66bc7",
-    "link": "https://f.io/xxk69KTt",
-    "file_name": "CYL-4 Design & Estimating v004.mp4",
-    "local": "MotionPipeline/renders/BFSNE27_Tracker/CYL-4 Design & Estimating/",
-    "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/CYL-4 Design & Estimating/"
-   },
-   "archived_clips": [],
-   "parked": [],
-   "display": "Design & Estimating"
-  },
-  {
-   "id": "CYL-5",
-   "old_id": "C5",
-   "area": "Expo Cylinder",
-   "theme": "Delivery & Installed Services",
-   "concept": "In review",
-   "sheet_status": "In progress",
-   "owner": "Agent B",
-   "confirmed": [],
-   "candidates": [
-    {
-     "page": "40:4",
-     "id": "435:51",
-     "name": "[B] S05_CYL-5A_Delivery_DayOnSchedule"
-    },
-    {
-     "page": "40:4",
-     "id": "435:206",
-     "name": "[B] S06_CYL-5B_Delivery_CraneSet"
-    },
-    {
-     "page": "40:4",
-     "id": "436:59",
-     "name": "[B] S07_CYL-5C_Delivery_YardToJobsite"
-    }
-   ],
-   "board": {
-    "section": "469:17843",
-    "copies": [
-     "469:17846",
-     "469:17976",
-     "469:18026"
-    ]
-   },
-   "clip": null,
-   "archived_clips": [],
-   "parked": [],
-   "display": "Delivery & Installed Services"
-  },
-  {
-   "id": "CYL-6",
-   "old_id": "C6",
-   "area": "Expo Cylinder",
-   "theme": "People & Expertise",
-   "concept": "Confirmed",
-   "sheet_status": "Awaiting Assets",
-   "owner": "Agent B",
-   "confirmed": [
-    {
-     "page": "157:2",
-     "id": "550:21",
-     "name": "[B] S04_CYL-6_PeopleQuadrants_R5"
-    }
-   ],
-   "candidates": [],
-   "board": {
-    "section": "469:18218",
-    "copies": [
-     "554:5"
-    ]
-   },
-   "clip": {
-    "version": "v005",
-    "frameio_file_id": "54ec7891-f75b-44e6-864a-5a1187fd54f2",
-    "bytes": 7684693,
-    "share_id": "5e91085c-24b7-4943-bcc5-029de1ab8ab9",
-    "link": "https://f.io/7r-UhKfz",
-    "note": "Intro slash transition removed 17 Dec; outro slash transition still in",
-    "file_name": "CYL-6 People & Expertise v005.mp4",
-    "local": "MotionPipeline/renders/BFSNE27_Tracker/CYL-6 People & Expertise/",
-    "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/CYL-6 People & Expertise/"
-   },
-   "archived_clips": [
-    {
-     "version": "v004",
-     "frameio_file_id": "14915c2d"
-    }
-   ],
-   "parked": [
-    "251:2914"
-   ],
-   "display": "People & Expertise"
-  },
-  {
-   "id": "CYL-7",
-   "old_id": "C7",
-   "area": "Expo Cylinder",
-   "theme": "Digital Solutions",
-   "concept": "Confirmed",
-   "sheet_status": "Awaiting Assets",
-   "owner": "Agent B",
-   "confirmed": [
-    {
-     "page": "157:2",
-     "id": "252:2396",
-     "name": "[B] S05_CYL-7_DigitalSolutions_InterfaceGrid_R4"
-    }
-   ],
-   "candidates": [],
-   "board": {
-    "section": "469:20900",
-    "copies": [
-     "469:20903"
-    ]
-   },
-   "clip": {
-    "version": "v004",
-    "frameio_file_id": "e5744bed-f60c-48d0-b6bc-03c8ca7e230d",
-    "bytes": 1551085,
-    "share_id": "47c0d1c1-5393-4cb7-918b-e42ccd55b75f",
-    "link": "https://f.io/kyerGqee",
-    "file_name": "CYL-7 Digital Solutions v004.mp4",
-    "local": "MotionPipeline/renders/BFSNE27_Tracker/CYL-7 Digital Solutions/",
-    "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/CYL-7 Digital Solutions/"
-   },
-   "archived_clips": [],
-   "parked": [],
-   "display": "Digital Solutions"
-  },
-  {
-   "id": "HALO-1",
-   "old_id": "HALO-1",
-   "area": "Expo Halo",
-   "theme": "Halo: Fleet Loop",
-   "concept": "In review",
-   "sheet_status": "In progress",
-   "owner": "Agent A (Isaiah)",
-   "confirmed": [],
-   "candidates": [
-    {
-     "page": "192:15",
-     "id": "296:43",
-     "name": "[A] S06_R6_Halo_FleetLoop"
-    }
-   ],
-   "board": {
-    "section": "469:23144",
-    "copies": [
-     "469:23147"
-    ]
-   },
-   "clip": null,
-   "archived_clips": [],
-   "parked": [],
-   "display": "Fleet Loop"
-  },
-  {
-   "id": "HALO-2",
-   "old_id": "HALO-2",
-   "area": "Expo Halo",
-   "theme": "Halo: Stat Conveyor",
-   "concept": "Confirmed",
-   "sheet_status": "Awaiting Assets",
-   "owner": "Agent B",
-   "confirmed": [
-    {
-     "page": "192:15",
-     "id": "259:314",
-     "name": "[B] S04_Halo_StatConveyor"
-    }
-   ],
-   "candidates": [],
-   "board": {
-    "section": "469:24723",
-    "copies": [
-     "469:24726"
-    ]
-   },
-   "clip": {
-    "version": "v001",
-    "frameio_file_id": "1d44788c-0e9e-4d02-9362-3e7d0b1c6a22",
-    "bytes": 2719555,
-    "share_id": "d45dbe25-f67e-463c-bf88-3564eeef670d",
-    "link": "https://f.io/O06QLzHN",
-    "file_name": "HALO-2 Stat Conveyor v001.mp4",
-    "local": "MotionPipeline/renders/BFSNE27_Tracker/HALO-2 Stat Conveyor/",
-    "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/HALO-2 Stat Conveyor/"
-   },
-   "archived_clips": [],
-   "parked": [
-    "69:2",
-    "258:32",
-    "258:288",
-    "259:551"
-   ],
-   "display": "Stat Conveyor"
-  }
- ],
- "_naming": "Visible names are '<id> <display>' (display = Sheet theme without the 'Halo: ' prefix), e.g. 'HALO-2 Stat Conveyor v001.mp4'."
+  "_naming": "Visible names are '<id> <display>' (display = Sheet theme without the 'Halo: ' prefix), e.g. 'HALO-2 Stat Conveyor v001.mp4'."
 }
