@@ -31,7 +31,7 @@ export const meta = {
     font: { src: "clients:BFS/01_brand_identity/typography/brother1816_glyphs.json" },
     logo: { src: "clients:BFS/01_brand_identity/logos/logo_std.svg" },
     crew: { src: `${PHOTOS}/BFS_PHO_Salt_Lake_Capabilities 008.jpg`, screenPx: 2900 },
-    truss: { src: `${PHOTOS}/BFS_PHO_Salt_Lake_Capabilities 018.jpg`, maxPx: 3000, screenPx: 2000 },
+    truss: { src: `${PHOTOS}/BFS_PHO_Salt_Lake_Capabilities 018.jpg`, maxPx: 2000, screenPx: 2000 },
   },
 };
 
@@ -153,7 +153,7 @@ function Shot({ assets }) {
         </Move>
         {/* product chip: trusses (photo card + Graphite label) */}
         <Move pos={(tt) => [out(0.12)(tt)[0], lerp(500, 0, EASE.drop(segment(tt, 11.0, 12.6)))]} t={t} fps={fps} opacity={(env(t, 11.0, 11.5)) * fade(0.12)}>
-          <PhotoCard {...TRUSS} src={assets.truss} imgW={3000} imgH={1999} focus={[0.45, 0.4]} radius={16} />
+          <PhotoCard {...TRUSS} src={assets.truss} imgW={2000} imgH={1333} focus={[0.45, 0.4]} radius={16} />
           <Chip x={TRUSS.x + 20} y={TRUSS.y + TRUSS.h - 26} text="Trusses" size={30} />
         </Move>
       </Layer>
