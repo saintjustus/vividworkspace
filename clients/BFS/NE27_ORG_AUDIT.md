@@ -150,7 +150,7 @@ It also holds a **list of every hallway-size frame**, with state and page, that 
 Any check (door zones, preflight, naming) reads the registry, so it always covers every frame. Nobody has to know which pages to look on.
 
 ### 3.3 One checklist per state change, plus an automatic audit
-When a theme changes state, "done" means every box below is ticked:
+When a theme changes state, "done" means every box below is ticked. **Boxes 2–4 change live client links, so they wait for Ian's or Isaiah's instruction (Ian, 17 Dec).** Until then the change stops at box 1 plus box 5. The audit's drift check lists every row where Figma has moved on but the live clip hasn't:
 1. **Figma:** frame renamed and moved, old one parked (or scrapped), Board copy refreshed, named Figma version saved (`save_file_version`, e.g. "NE27 C3 confirmed 16 Dec").
 2. **Frame.io:** clip uploaded with notes, share created. The old clip goes to `_Archive (not shared)` and **its share is disabled**.
 3. **Drive:** clip copied to `BFSNE27_Tracker/<row>/`, old one moved to `_archive/`.
