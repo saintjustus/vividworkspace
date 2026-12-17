@@ -100,6 +100,12 @@
       "status": "G",
       "bfs_notes": "H",
       "esp_notes": "I"
+    },
+    "last_updated_column": {
+      "added": "2026-12-17",
+      "header": "Last updated (auto)",
+      "col": "F",
+      "how": "onEdit simple trigger in the bound Apps Script (clients/BFS/tracker/setup.gs v6); API edits must write the stamp + untick Reviewed? themselves"
     }
   },
   "drive": {
@@ -687,19 +693,11 @@
       "confirmed": [
         {
           "page": "40:4",
-          "id": "524:7191",
-          "name": "[B] S08_CYL-3_HouseFrame_BlueprintAssembly"
-        }
-      ],
-      "candidates": [
-        {
-          "page": "40:4",
           "id": "606:2",
-          "name": "[B] S70_CYL-3C_AdvMfg_FourLines",
-          "draft": true,
-          "note": "Polish pass draft (Agent B, 17 Dec). Not on the Board, Frame.io, Drive or the Sheet Recoloured to blueprint ground 17 Dec (Ian: expo screens never white)."
+          "name": "[B] S70_CYL-3C_AdvMfg_FourLines"
         }
       ],
+      "candidates": [],
       "board": {
         "section": "469:11545",
         "copies": [
@@ -707,28 +705,27 @@
         ]
       },
       "clip": {
-        "version": "v003",
-        "frameio_file_id": "492dbf6d-bc77-4968-b1b5-60d8296bf478",
-        "bytes": 9138248,
+        "version": "v004",
+        "frameio_file_id": "503150e3-fe1e-4713-b72b-114bc83cc168",
+        "bytes": 5069793,
         "share_id": "861e9f4b-db8d-49ba-89d5-e48d77f01856",
         "link": "https://f.io/H6NHKvDV",
         "other_shares": [
           {
             "share_id": "8d0c16c3-b796-4678-bdd1-cea788e12d71",
             "link": "https://f.io/gY8QUsSg",
-            "note": "old v002 link, now shows v003"
+            "note": "old link, now shows v004"
           }
         ],
-        "file_name": "CYL-3 Advanced Manufacturing v003.mp4",
+        "file_name": "CYL-3 Advanced Manufacturing v004.mp4",
         "local": "MotionPipeline/renders/BFSNE27_Tracker/CYL-3 Advanced Manufacturing/",
-        "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/CYL-3 Advanced Manufacturing/",
         "source": {
           "kind": "figma",
-          "frame": "524:7191",
+          "frame": "606:2",
           "made": "2026-12-17",
-          "how": "Figma export_video 4606x1728 30 fps",
-          "verified": "2026-12-17: Figma export_video compared with the live clip by eye (Agent B)",
-          "fp": "5086859af2cab89c",
+          "how": "Figma export_video 2x (4606x1728, 30 fps, 35 s), re-encoded H.264 CRF 23 WIP",
+          "verified": "2026-12-17: contact sheet of the export checked by Agent B",
+          "fp": "2e3ff9415e4b8db3",
           "fp_on": "2026-12-17"
         }
       },
@@ -736,10 +733,25 @@
         {
           "version": "v002",
           "frameio_file_id": "1735e23f"
+        },
+        {
+          "version": "v003",
+          "frameio_file_id": "492dbf6d-bc77-4968-b1b5-60d8296bf478",
+          "file_name": "CYL-3 Advanced Manufacturing v003.mp4",
+          "archived": "2026-12-17"
         }
       ],
       "parked": [],
-      "display": "Advanced Manufacturing"
+      "display": "Advanced Manufacturing",
+      "previous_confirmed": [
+        {
+          "page": "40:4",
+          "id": "524:7191",
+          "name": "[B] S08_CYL-3_HouseFrame_BlueprintAssembly",
+          "superseded": "2026-12-17",
+          "why": "Ian (17 Dec): place the polish draft as the confirmed design; no client notes on the old clip"
+        }
+      ]
     },
     {
       "id": "CYL-4",
@@ -751,20 +763,12 @@
       "owner": "Agent B",
       "confirmed": [
         {
-          "page": "157:2",
-          "id": "247:32",
-          "name": "[B] S02_CYL-4_DesignEstimating_Blueprint_R4"
-        }
-      ],
-      "candidates": [
-        {
           "page": "40:4",
           "id": "617:2",
-          "name": "[B] S72_CYL-4_DesignEstimating_Blueprint_R5_RealPlan",
-          "draft": true,
-          "note": "Real-plan rework of S02 R4 at R4 zoom, blueprint ground (Agent B, 17 Dec). Not on the Board, Frame.io, Drive or the Sheet"
+          "name": "[B] S72_CYL-4_DesignEstimating_Blueprint_R5_RealPlan"
         }
       ],
+      "candidates": [],
       "board": {
         "section": "469:12459",
         "copies": [
@@ -772,27 +776,42 @@
         ]
       },
       "clip": {
-        "version": "v004",
-        "frameio_file_id": "7479f7cc-fe9c-456f-a638-2df6b29b6cd7",
-        "bytes": 10878484,
+        "version": "v005",
+        "frameio_file_id": "f14853ec-81b8-42c0-8319-8b10e8cd3d86",
+        "bytes": 14643255,
         "share_id": "40ff7c9b-4a75-411f-a4ac-ff9ffed66bc7",
         "link": "https://f.io/xxk69KTt",
-        "file_name": "CYL-4 Design & Estimating v004.mp4",
+        "file_name": "CYL-4 Design & Estimating v005.mp4",
         "local": "MotionPipeline/renders/BFSNE27_Tracker/CYL-4 Design & Estimating/",
-        "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/CYL-4 Design & Estimating/",
         "source": {
           "kind": "figma",
-          "frame": "247:32",
-          "made": "2026-12-11",
-          "how": "vivid exporter + Remotion (pipeline.mjs, IDEA S02 v004)",
-          "verified": "2026-12-17: Figma export_video compared with the live clip by eye (Agent B)",
-          "fp": "affe01207691358e",
+          "frame": "617:2",
+          "made": "2026-12-17",
+          "how": "Figma export_video 2x (4606x1728, 30 fps, 30 s), re-encoded H.264 CRF 23 WIP",
+          "verified": "2026-12-17: contact sheet of the export checked by Agent B",
+          "fp": "439b70abbe3956ed",
           "fp_on": "2026-12-17"
         }
       },
-      "archived_clips": [],
+      "archived_clips": [
+        {
+          "version": "v004",
+          "frameio_file_id": "7479f7cc-fe9c-456f-a638-2df6b29b6cd7",
+          "file_name": "CYL-4 Design & Estimating v004.mp4",
+          "archived": "2026-12-17"
+        }
+      ],
       "parked": [],
-      "display": "Design & Estimating"
+      "display": "Design & Estimating",
+      "previous_confirmed": [
+        {
+          "page": "157:2",
+          "id": "247:32",
+          "name": "[B] S02_CYL-4_DesignEstimating_Blueprint_R4",
+          "superseded": "2026-12-17",
+          "why": "Ian (17 Dec): place the polish draft as the confirmed design; no client notes on the old clip"
+        }
+      ]
     },
     {
       "id": "CYL-5",

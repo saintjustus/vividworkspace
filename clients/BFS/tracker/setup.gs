@@ -1,4 +1,4 @@
-// BFS NE27 content tracker: setup (v5, 15 Dec 2026: BFS Notes + ESP Notes, colour per Status).
+// BFS NE27 content tracker: setup (v6, 17 Dec 2026: + "Last updated (auto)" stamp via onEdit; v5 15 Dec: BFS Notes + ESP Notes, colour per Status).
 // Paste over everything in the Sheet's Extensions > Apps Script, Save, choose restructureTracker, Run.
 // Columns are found by their header names, so moving columns around is fine. Re-running is safe.
 //
@@ -147,4 +147,41 @@ function restructureTracker() {
   ScriptApp.getProjectTriggers().filter((t) => t.getHandlerFunction() === 'onNoteEdit').forEach((t) => ScriptApp.deleteTrigger(t));
 
   ss.toast('BFS Notes / ESP Notes set, Status colours on.', 'Tracker updated');
+}
+
+// ---- v6 (Ian, 17 Dec 2026): "Last updated (auto)" column ----
+// Simple trigger: runs on every manual edit, needs no authorisation.
+// When Ian or Isaiah edits a row (any column except Reviewed?, BFS Notes, Assets Delivered and the stamp itself),
+// the row's "Last updated" cell gets the date/time + name, and its Reviewed? box is unticked so BFS sees there is
+// something new to review. Edits made through the Sheets API (the agents) do not fire onEdit: the agent writes the
+// stamp and unticks Reviewed? itself.
+// Who: the owner (ian@vividlv.com) is always identified. A non-owner from another Google domain comes through with a
+// blank email; the only non-owner who can edit the locked columns is Isaiah, so a blank email there means Isaiah.
+const STAMP_NAMES = { 'ian@vividlv.com': 'Ian', 'imjustbeingian@gmail.com': 'Ian', [ISAIAH_EMAIL]: 'Isaiah' };
+function onEdit(e) {
+  try {
+    if (!e || !e.range) return;
+    const sh = e.range.getSheet();
+    if (sh.getName() !== 'Tracker') return;
+    const r0 = Math.max(e.range.getRow(), 2), r1 = e.range.getLastRow();
+    if (r1 < r0) return;
+    const f = finder(sh);
+    const stampC = f('last updated'), rev = f('reviewed'), idC = f('id');
+    if (!stampC) return;
+    const skip = [stampC, rev, f('bfs notes'), f('assets delivered')].filter(Boolean);
+    let counts = false;
+    for (let c = e.range.getColumn(); c <= e.range.getLastColumn(); c++) if (!skip.includes(c)) counts = true;
+    if (!counts) return;
+    let email = '';
+    try { email = String((e.user && e.user.getEmail()) || Session.getActiveUser().getEmail() || '').toLowerCase(); } catch (x) { email = ''; }
+    const name = email ? STAMP_NAMES[email] : 'Isaiah';
+    if (!name) return; // anyone else: not a Vivid update
+    const stamp = Utilities.formatDate(new Date(), e.source.getSpreadsheetTimeZone(), 'MMM d, yyyy h:mm a z') + ' \u00b7 ' + name;
+    const ids = idC ? sh.getRange(r0, idC, r1 - r0 + 1).getValues() : [];
+    for (let r = r0; r <= r1; r++) {
+      if (idC && !String(ids[r - r0][0]).trim()) continue; // empty row
+      sh.getRange(r, stampC).setValue(stamp);
+      if (rev) sh.getRange(r, rev).setValue(false);
+    }
+  } catch (err) { console.error(err); }
 }
