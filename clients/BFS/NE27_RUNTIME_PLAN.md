@@ -52,3 +52,13 @@ Order: Logo · HALO-1 · HALO-2 · (restart). Halo restarts together with the cy
 ## Room to move
 - 6:00 ceiling: hallway +39 s, cylinder +40 s (about 4–5 s more per theme, or a third cylinder logo slide +14 s).
 - 5:00 floor: hallway −21 s, cylinder −20 s (e.g. sponsors once in the hallway gives 4:30, too short without longer themes).
+
+## Idea to keep in mind: National Network as the expo "hub" (Ian, 17 Dec, not decided)
+Ian: the National Network piece (CYL-2) could in theory be the transition that connects the other expo themes. For example: zoom into a BFS headquarters location → into Digital Solutions (CYL-7); after that theme, zoom back out to the map, maybe look at Florida, then zoom into Advanced Manufacturing (CYL-3).
+
+Feasible (Agent B):
+- CYL-2 is already built as a map rig with camera zooms (Figma R3 330:49; the 2.5D Remotion render v007 drives the same moves in code). It can be cut into short segments: "map → zoom into location X" and "theme → back out to map".
+- Each joined theme then needs a matching hand-off frame at its start and end: the zoom ends on a shape or colour (e.g. the location marker growing to fill the screen, or a navy/Builder Blue fill) that the theme's first frame starts from, and the theme ends on the same so the map can pull back out. Most themes would need a new opening and closing of about 1–2 s.
+- Stitching is done in one Remotion composition per screen (map segments + theme clips in sequence), or by building the segments in Figma and joining them in the edit. Both keep the cylinder's seamless wrap if the map segments are built at the full 4606 wrap.
+- Needs from BFS: the real locations (HQ, Florida, plant sites); CYL-2 is already "Awaiting Assets" for these.
+- Timing: the map segments replace the 4 s transitions on the joined themes (about 4–6 s each), and CYL-2's own slot shrinks because part of it is spread across the loop. The cylinder loop stays about 5:20.
