@@ -16,8 +16,8 @@ All files were moved from Ian's Downloads into the client library on Drive (`Viv
 | `Hat_Station_Meterboard-V1.jpg` | Hat station meterboard: Graphite + Safety Green text boxes over a photo | same folder |
 | `A588_Navy_BFS2c_high.png` | Event lockup: BUILT FOR HOW YOU BUILD · NATIONAL EVENT 2027 · LAS VEGAS | same folder |
 | `PPT Speaker Slide.png` | Speaker slide template: name card, headline box | same folder |
-| `61384-26-…_Registration_Desk-Final.pdf`, `…_Floor_Aisle_Signs-18x84-No_Crop-Final.pdf` | Print finals | same folder. **Not viewed: no PDF renderer on this PC.** |
-| `BFHYB Brand Design Update V6.pdf` (33 MB) | Brand update guide. **Not the same file as** the existing `68850-26-BFS-BFHYB_Branding_Update-V6.pdf` (different contents hash), so both are kept. | `01_brand_identity/brand_guide/` |
+| `61384-26-…_Registration_Desk-Final.pdf`, `…_Floor_Aisle_Signs-18x84-No_Crop-Final.pdf` | Print finals | same folder. Read 17 Dec. Registration desk (7 pages): Limestone + Builder Blue panels, NATIONAL EVENT **2027** (Digital Blue year), the compact BUILT FOR HOW / YOU BUILD lockup with YOU BUILD in a Limestone box, REGISTRATION chips in Builder Red / Craftsman Red, EXHIBITORS in Safety Green, thin Digital Blue frame lines with square nodes and short thick bars on the lines. Aisle signs (11, AISLE 100–1100): Graphite ground, Safety Green number box, outlined square node on a thin frame line, short Safety Green bar |
+| `BFHYB Brand Design Update V6.pdf` (33 MB) | Brand update guide, the **current version** (16 pages, saved 6 Nov 2026). The older `68850-26-…-V6.pdf` (17 pages, 23 Oct) has the same content plus one duplicate poster. Read in full 17 Dec with PyMuPDF. | `01_brand_identity/brand_guide/` |
 | `2194-25-BFS-New_Capability_Maps_August_26-V1.ai`, `BFS_LocationData_12.16.2026.xlsx` | **Location data for the map scenes only. Not design references (Ian).** The spreadsheet has 567 rows with address, Line of Business, Division, Region, Market, plus **Lat / Long**. Line of Business counts: Yard 353, Components 91, Millwork 87, Home Center 12, Other 10, DC 6, Install 5, Admin 3. | `03_assets/map_data/` |
 
 ## 1. The correction: what changed from our left half to the client's right half
@@ -62,7 +62,7 @@ Colours were sampled from the image. JPEG shifts them slightly; each one matches
 7. **Label style:** doesn't matter.
 8. **Layout (fewer, no overlaps):** not always relevant.
 
-**Brand guide pieces to use** (V6 page renders in `01_brand_identity/brand_guide/pages/`; the new 17 Dec PDF differs from that file and couldn't be opened here):
+**Brand guide pieces to use** (checked 17 Dec against the client's current 16-page V6 PDF, rendered with PyMuPDF; same content as the older page renders in `01_brand_identity/brand_guide/pages/`):
 - **One Dot** squircle (p8).
 - **Content box:** white rounded box, short vertical accent bar (Digital Blue or Safety Green) on its left edge, sentence-case "Built for How **You Build**" lockup + body copy (p8, posters).
 - **Scroll Bar:** short thick bar (Builder Red, Safety Green) anchoring the content box's bottom edge; can lead into a CTA (p9).
@@ -191,7 +191,6 @@ They should be checked against section 1 as well, mainly the box outline offset,
 1. Is a condensed technical face still OK for dimension text on drawings (CYL-3 Advanced Manufacturing, CYL-4 Design & Estimating, HALL-1 drawing set), with Brother for everything else?
 2. Map: is the zoom control (115 %) meant to appear on screen? Are the map's figures (~550, 43, 29K+, 140K+, 10M+) client-approved?
 3. Hallway: follow the foyer wall (Limestone ground) or the correction (Dark Navy)?
-4. Can someone open or re-export the new 17 Dec Brand Design Update V6 PDF? It differs from the V6 file we rendered pages from, and this PC can't render PDFs.
 
 ## 4. New client notes (to be added after the call)
 _(empty)_

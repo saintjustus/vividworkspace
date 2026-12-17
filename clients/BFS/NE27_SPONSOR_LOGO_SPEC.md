@@ -24,3 +24,32 @@ Rules
 8. **Tier words** are Brother 1816 Bold vector outlines in Builder Blue #021F94 (`scripts/bfs/glyphsvg.mjs`). The brand PDFs have no Bold V or Z: the V (SILVER) and Z (BRONZE) are drawn to match Bold A/E stroke weights. Swap them when BFS sends the font files.
 9. Background behind logos stays white. Colour comes from borders (bottom band, corner accent), not from behind the logos.
 10. **Banners** (S65): ruler band + top-left bracket (Diamond, Silver), roofline + top-right lumber (Platinum, Bronze), light-sweep band + top-right dot field (Gold, Outside Booth), crossfading at the tier changes. Tier words move 70 px left (South 110 px for the light-sweep tiers) to clear the top-right corner pieces; South OUTSIDE BOOTH is scaled to 93% to clear the header.
+
+## Update 17 Dec 2026 (Agent B): new sponsor list and logos
+- **Reference list is now `Sponsorship Logos/NE 27_Sponsor_Logo_List-12.16.2026.xlsx` only.** It holds all 157 companies of the 12.7 list (same tiers) plus 4 new ones, 161 total. The 12.7 sheet was removed on Ian's instruction (Drive trash, recoverable for 30 days).
+- **New sponsors:**
+  - The Forest City Trading Group (FCTG), Gold.
+  - All Weather Woods / Humboldt Sawmill, Bronze.
+  - Wurth Timberline Fasteners, Bronze.
+  - SureSill, Ltd., Bronze.
+- **New logo files** (17 Dec): `SureSill.ai`, `Wurth Industry Stacked CMYK.ai`.
+  - ❗ **No logo file yet** for FCTG or Humboldt Sawmill / All Weather Woods.
+  - ❗ The Wurth file says "Wurth Industry", but the list says Wurth Timberline Fasteners: check it's the right logo.
+- **The new sheet adds a client tier summary** (columns K–M): Sponsor Level / Count / Logo Size.
+
+  | Tier | Count | Logo size |
+  |---|---|---|
+  | Diamond | 19 | X-Large |
+  | Platinum | 13 | Large |
+  | Gold | 16 | Medium |
+  | Silver | 21 | Small |
+  | Bronze | 81 | X-Small |
+  | Outside Booth | 11 | X-Small |
+  | **Total** | **161** | |
+
+  The size names are the client's. They match the "each tier a step smaller" rule in this spec; pixel sizes still come from the table above.
+- **EPS/AI logos can be read now on DESKTOP-0KMSU9O:**
+  - PyMuPDF (`MotionPipeline/tools/pdf-venv`) renders AI.
+  - Ghostscript 10.08.1 (`MotionPipeline/tools/ghostscript-10.08.1/bin/gswin64c.exe`) renders EPS.
+  - Tested on SureSill, Wurth and AMSCO. Some AI artboards carry a white background that has to be removed for transparent use.
+  - Isaiah's agent is working out the proper extraction today, so the conversion of all 109 files is his. Don't duplicate it.
