@@ -302,7 +302,7 @@
         "row": "TRANSITIONS"
       }
     ],
-    "next_shot_note": "S72 reserved for the CYL-4 real-blueprint rework (Agent B, 17 Dec)"
+    "next_shot_note": "S72 used for the CYL-4 real-plan rework (617:2, Agent B, 17 Dec)"
   },
   "rows": [
     {
@@ -697,7 +697,7 @@
           "id": "606:2",
           "name": "[B] S70_CYL-3C_AdvMfg_FourLines",
           "draft": true,
-          "note": "Polish pass draft (Agent B, 17 Dec). Not on the Board, Frame.io, Drive or the Sheet"
+          "note": "Polish pass draft (Agent B, 17 Dec). Not on the Board, Frame.io, Drive or the Sheet Recoloured to blueprint ground 17 Dec (Ian: expo screens never white)."
         }
       ],
       "board": {
@@ -756,7 +756,15 @@
           "name": "[B] S02_CYL-4_DesignEstimating_Blueprint_R4"
         }
       ],
-      "candidates": [],
+      "candidates": [
+        {
+          "page": "40:4",
+          "id": "617:2",
+          "name": "[B] S72_CYL-4_DesignEstimating_Blueprint_R5_RealPlan",
+          "draft": true,
+          "note": "Real-plan rework of S02 R4 at R4 zoom, blueprint ground (Agent B, 17 Dec). Not on the Board, Frame.io, Drive or the Sheet"
+        }
+      ],
       "board": {
         "section": "469:12459",
         "copies": [
