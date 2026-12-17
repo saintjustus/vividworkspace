@@ -139,6 +139,37 @@ Purpose: coordination you can see.
 
 ⚠ This is close to the HALO-1 Fleet Loop idea (trucks circling).
 
+**Round 2, depth directions (17 Dec, after Ian rejected B and C).** Ian wants more depth: 2.5D/3D camera movement, motion and effects. Built in Figma as faux 2.5D: scale for the camera push, parallax by layer depth, layer blur for focus, fog plates, drop shadows. All Lottie-safe, so the clip can go to a true 2.5D pass later without rebuilding the beats. Rough storyboards are on page NE27 Storyboards (draft): `[B] SB_CYL-5D_PushThroughTheJob` (628:2), `[B] SB_CYL-5E_DepthLanes` (628:148), `[B] SB_CYL-5F_PiecesComeTogether` (628:288). Photos are stand-ins. Every direction keeps the blueprint ground, the moving atmosphere, the Hulu header and chips, One Dot and the rings, with nothing key below the bottom-15% line.
+
+**D: Push through the job** (halves, faux dolly, 40 s)
+1. **0–5 s:** a perspective floor grid recedes to a vanishing point. The first stage (STAGED) waits deep in space, small, blurred and in fog. The header box sits top-left.
+2. **5–12 s:** the camera dollies in: the portal scales from 0.35 to 1, blur goes from 12 to 0 and the fog lifts. The photo splits into three planes that drift at three speeds: the plate, a cut-out subject (rembg) and a near dimension line. Rack focus lands on the 06:30 STAGED chip and the rings pulse.
+3. **12–30 s:** fly-through, one stage about every 6 s. The current plane scales past the camera (1 to 2.2), blurs and fades, and the next stage is already waiting behind it: 07:15 LOADED, 09:00 DELIVERED, 10:30 CRANE SET. The camera drift swaps sides each stage, with a 1° roll.
+4. **30–40 s:** 13:00 INSTALLED settles full-frame. All five stage chips line up in depth, far to near. The headline box swells forward out of depth (blur to 0). To loop, the scene recedes back into the fog.
+
+Strongest single camera move of the three: it reads as travelling through the job.
+
+**E: Depth lanes** (full wrap, seamless parallax, 40 s)
+1. Three lanes at three depths wrap the whole cylinder:
+   - FAR: yard and plant line art, 4 repeats, drifts 576 px per loop.
+   - MID: stage photo slots on a route line, 2 repeats, 1152 px per loop.
+   - NEAR: oversized blurred parts (truss chords, dimension arrows), 1 copy, 2303 px per loop.
+   Each lane moves exactly one repeat per loop, so the 40 s loop is seamless with no jump.
+2. **0–6 s:** the lanes ease in and find focus, far to near.
+3. **6–30 s:** about every 6 s, the slot nearest each half's centre pulls focus. It scales toward camera (1 to 1.2), its neighbours blur, a Hulu chip names the step (06:30 STAGED … 13:00 INSTALLED) and the rings pulse. Both halves do this at once.
+4. **30–36 s:** all five steps line up on the mid lane. The route line turns Safety Green and runs through them, joining the job into one line.
+5. **36–40 s:** the headline box (Hulu) rides the mid lane, once per half.
+
+Best fit for the wrapped cylinder, and the only one of the three with a seamless loop. Its camera is the calmest.
+
+**F: Pieces come together** (halves, exploded build in depth, 40 s)
+1. **0–5 s:** a jobsite plate floats mid-depth, with delivered pieces hovering around it at three depths. Far pieces are small, blurred and dim; near pieces are big and sharp, with soft shadows.
+2. **5–18 s:** deliveries land. Each piece flies in from depth on a curve; its blur resolves and its shadow tightens as it lands on the plate. Chips mark 06:30 STAGED, 07:15 LOADED and 09:00 DELIVERED. The camera sways in a slow faux orbit, with layers shifting by depth.
+3. **18–28 s:** the trusses drop in from above, overshoot and settle (10:30 CRANE SET). Windows and the door click into the walls (13:00 INSTALLED).
+4. **28–40 s:** the assembled house holds, and a styled slot behind it fades up with the real installed photo. The headline box lands. To loop, the pieces drift apart back into depth.
+
+Most literal "we bring it together" story. Uses the S70/S72 line-art language in iso, and real footage arrives only at the end.
+
 ## CYL-6 People & Expertise: "EXPERTISE BEYOND THE PRODUCT." (32 s)
 
 Now: R5 uses slanted cards and diagonal stripes (the client said no slashes, 12 Dec), with grey person placeholders.
