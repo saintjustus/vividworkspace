@@ -528,7 +528,7 @@
       "theme": "Sponsor Recognition",
       "concept": "In review",
       "sheet_status": "In progress",
-      "owner": "tracker chat (Agent B)",
+      "owner": "Agent B",
       "confirmed": [],
       "candidates": [
         {
@@ -555,7 +555,23 @@
           "525:2523"
         ]
       },
-      "clip": null,
+      "clip": {
+        "version": "v001",
+        "frameio_file_id": "8916a2e4-b86f-4199-b49e-bc11a56bbb81",
+        "bytes": 25240061,
+        "share_id": "8bf79ef3-5b40-43e4-a3ed-60eb5d90d820",
+        "link": "https://f.io/nkwgvkGc",
+        "file_name": "HALL-5 Sponsor Recognition v001.mp4",
+        "local": "MotionPipeline/renders/BFSNE27_Tracker/HALL-5 Sponsor Recognition/",
+        "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/HALL-5 Sponsor Recognition/",
+        "source": {
+          "kind": "figma",
+          "frame": "565:2",
+          "made": "2026-12-16",
+          "how": "Figma export_video 4032x1024 30 fps, 47.5 s (the S67 One Per Tier West v002 review export from BFSNE27HALL/_review/, made after the last logged S67 change)",
+          "pushed": "2026-12-17 on Ian's instruction ('add the sponsorship render to the content tracker right now')"
+        }
+      },
       "archived_clips": [],
       "parked": [
         "301:43",
