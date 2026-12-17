@@ -75,3 +75,11 @@ All on page NE27 Hallway Combined, column at x 31200 (A at y 0, B at y 1300, C a
 - Headline order: H1 first, C3 last (easy to swap).
 - C3 line 1 is in Brother 1816 **Regular**: the glyph kit has no Medium C and P.
 - Placeholder boxes inside C's detail panels are smaller (510×287) than the half-heroes in A and B.
+
+## Confirmed (16 Dec 2026, Ian)
+- **H1:** `[B] S54_H1C3_HouseFrame_A_DrawingSet` as built ("the all white"). Tracker clip H1 Evolving Capabilities v004 (f.io/WoNCNsim).
+- **C3:** the blueprint scene (S55) rebuilt for the expo cylinder as `[B] S08_C3_HouseFrame_BlueprintAssembly` (page NE27 Expo Cylinder, x 18609, 2303×864 built, 4606×1728 rendered, 24 s). Tracker clip C3 Advanced Manufacturing v003 (f.io/H6NHKvDV).
+  - Seamless wrap: vertical grid every 47 px (2303 = 49 × 47) and static; horizontal grid lines run past both edges; truss-row vanishing point on the centre line; hero Hulu border top and bottom only.
+  - C3 headline only (Ian's pick), drawn twice half a turn apart (x 110 and 1261.5, scale 0.78) so it reads from any side of the cylinder.
+  - Same flow as S55: framing assembles in depth, half-heroes (VID_01 from 3.2 s, IMG_01 from 4.4 s), push through the wall into the 7-truss row, VID_02, then the full-face hero.
+  - Preflight v2 READY (0 BLOCK, 4 WARN: animated layer blur).
