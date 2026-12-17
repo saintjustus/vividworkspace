@@ -9,8 +9,8 @@ Machine-readable list of every row, frame, clip and link: `clients/BFS/ne27_regi
 ## Row IDs (Ian, 17 Dec 2026)
 Rows are named **HALL-1 to HALL-5** (Hallway LED wall), **CYL-1 to CYL-7** (Expo cylinder) and **HALO-1, HALO-2** (flown Halo), and every visible name carries the theme too: `CYL-3 Advanced Manufacturing v003.mp4`. The old IDs H1–H5 and C1–C7 map one to one (H1 → HALL-1, C3 → CYL-3). Older docs, logs and the Review Board archive still use the old IDs; they weren't rewritten. Figma frame names keep their shot number and add the row: `[B] S08_CYL-3_HouseFrame_BlueprintAssembly`.
 
-## Next phase: concept to final (draft plan, 17 Dec)
-`NE27_FINALS_PLAN.md`: a Final Look spec measured from the Coast to Coast screen, then an agent-run polish loop (lint, auto-fix, render QA, self-review, one human batch per screen). Finals become copies on a new NE27 Finals page. Hallway first (content due about 24 Dec). No 3D on the Halo or sponsors; 3D on the others only after frames are final (Ian, 17 Dec). Waiting on Ian or Isaiah's OK.
+## Next phase: concept to final (on hold, 17 Dec)
+`NE27_FINALS_PLAN.md` is **on hold**: it misread Ian's ask. Ian wants the bare-bones, rough-looking clips brought up to the richness of our other finals, not one style copied everywhere. Agent B is collecting clarifying questions; the real plan comes after the client design review call. No 3D on the Halo or sponsors; 3D on the others only after frames are final.
 
 ## Rules for keeping it clean
 - **Nothing goes live without an instruction (Ian, 17 Dec):** "For changes in Figma don't push to Frame or Drive until you've been instructed to. This is to avoid changes being pushed to live client links." A Figma change stops at Figma, the Content Board and the repo. Don't upload a new clip to Frame.io, swap a share's file, change the Sheet's Video cell or copy to Drive until Ian or Isaiah says to push that change. "Fix it in Figma" is not that instruction. When a change is ready, say so and wait.

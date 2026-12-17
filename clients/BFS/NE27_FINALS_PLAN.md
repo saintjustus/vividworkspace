@@ -1,5 +1,7 @@
 # NE27 concept-to-final plan (draft, Agent B, 17 Dec 2026)
 
+> **ON HOLD, do not act on this (Ian, 17 Dec).** This draft read "final look" wrong: Ian doesn't want one effect timing, style and type copied across every clip. He means many clips look bare-bones, rough and simple next to our other finals, and the work is bridging that gap in richness and production value. Agent B is asking Ian clarifying questions first. A real plan comes after the client design review call on 17 Dec, so many things will change. Kept for reference only.
+
 **Plan only.** Nothing gets built or changed until Ian or Isaiah OKs it.
 
 Ian, 17 Dec: take the concepts to final looks with "a very iterative and hopefully automatic process to very much clean up + polish the clips to prepare them as close to final without much user input", to a polish level "similar to the Expo coast to coast screen" (CYL-2 v007).
