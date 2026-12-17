@@ -15,6 +15,18 @@ Rough storyboards of every B and C are on Figma page **NE27 Storyboards (draft)*
 - **CYL-5: neither.** Go for new directions with more depth: 2.5D/3D camera movement, motion and effects.
 - **CYL-6:** no pick yet.
 
+Ian's answers to the follow-up questions (17 Dec):
+- **CYL-1 C quadrants: self-contained, staggered.** Each quadrant has its own header, vertical list and footage box, with clear gaps at the quadrant edges where the totems stand. At any moment each quadrant's green bar sits on a different capability.
+- **Totem scope: only CYL-1 C for now.** The other cylinder clips keep their current layout rules.
+- **S68 pop-out, in Ian's words:** "The Subject and cutout start flush then the photo background shrinks inward, exposing the subjects mask edges. This shrinking should be ramped and smooth and unique to draw attention to it. Smooth but not so subtle you miss the movement"
+- **CYL-5: Figma, faux 2.5D.** Parallax layers, push-ins and depth blur. Send 2 or 3 rough beat sheets and storyboards first, for Ian's OK, before building.
+
+Built so far (drafts, preflight READY, nothing pushed):
+- CYL-1 A: `[B] S68_CYL-1_EnterpriseCap_NetworkCarousel_R5A_AddOn` (582:2) v4. Non-repeating 45° trace line; the pop-out now follows Ian's spec (window shrinks over 1.4 s on a strong ease-in-out, shadow fades in as the cutout separates).
+- HALL-4 B: `[B] S69_HALL-4B_National_StreamsToLocal` (603:2). Changed from the beat sheet above: the whole idea plays on West (three national slots and stats, streams merging into a local node, YOUR LOCAL TEAM slot, headline). South is an echo only: a short stream stub, a second local node, a slow photo carousel, chat bubbles and a flow line. Headline and its Hulu border stay left of the West door zone.
+- CYL-3 C: `[B] S70_CYL-3C_AdvMfg_FourLines` (606:2). All four sheets draw together from 1.2 s in the S54 drawing-set style (Roboto Condensed, navy linework, title blocks): Fink truss, wall panel with window R.O. and header, TJI joists with READY-FRAME® pre-cut boards, pre-hung door with casing and jamb section. Video slots and stat boxes land at 10–12 s; the end header (MORE PRECISION. LESS WORK ON SITE.) sits over dimmed sheets from 25.6 s.
+- CYL-1 C: `[B] S71_CYL-1C_EnterpriseCap_CapabilityIndex_Quadranted` (610:2). Four self-contained quadrants with 60 px gutters at the quadrant edges (approximate totem gaps; hidden guide layer). Each has a header, a footage box with crossfading stand-ins, a 6-row capability list and a green bar; bars start one row apart and step every 4.5 s. End boxes: OUR CAPABILITIES. YOUR COMPETITIVE ADVANTAGE.
+
 Every variation gets the locked checks:
 - **Atmosphere, never static:** glow, drifting brand squares, twinkling nodes, layered depth.
 - **Brand pieces used with purpose:** Hulu borders on the text and header boxes, animated smoothly and subtly (slow chase, gentle node pulse); the One Dot; rings.

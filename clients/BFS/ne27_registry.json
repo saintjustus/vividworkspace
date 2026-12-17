@@ -1,7 +1,7 @@
 {
   "_about": "NE27 content tracker registry: machine-readable source of truth (audit 3.2). Human view: NE27_STATUS.md. Update this file with every state change, then run scripts/ne27-audit.mjs.",
   "updated": "2026-12-17",
-  "updated_by": "B",
+  "updated_by": "Agent B",
   "id_map": {
     "H1": "HALL-1",
     "H2": "HALL-2",
@@ -137,7 +137,7 @@
       "W_GUIDE_DoorCutout",
       "S_GUIDE_DoorCutout"
     ],
-    "next_shot": "S69",
+    "next_shot": "S73",
     "live_frames": [
       {
         "page": "83:146",
@@ -301,7 +301,8 @@
         "name": "[B] S36_Trans_NetworkHop",
         "row": "TRANSITIONS"
       }
-    ]
+    ],
+    "next_shot_note": "S72 reserved for the CYL-4 real-blueprint rework (Agent B, 17 Dec)"
   },
   "rows": [
     {
@@ -488,6 +489,13 @@
           "page": "83:146",
           "id": "531:2",
           "name": "[B] S60_HALL-4F_National_RackFocusToLocal"
+        },
+        {
+          "page": "83:146",
+          "id": "603:2",
+          "name": "[B] S69_HALL-4B_National_StreamsToLocal",
+          "draft": true,
+          "note": "Polish pass draft (Agent B, 17 Dec). Not on the Board, Frame.io, Drive or the Sheet"
         }
       ],
       "board": {
@@ -571,6 +579,20 @@
           "page": "182:3",
           "id": "210:18",
           "name": "[B] S03_CYL-1_EnterpriseCap_NetworkCarousel_R2 (sine wave, possible Confirmed per Ian 17 Dec)"
+        },
+        {
+          "page": "40:4",
+          "id": "582:2",
+          "name": "[B] S68_CYL-1_EnterpriseCap_NetworkCarousel_R5A_AddOn",
+          "draft": true,
+          "note": "Polish pass draft (Agent B, 17 Dec). Not on the Board, Frame.io, Drive or the Sheet"
+        },
+        {
+          "page": "40:4",
+          "id": "610:2",
+          "name": "[B] S71_CYL-1C_EnterpriseCap_CapabilityIndex_Quadranted",
+          "draft": true,
+          "note": "Polish pass draft (Agent B, 17 Dec). Not on the Board, Frame.io, Drive or the Sheet"
         }
       ],
       "board": {
@@ -669,7 +691,15 @@
           "name": "[B] S08_CYL-3_HouseFrame_BlueprintAssembly"
         }
       ],
-      "candidates": [],
+      "candidates": [
+        {
+          "page": "40:4",
+          "id": "606:2",
+          "name": "[B] S70_CYL-3C_AdvMfg_FourLines",
+          "draft": true,
+          "note": "Polish pass draft (Agent B, 17 Dec). Not on the Board, Frame.io, Drive or the Sheet"
+        }
+      ],
       "board": {
         "section": "469:11545",
         "copies": [
