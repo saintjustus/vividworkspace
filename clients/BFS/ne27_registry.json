@@ -334,7 +334,16 @@
         "link": "https://f.io/WoNCNsim",
         "file_name": "HALL-1 Evolving Capabilities v004.mp4",
         "local": "MotionPipeline/renders/BFSNE27_Tracker/HALL-1 Evolving Capabilities/",
-        "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/HALL-1 Evolving Capabilities/"
+        "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/HALL-1 Evolving Capabilities/",
+        "source": {
+          "kind": "figma",
+          "frame": "503:2",
+          "made": "2026-12-17",
+          "how": "Figma export_video 4032x1024 30 fps",
+          "verified": "2026-12-17: Figma export_video compared with the live clip by eye (Agent B)",
+          "fp": "288f565b2209f8bd",
+          "fp_on": "2026-12-17"
+        }
       },
       "archived_clips": [
         {
@@ -383,7 +392,16 @@
         "note": "Renumbered from v001 on 17 Dec so versions only go up (v003 is archived). Local and Drive backups hold the 144,689,022-byte high-bitrate export of the same render; Frame.io holds a 15.8 MB encode.",
         "file_name": "HALL-2 Builder Audiences v004.mp4",
         "local": "MotionPipeline/renders/BFSNE27_Tracker/HALL-2 Builder Audiences/",
-        "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/HALL-2 Builder Audiences/"
+        "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/HALL-2 Builder Audiences/",
+        "source": {
+          "kind": "figma",
+          "frame": "475:2",
+          "made": "2026-12-17",
+          "how": "Figma export_video 4032x1024 30 fps (slowed to 39 s)",
+          "verified": "2026-12-17: Figma export_video compared with the live clip by eye (Agent B)",
+          "fp": "a18dd97b4b47f3a1",
+          "fp_on": "2026-12-17"
+        }
       },
       "archived_clips": [
         {
@@ -571,7 +589,16 @@
         "note": "Former Delivery & Installed Services clip; on-screen headline still to fix",
         "file_name": "CYL-1 Enterprise Capabilities v004.mp4",
         "local": "MotionPipeline/renders/BFSNE27_Tracker/CYL-1 Enterprise Capabilities/",
-        "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/CYL-1 Enterprise Capabilities/"
+        "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/CYL-1 Enterprise Capabilities/",
+        "source": {
+          "kind": "figma",
+          "frame": "248:32",
+          "made": "2026-12-11",
+          "how": "vivid exporter + Remotion (pipeline.mjs, IDEA S03 v004)",
+          "verified": "2026-12-17: Figma export_video compared with the live clip by eye (Agent B)",
+          "fp": "dd4a3e86198481a4",
+          "fp_on": "2026-12-17"
+        }
       },
       "archived_clips": [],
       "parked": [],
@@ -607,7 +634,19 @@
         "link": "https://f.io/SjG1qwQm",
         "file_name": "CYL-2 National Network v007.mp4",
         "local": "MotionPipeline/renders/BFSNE27_Tracker/CYL-2 National Network/",
-        "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/CYL-2 National Network/"
+        "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/CYL-2 National Network/",
+        "source": {
+          "kind": "remotion-2.5d",
+          "frame": "305:43",
+          "frame_name": "[A] S04_R6_MissionControl (parked 15 Dec, superseded by R3)",
+          "code": "render/25d/BFSNE27CYL_S04_MissionControl3D.js",
+          "commit": "5e4193a",
+          "made": "2026-12-14",
+          "how": "2.5D renderer (render/25d.jsx) from the scene dump of 305:43, 30 s",
+          "verified": "2026-12-17: clip is the 2.5D render of the R6 frame, not of the Confirmed R3 (330:49); flagged as drift",
+          "fp": "956c7b1a25ca57d4",
+          "fp_on": "2026-12-17"
+        }
       },
       "archived_clips": [],
       "parked": [
@@ -652,7 +691,16 @@
         ],
         "file_name": "CYL-3 Advanced Manufacturing v003.mp4",
         "local": "MotionPipeline/renders/BFSNE27_Tracker/CYL-3 Advanced Manufacturing/",
-        "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/CYL-3 Advanced Manufacturing/"
+        "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/CYL-3 Advanced Manufacturing/",
+        "source": {
+          "kind": "figma",
+          "frame": "524:7191",
+          "made": "2026-12-17",
+          "how": "Figma export_video 4606x1728 30 fps",
+          "verified": "2026-12-17: Figma export_video compared with the live clip by eye (Agent B)",
+          "fp": "5086859af2cab89c",
+          "fp_on": "2026-12-17"
+        }
       },
       "archived_clips": [
         {
@@ -693,7 +741,16 @@
         "link": "https://f.io/xxk69KTt",
         "file_name": "CYL-4 Design & Estimating v004.mp4",
         "local": "MotionPipeline/renders/BFSNE27_Tracker/CYL-4 Design & Estimating/",
-        "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/CYL-4 Design & Estimating/"
+        "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/CYL-4 Design & Estimating/",
+        "source": {
+          "kind": "figma",
+          "frame": "247:32",
+          "made": "2026-12-11",
+          "how": "vivid exporter + Remotion (pipeline.mjs, IDEA S02 v004)",
+          "verified": "2026-12-17: Figma export_video compared with the live clip by eye (Agent B)",
+          "fp": "affe01207691358e",
+          "fp_on": "2026-12-17"
+        }
       },
       "archived_clips": [],
       "parked": [],
@@ -769,7 +826,16 @@
         "note": "Intro slash transition removed 17 Dec; outro slash transition still in",
         "file_name": "CYL-6 People & Expertise v005.mp4",
         "local": "MotionPipeline/renders/BFSNE27_Tracker/CYL-6 People & Expertise/",
-        "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/CYL-6 People & Expertise/"
+        "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/CYL-6 People & Expertise/",
+        "source": {
+          "kind": "figma",
+          "frame": "550:21",
+          "made": "2026-12-17",
+          "how": "Figma export_video 4606x1728 30 fps (R5, intro removed)",
+          "verified": "2026-12-17: made from the current frame (Agent B)",
+          "fp": "145eb3998de17f07",
+          "fp_on": "2026-12-17"
+        }
       },
       "archived_clips": [
         {
@@ -812,7 +878,16 @@
         "link": "https://f.io/kyerGqee",
         "file_name": "CYL-7 Digital Solutions v004.mp4",
         "local": "MotionPipeline/renders/BFSNE27_Tracker/CYL-7 Digital Solutions/",
-        "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/CYL-7 Digital Solutions/"
+        "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/CYL-7 Digital Solutions/",
+        "source": {
+          "kind": "figma",
+          "frame": "252:2396",
+          "made": "2026-12-11",
+          "how": "vivid exporter + Remotion (pipeline.mjs, IDEA S05 v004)",
+          "verified": "2026-12-17: Figma export_video compared with the live clip by eye (Agent B)",
+          "fp": "f99691897fc0413b",
+          "fp_on": "2026-12-17"
+        }
       },
       "archived_clips": [],
       "parked": [],
@@ -875,7 +950,16 @@
         "link": "https://f.io/O06QLzHN",
         "file_name": "HALO-2 Stat Conveyor v001.mp4",
         "local": "MotionPipeline/renders/BFSNE27_Tracker/HALO-2 Stat Conveyor/",
-        "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/HALO-2 Stat Conveyor/"
+        "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/HALO-2 Stat Conveyor/",
+        "source": {
+          "kind": "figma",
+          "frame": "259:314",
+          "made": "2026-12-11",
+          "how": "vivid exporter + Remotion (pipeline.mjs, RING S04 v001)",
+          "verified": "2026-12-17: Figma export_video compared with the live clip by eye (Agent B)",
+          "fp": "c4693ee83ba29c46",
+          "fp_on": "2026-12-17"
+        }
       },
       "archived_clips": [],
       "parked": [
@@ -887,5 +971,6 @@
       "display": "Stat Conveyor"
     }
   ],
-  "_naming": "Visible names are '<id> <display>' (display = Sheet theme without the 'Halo: ' prefix), e.g. 'HALO-2 Stat Conveyor v001.mp4'."
+  "_naming": "Visible names are '<id> <display>' (display = Sheet theme without the 'Halo: ' prefix), e.g. 'HALO-2 Stat Conveyor v001.mp4'.",
+  "_drift": "clip.source = the frame (and, for Remotion clips, the code file and commit) each live clip was made from, plus its Figma fingerprint (fp) when it was made or last confirmed to match. scripts/ne27-audit.mjs check --figma reports DRIFT when Figma has moved on. Never push a fix for drift; list it for Ian and Isaiah (Ian, 17 Dec 2026)."
 }

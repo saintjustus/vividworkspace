@@ -17,6 +17,20 @@
 //       isn't moving (mean change between samples <= --still): text or a logo parked over a door.
 //       Content passing through is fine. --sheet writes a contact sheet of both crops (2 per second)
 //       for a human look. Works on 4032x1024 Figma exports and on 3x masters.
+//   node scripts/ne27-audit.mjs baseline <ROW|all> --figma f.json
+//       Records the current Figma fingerprint of each clip's source frame in the registry
+//       (clip.source.fp). Run it only right after a clip is made from the current Figma frame, or
+//       after a human has checked that the live clip matches Figma.
+//
+// DRIFT (Ian, 17 Dec 2026): a live clip on Frame.io / the tracker that Figma has moved on from.
+// Never push a fix for it; list it for Ian and Isaiah, who decide whether it goes live. `check`
+// reports DRIFT when the clip was made from a different frame than the Confirmed one, when the
+// source frame's fingerprint differs from the one recorded with the clip, when a Remotion source
+// file changed after the clip's commit, or when a Confirmed row has no clip. The fingerprint
+// covers every layer's geometry, paints, text and keyframes, but ignores frame position, layer
+// names and hidden GUIDES layers. How long each frame has been unchanged is kept per machine in
+// .ctx/ne27_figma_seen.json (git-ignored), so "unchanged since" means since this machine's
+// audit first saw that version.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -124,6 +138,72 @@ function checkFigma(file) {
   add('INFO', 'figma', `${(j.hallway || []).length} hallway frames checked for door guides and resting text`);
 }
 
+// ---------------------------------------------------------------- drift: Figma newer than the live clip
+const SEEN_PATH = path.join(ROOT, '.ctx', 'ne27_figma_seen.json');
+const today = () => new Date().toISOString().slice(0, 10);
+const daysSince = (d) => Math.floor((Date.parse(today()) - Date.parse(d)) / 864e5);
+
+function checkDrift(j) {
+  let seen = {};
+  try { seen = readJson(SEEN_PATH); } catch { /* first run on this machine */ }
+  const fps = (j && j.fp) || {};
+  // Remember when each frame's current fingerprint was first seen, so drift can say how settled it is.
+  for (const [id, f] of Object.entries(fps)) {
+    if (!seen[id] || seen[id].fp !== f.fp) seen[id] = { fp: f.fp, since: today(), first: !seen[id] };
+  }
+  const age = (id) => {
+    const s = seen[id];
+    if (!s) return '';
+    if (s.first) return `no change seen since ${s.since} (first audit of this version, so it may be older)`;
+    const d = daysSince(s.since);
+    return d < 1 ? `changed today (${s.since}): may still be in progress` : `unchanged for ${d} day${d === 1 ? '' : 's'} (since ${s.since})`;
+  };
+  for (const r of reg.rows) {
+    const conf = r.confirmed || [];
+    if (!r.clip) {
+      if (r.concept === 'Confirmed' && conf.length) add('DRIFT', r.id, `Confirmed in Figma (${conf.map((f) => f.name).join(', ')}) but there's no clip on the tracker`);
+      continue;
+    }
+    const s = r.clip.source;
+    if (!s) { add('WARN', 'drift', `${r.id}: clip ${r.clip.version} has no source in the registry, so drift can't be checked`); continue; }
+    if (conf.length && !conf.some((f) => f.id === s.frame)) {
+      const c = conf.map((f) => `${f.name} (${f.id})${fps[f.id] ? '; ' + age(f.id) : ''}`).join(', ');
+      add('DRIFT', r.id, `live clip ${r.clip.version} was made from ${s.frame_name || s.frame} (${s.frame}), but the Confirmed design is ${c}`);
+    }
+    if (s.code && s.commit) {
+      const g = spawnSync('git', ['log', '--oneline', `${s.commit}..HEAD`, '--', s.code], { cwd: ROOT, encoding: 'utf8' });
+      const n = (g.stdout || '').trim().split('\n').filter(Boolean).length;
+      if (n) add('DRIFT', r.id, `${s.code} has ${n} commit(s) since clip ${r.clip.version} (made at ${s.commit})`);
+    }
+    if (!j) continue;
+    const cur = fps[s.frame];
+    if (!cur) { add('WARN', 'drift', `${r.id}: source frame ${s.frame} not in the Figma result (regenerate figma-code)`); continue; }
+    if (!s.fp) add('WARN', 'drift', `${r.id}: no fingerprint recorded for clip ${r.clip.version} (run baseline once a human confirms it matches Figma)`);
+    else if (cur.fp !== s.fp) add('DRIFT', r.id, `Figma ${cur.name} (${s.frame}) has changed since live clip ${r.clip.version} was made${s.made ? ' (' + s.made + ')' : ''}; ${age(s.frame)}`);
+  }
+  if (j) {
+    fs.mkdirSync(path.dirname(SEEN_PATH), { recursive: true });
+    fs.writeFileSync(SEEN_PATH, JSON.stringify(seen, null, 2) + '\n');
+    add('INFO', 'drift', `${Object.keys(fps).length} frames fingerprinted`);
+  } else add('INFO', 'drift', 'Figma fingerprints not checked (pass --figma)');
+}
+
+function baseline(which, file) {
+  const j = readJson(file);
+  const rows = reg.rows.filter((r) => r.clip && r.clip.source && (which === 'all' || r.id === which));
+  if (!rows.length) { console.log(`no clip row matches "${which}"`); process.exit(2); }
+  for (const r of rows) {
+    const cur = j.fp && j.fp[r.clip.source.frame];
+    if (!cur) { console.log(`${r.id}: frame ${r.clip.source.frame} not in ${file}; skipped`); continue; }
+    const was = r.clip.source.fp;
+    r.clip.source.fp = cur.fp;
+    r.clip.source.fp_on = today();
+    console.log(`${r.id}: ${r.clip.source.frame} fingerprint ${was || '(none)'} -> ${cur.fp}`);
+  }
+  reg.updated = today();
+  fs.writeFileSync(REG_PATH, JSON.stringify(reg, null, 2) + '\n');
+}
+
 function figmaCode() {
   const lite = {
     pages: reg.figma.pages,
@@ -137,6 +217,7 @@ function figmaCode() {
       parked: r.parked,
       board: r.board,
     })),
+    fpFrames: [...new Set(reg.rows.flatMap((r) => [...(r.confirmed || []).map((f) => f.id), ...(r.clip && r.clip.source ? [r.clip.source.frame] : [])]))],
   };
   return `// NE27 audit, read-only. Generated by scripts/ne27-audit.mjs figma-code on ${new Date().toISOString().slice(0, 10)}.
 const R = ${JSON.stringify(lite)};
@@ -204,6 +285,32 @@ for (const t of board.findAll((x) => x.type === 'TEXT' && x.name === 'Notes_Text
   const s = t.characters.trim();
   if (s && !/^Type review notes/i.test(s)) { const sec = sectionOf(t); out.notes.push({ id: t.id, where: sec ? sec.name : t.parent.name, text: s }); }
 }
+// Drift fingerprints: geometry, paints, text and keyframes of every layer; ignores frame position,
+// layer names and hidden GUIDES layers (they never export).
+const FP_SKIP = (n) => /^GUIDES/.test(n.name) || /(^|_)GUIDE_/.test(n.name);
+const r2 = (v) => (typeof v === 'number' ? Math.round(v * 100) / 100 : v);
+const js = (o) => { try { return JSON.stringify(o, (k, v) => (k === 'boundVariables' || k === 'id' ? undefined : r2(v))); } catch (e) { return '?'; } };
+const PROPS = ['width', 'height', 'rotation', 'visible', 'opacity', 'blendMode', 'fills', 'strokes', 'strokeWeight', 'effects', 'cornerRadius', 'clipsContent', 'isMask', 'characters', 'fontSize', 'fontName', 'letterSpacing', 'lineHeight', 'textAlignHorizontal', 'vectorPaths'];
+const sigOf = (n, top) => {
+  const p = [n.type];
+  if (!top) p.push(r2(n.x), r2(n.y));
+  for (const k of PROPS) { if (!(k in n)) continue; let v; try { v = n[k]; } catch (e) { continue; } if (typeof v === 'symbol') v = 'mixed'; p.push(k + '=' + js(v)); }
+  try { const t = n.manualKeyframeTracks; if (t && Object.keys(t).length) p.push('kf=' + js(t)); } catch (e) {}
+  try { const a = n.animationStyles; if (a && a.length) p.push('as=' + js(a)); } catch (e) {}
+  return p.join('|');
+};
+const fnv = (s, h) => { for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return ('0000000' + h.toString(16)).slice(-8); };
+out.fp = {};
+for (const id of R.fpFrames) {
+  const f = await figma.getNodeByIdAsync(id);
+  if (!f) continue;
+  const parts = [sigOf(f, true)]; let nodes = 0;
+  try { parts.push('tl=' + js(f.timelines.map((t) => t.duration))); } catch (e) {}
+  const walk = (n) => { for (const c of n.children || []) { if (FP_SKIP(c)) continue; parts.push(sigOf(c, false)); nodes++; walk(c); } };
+  walk(f);
+  const s = parts.join('\\n');
+  out.fp[id] = { name: f.name, nodes, fp: fnv(s, 0x811c9dc5) + fnv(s, 0x01234567) };
+}
 return out;
 `;
 }
@@ -268,15 +375,20 @@ if (cmd === 'figma-code') {
   if (opt('frameio')) checkFrameio(opt('frameio')); else add('INFO', 'frameio', 'not checked (pass --frameio)');
   if (opt('sheet')) checkSheet(opt('sheet')); else add('INFO', 'sheet', 'not checked (pass --sheet)');
   if (opt('figma')) checkFigma(opt('figma')); else add('INFO', 'figma', 'not checked (pass --figma)');
-  const order = { FAIL: 0, WARN: 1, INFO: 2 };
+  checkDrift(opt('figma') ? readJson(opt('figma')) : null);
+  const order = { FAIL: 0, DRIFT: 1, WARN: 2, INFO: 3 };
   results.sort((a, b) => order[a.level] - order[b.level]);
-  for (const r of results) console.log(`${r.level.padEnd(4)} [${r.area}] ${r.msg}`);
-  const fails = results.filter((r) => r.level === 'FAIL').length, warns = results.filter((r) => r.level === 'WARN').length;
-  console.log(`\nNE27 audit (registry ${reg.updated}): ${fails} FAIL, ${warns} WARN`);
-  process.exit(fails ? 1 : 0);
+  for (const r of results) console.log(`${r.level.padEnd(5)} [${r.area}] ${r.msg}`);
+  const count = (l) => results.filter((r) => r.level === l).length;
+  console.log(`\nNE27 audit (registry ${reg.updated}): ${count('FAIL')} FAIL, ${count('DRIFT')} DRIFT, ${count('WARN')} WARN`);
+  if (count('DRIFT')) console.log("DRIFT: Figma has moved on from a live clip. Don't push anything. List each one for Ian and Isaiah; they decide what goes live (NE27_STATUS.md rules).");
+  process.exit(count('FAIL') ? 1 : 0);
+} else if (cmd === 'baseline') {
+  if (!args[0] || !opt('figma')) { console.log('usage: node scripts/ne27-audit.mjs baseline <ROW|all> --figma f.json'); process.exit(2); }
+  baseline(args[0], opt('figma'));
 } else if (cmd === 'doors') {
   doors(args.find((a) => !a.startsWith('--') && !['fps', 'hold', 'detail', 'still', 'sheet'].includes(a) && fs.existsSync(a)));
 } else {
-  console.log('usage: node scripts/ne27-audit.mjs figma-code | check [--figma f] [--frameio f] [--sheet f] | doors <video> [--sheet out.png]');
+  console.log('usage: node scripts/ne27-audit.mjs figma-code | check [--figma f] [--frameio f] [--sheet f] | baseline <ROW|all> --figma f | doors <video> [--sheet out.png]');
   process.exit(2);
 }

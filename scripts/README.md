@@ -109,3 +109,6 @@ before saying "done". Plan and rules: `clients/BFS/NE27_ORG_AUDIT.md` §3.
    `node scripts/ne27-audit.mjs doors <clip.mp4> --sheet <scratch>/doors.png`. It flags any run of ≥ 1 s where a
    door zone holds detailed, still content, and writes a contact sheet plus one outlined frame per hold. A person
    then looks: text or a logo held over a door fails; a full-bleed background photo is fine.
+
+**Drift (Figma newer than a live clip).** `check --figma` also prints DRIFT lines: the clip was made from a different frame than the Confirmed one, the source frame changed since the clip (fingerprint), a Remotion source file has commits since the clip, or a Confirmed row has no clip. Don't push anything for a DRIFT line: list it for Ian and Isaiah. After a new clip goes live on their instruction, record its source in the registry and run `node scripts/ne27-audit.mjs baseline <ROW> --figma <result.json>`. How long each frame has been unchanged is kept per machine in `.ctx/ne27_figma_seen.json`.
+
