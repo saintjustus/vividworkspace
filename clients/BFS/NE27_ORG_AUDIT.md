@@ -6,7 +6,7 @@ Agent B audited every place NE27 content lives, at Ian's request. Ian's concern 
 3. a proposed system so people, agents and the client all see the same picture;
 4. the fixes, grouped by whether they need Ian's OK.
 
-Nothing was changed during the audit. Every check was read-only.
+Nothing was changed during the audit. Every check was read-only. Frames keep moving after the audit: on 17 Dec, for example, H3 got a new direction (rebuild C2's layout for the hallway), which retires S57. The registry in 3.2 is what keeps this list current.
 
 ---
 
@@ -101,9 +101,7 @@ Only the prose in `NE27_STATUS.md` connects these four keys. This is the main so
 9. **The Content Board's To review bands are stale.**
    - H1 still lists S40, S41 and S51, and H2 lists S43 and S44, even though both themes are confirmed.
    - H5 shows three of the four R9 frames; S64 is missing.
-10. **Review notes have no "done" marker.**
-    - C1 ("Bring the previous sine wave versions in here") and C6 ("Remove the transition…") have no log entry showing anyone acted on them.
-    - The H2 and H3 notes were acted on, but they look exactly the same as open ones.
+10. ~~**Review notes have no "done" marker.**~~ **Fixed 17 Dec by Ian's new rule:** notes are copied word for word into `NE27_BOARD_NOTES.md` with a status (Done / Open / Waiting), logged, and the box is cleared. C1 (sine wave) and C6 (no built-in transitions; straight vertical splits) are recorded there as **Open**; C2 is **Waiting** on BFS.
 11. **Three numbering systems with no lookup table.**
     - Shot numbers restart on every page: hallway S01–S64, cylinder S01–S08, ideation S01–S05, Halo S01–S06.
     - Round numbers (R#) are separate again, and so are clip versions (v###, per row).
@@ -166,8 +164,8 @@ Two parts:
 
 Every hallway frame carries the same Forum-spec guides (`W_GUIDE_DoorCutout` 1178–1582, `S_GUIDE_DoorCutout` 3154–3555, y 768–1024).
 
-### 3.5 Review notes with a "done" marker
-When an agent acts on a note, it adds a line under it: `✔ 16 Dec – done in S57 (log 2026…)`. A note with no ✔ is still open. Agents act only on open notes.
+### 3.5 Review notes (in place since 17 Dec)
+Follow `NE27_BOARD_NOTES.md`: read every Board notes box, copy each note there word for word with its date, theme and status, log it, push, then clear the box. Agents work from the Open rows in that file, not from the board.
 
 ### 3.6 Backup
 - Every tracker clip exists in three places: Frame.io, Drive (`BFSNE27_Tracker/<row>/` with `_archive/`) and local `renders/BFSNE27_Tracker/<row>/`.
@@ -195,7 +193,7 @@ When an agent acts on a note, it adds a line under it: `✔ 16 Dec – done in S
 6. Park the about 14 non-candidate hallway frames, the unused Halo S01/S02/S03/S05 and cylinder S01 map R2. Split Parked into **Parked** and **Scrap** subsections. Transitions: Ian says whether the page is in use; slash transitions S18–S20 go to Scrap if not.
 7. Content Board: clear the stale To review copies (H1: S40, S41, S51; H2: S43, S44) and add S64 to H5.
 8. Door guides: put the Forum-spec guides on every non-parked hallway frame, the transitions included (S39–S53, S57; add them to S38 and S58–S60).
-9. Mark the acted-on review notes with ✔. Flag C1 (sine wave) and C6 (transitions) as open.
+9. ~~Review notes~~ (done by the 17 Dec notes rule; C1 and C6 are Open in `NE27_BOARD_NOTES.md`).
 10. Add "Historical" banners to ROUND6_PLAN, THEMES_R7/R8, IDEATION and UNCHECKED_THEMES_TASK. Fix the PROJECT.md BFSNE27HALL row and the status board page table: add Transitions, Static/Animated Assets and S57–S64.
 
 ### Batch 3: the new system
