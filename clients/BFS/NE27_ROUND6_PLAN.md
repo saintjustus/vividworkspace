@@ -1,5 +1,7 @@
 # BFS NE27: Round 6 plan (developed executions, from client feedback of 12 Dec 2026)
 
+> **Historical record (17 Dec 2026).** This file describes an earlier round and is kept for reference only. Current state lives in `NE27_STATUS.md` (status board), `NE27_ORG_AUDIT.md` (where everything is) and `NE27_BOARD_NOTES.md` (open review notes). Since 17 Dec, rows are named HALL-1…5, CYL-1…7 and HALO-1/2, not H#/C#.
+
 Round 6 = the first **developed content** round. The client says we've explored enough colourways and transitions: next week's deliverables should be as close to final creative as possible, with later rounds only fine-tuning. Rounds 1–5 were B's ideation rounds on the Review Board (8–9 Dec); the 11 Dec client folder held their renders.
 
 **Ownership this round (Isaiah, 12 Dec):** both agents own everything. Agent A builds Round 6 across all three displays, beside B's frames, and credits what B built (table below). New frames carry `[A]` and `R6` in their names; nothing of B's is edited or deleted. Logged as a `decision`.

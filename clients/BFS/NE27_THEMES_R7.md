@@ -1,5 +1,7 @@
 # NE27 Round 7: content-theme examples (started 15 Dec 2026, Agent B for Ian)
 
+> **Historical record (17 Dec 2026).** This file describes an earlier round and is kept for reference only. Current state lives in `NE27_STATUS.md` (status board), `NE27_ORG_AUDIT.md` (where everything is) and `NE27_BOARD_NOTES.md` (open review notes). Since 17 Dec, rows are named HALL-1…5, CYL-1…7 and HALO-1/2, not H#/C#.
+
 ## Ian's instruction (15 Dec 2026, verbatim)
 > Make note and relabel the content made for 'Delivery and Installed services' content theme is now meant for the 'Enterprise Capabilities' theme (which should be focused on all the services that BFS offers as a whole, including the ones made in that content piece [originally for Delivery and Installed services})
 >

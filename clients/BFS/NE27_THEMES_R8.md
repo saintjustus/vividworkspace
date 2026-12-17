@@ -1,5 +1,7 @@
 # NE27 Round 8: H1–H3 revisions (from the Content Board review notes, 16 Dec 2026)
 
+> **Historical record (17 Dec 2026).** This file describes an earlier round and is kept for reference only. Current state lives in `NE27_STATUS.md` (status board), `NE27_ORG_AUDIT.md` (where everything is) and `NE27_BOARD_NOTES.md` (open review notes). Since 17 Dec, rows are named HALL-1…5, CYL-1…7 and HALO-1/2, not H#/C#.
+
 Source: Figma page **★ Content Board (by screen area)**, the Review notes box in each theme block. Ian typed these on 16 Dec 2026 and asked Agent B to start the Figma changes for H1, H2 and H3 ("I'm working on typing up the others now").
 
 ## Standing rule (Ian, 16 Dec, all caps in chat)

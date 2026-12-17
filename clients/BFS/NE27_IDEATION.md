@@ -1,5 +1,7 @@
 # BFS NE27: theme ideation (plan task E, text only)
 
+> **Historical record (17 Dec 2026).** This file describes an earlier round and is kept for reference only. Current state lives in `NE27_STATUS.md` (status board), `NE27_ORG_AUDIT.md` (where everything is) and `NE27_BOARD_NOTES.md` (open review notes). Since 17 Dec, rows are named HALL-1…5, CYL-1…7 and HALO-1/2, not H#/C#.
+
 Layout and animation ideas for each theme, written for the assets we expect: Pedro's footage (Q3), Carney's photos (Q4), validated stats (Q5), sponsor logos (Q6) and app captures (Q8). Each idea reuses a building block that's already built and previewed (plan §4b). The block names below are Figma frames:
 - Kit page: Kit S01–S09.
 - Hallway page: Hall S01–S21.

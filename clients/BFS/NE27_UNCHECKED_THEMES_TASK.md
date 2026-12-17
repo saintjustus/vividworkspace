@@ -1,5 +1,7 @@
 # Task brief: build the five NE27 themes that aren't approved yet
 
+> **Historical record (17 Dec 2026).** This file describes an earlier round and is kept for reference only. Current state lives in `NE27_STATUS.md` (status board), `NE27_ORG_AUDIT.md` (where everything is) and `NE27_BOARD_NOTES.md` (open review notes). Since 17 Dec, rows are named HALL-1…5, CYL-1…7 and HALO-1/2, not H#/C#.
+
 Written 14 Dec 2026 by Agent B for a new Agent B chat on Ian's PC. Isaiah's agent can read it too.
 
 ## How to start this chat with full capabilities

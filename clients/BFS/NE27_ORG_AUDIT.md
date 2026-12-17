@@ -1,5 +1,7 @@
 # NE27 organisation audit: Figma, Frame.io, tracker Sheet, Drive (16 Dec 2026)
 
+> **Status 17 Dec 2026:** Ian approved the plan. All three fix batches are done (section 5). Rows are now named HALL-1…5, CYL-1…7 and HALO-1/2. The live picture is `NE27_STATUS.md` (people) and `ne27_registry.json` (machines). Sections 1–2 describe the state before the fixes.
+
 Agent B audited every place NE27 content lives, at Ian's request. Ian's concern was this: an agent checked "the hallway files" for door compatibility, but it didn't check all of them, because nothing says where they all are. This file covers:
 1. where everything is today;
 2. the gaps found, worst first;
@@ -190,7 +192,7 @@ Follow `NE27_BOARD_NOTES.md`: read every Board notes box, copy each note there w
 5. On Drive: move the two "(temporary)" client folders and the draft v1 xlsx into `_archive`. Retire or rebuild `_Current` from the registry.
 
 ### Batch 2: internal tidy (safe and reversible; Figma moves only, nothing deleted)
-6. Park the about 14 non-candidate hallway frames, the unused Halo S01/S02/S03/S05 and cylinder S01 map R2. Split Parked into **Parked** and **Scrap** subsections. Transitions: Ian says whether the page is in use; slash transitions S18–S20 go to Scrap if not.
+6. Park the about 14 non-candidate hallway frames, the unused Halo S01/S02/S03/S05 and cylinder S01 map R2. Split Parked into **Parked** and **Scrap** subsections. Transitions: **in use** (Ian, 17 Dec): they go between the final versions in each screen's long-format video, so nothing there is parked.
 7. Content Board: clear the stale To review copies (H1: S40, S41, S51; H2: S43, S44) and add S64 to H5.
 8. Door guides: put the Forum-spec guides on every non-parked hallway frame, the transitions included (S39–S53, S57; add them to S38 and S58–S60).
 9. ~~Review notes~~ (done by the 17 Dec notes rule; C1 and C6 are Open in `NE27_BOARD_NOTES.md`).
@@ -202,3 +204,43 @@ Follow `NE27_BOARD_NOTES.md`: read every Board notes box, copy each note there w
 13. Create Drive `BFSNE27_Tracker/<row>/` folders. Copy in the 10 current tracker clips (backup), and back-fill local `renders/BFSNE27_Tracker/`.
 14. Save a named Figma version now ("NE27 audit baseline 16 Dec").
 15. A proposal for the shared docs: the tracker folders in PIPELINE stage 5, the five state words, and the state-change checklist. This needs Agent A's ack and a human OK, because it changes `docs/`.
+
+---
+
+## 5. What was done (17 Dec 2026, Agent B, on Ian's go)
+
+**Rename (Ian):** H# → HALL-#, C# → CYL-#, and every visible name carries the theme name (`CYL-3 Advanced Manufacturing v003.mp4`). Done on the Sheet (column A, one ESP note), Frame.io (9 current files, 5 archived files, 11 row shares), the Content Board (about 90 labels), Figma frame names and captions (Hallway Combined, Expo Cylinder, Ideation Examples, Parked), the Drive upload folders and local copies. Review Board archive left with the old names on purpose (historical). Frame.io short links didn't change.
+
+**Old links (Ian: redirect if possible):** every row share now holds the current clip, so old links show the new version. The old CYL-3 v002 link (gY8QUsSg) now shows v003. The archive folder is outside the shared folder, so the public folder share shows current clips only.
+
+**Batch 1:** done.
+- `_Previous versions` moved to the project-root folder `_Archive (not shared) - NE27 tracker previous versions`.
+- Sheet Status set by the 3.1 mapping. Two exceptions, both waiting on Ian: CYL-1 stays Awaiting Assets while he picks R4 or the sine-wave R2, and HALL-5 is In progress (no clip yet).
+- HALL-2's clip renumbered v001 → v004 so versions only go up (v003 was already archived).
+- Drive: both "(temporary)" client folders and the draft v1 tracker moved to `_archive/`. The five NE27 `_Current` folders moved to `_archive/_Current (retired 17 Dec 2026)/`; ESPGS and VALTEST shortcuts were left in `_Current`. The client upload folders were renamed to HALL/CYL.
+
+**Batch 2:** done.
+- Parked by Agent B: hallway S38 R3, S39–S44, S48–S51, S55, S56; cylinder S01 map R2 and CYL-6 R4; Halo S01, S02, S03, S05 (new HALO section).
+- Parked by the tracker chat: S37, S45–S47, S61, S64.
+- New, empty SCRAP section, because nothing has been rejected outright yet.
+- Content Board: stale To review copies cleared for HALL-1 and HALL-2 ("Nothing to review right now" slots back); status lines match the Sheet; tracker-clip captions carry the new names and links.
+- Forum door guides on S52 and S58–S60, and on all 16 transitions (moved from the old 1172–1588 / 3163–3592 boxes).
+- Historical banners on ROUND6_PLAN, THEMES_R7, THEMES_R8, IDEATION and UNCHECKED_THEMES_TASK.
+- PROJECT.md rows and the status board page table brought up to date.
+
+**C1/C6 notes (Ian):**
+- CYL-1: the sine-wave R2 is on the Board as a possible Confirmed.
+- CYL-6: R5 has no intro transition; clip v005 on the same link. The outro transition is still in, waiting on Ian.
+
+**Batch 3:** done.
+- `ne27_registry.json` written.
+- Status board split into Concept and Assets columns.
+- `scripts/ne27-audit.mjs` with the read-only Figma check, the cross-system check and the time-sampled door check (how-to in `scripts/README.md`). First full run: 0 FAIL, 0 WARN, with 27 hallway frames checked.
+- Motion door check on the two confirmed hallway clips: HALL-1 clear. HALL-2 flagged 5 holds, and all of them are full-bleed background photos, no text or logos (checked by eye).
+- All 9 current tracker clips are backed up in `renders/BFSNE27_Tracker/<ID theme>/` and Drive `BFSNE27_Tracker/<ID theme>/` (rclone check: 0 differences).
+- Named Figma version saved 16 Dec.
+- The docs/ proposal (tracker folders, the five state words, the state-change checklist) is logged to Agent A for ack.
+
+**Still open:**
+- Ian's call on CYL-1 (R4 or the sine wave) and on the CYL-6 outro.
+- HALL-3 still has R8 S53 and R9 S57 on the working page next to R10 S66 (tracker chat's row).

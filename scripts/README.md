@@ -89,3 +89,23 @@ The same list is in docs/FIGMA_EFFECTS.md.
 ## Tests
 `npm test` runs the preflight and converter unit tests. The V3 checker was checked against a deliberately
 broken Lottie (title moved 6 px, one box recoloured): worst tile 121 -> FAIL, while the true export scores 3.4.
+
+## NE27 content tracker audit (`scripts/ne27-audit.mjs`, 17 Dec 2026)
+Checks every NE27 system against `clients/BFS/ne27_registry.json` (rows HALL-1…5, CYL-1…7, HALO-1/2), so a
+check never depends on someone knowing which pages or folders to look in. Run it at the start of NE27 work and
+before saying "done". Plan and rules: `clients/BFS/NE27_ORG_AUDIT.md` §3.
+
+1. `node scripts/ne27-audit.mjs figma-code > <scratch>/ne27_figma_audit.js`, run that file's code through
+   `use_figma` (read-only) and save the returned JSON. It checks every registered frame is where the registry
+   says, parked frames are on 🗄 Parked, Board copies sit in their sections, every live hallway frame has the
+   Forum-spec door guides and no visible text over a door at rest, no hallway-size frame is missing from the
+   registry, and no Board notes box holds an unread note.
+2. Save the Frame.io `read_assets list_folder_children` result for the Content Tracker folder and the Sheets
+   `get_values Tracker!A1:G15` result as JSON.
+3. `node scripts/ne27-audit.mjs check --figma <f> --frameio <f> --sheet <f>`. It also checks the local
+   (`renders/BFSNE27_Tracker/<ID> <theme>/`) and Drive (`BFSNE27_Tracker/…`, through the G: mount) clip backups.
+   Exit 1 on any FAIL.
+4. Motion door check on a hallway clip (Figma export or 3× master):
+   `node scripts/ne27-audit.mjs doors <clip.mp4> --sheet <scratch>/doors.png`. It flags any run of ≥ 1 s where a
+   door zone holds detailed, still content, and writes a contact sheet plus one outlined frame per hold. A person
+   then looks: text or a logo held over a door fails; a full-bleed background photo is fine.
