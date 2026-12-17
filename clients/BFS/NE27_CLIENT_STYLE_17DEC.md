@@ -192,5 +192,22 @@ They should be checked against section 1 as well, mainly the box outline offset,
 2. Map: is the zoom control (115 %) meant to appear on screen? Are the map's figures (~550, 43, 29K+, 140K+, 10M+) client-approved?
 3. Hallway: follow the foyer wall (Limestone ground) or the correction (Dark Navy)?
 
-## 4. New client notes (to be added after the call)
+## 4. Client notes after the 17 Dec call, cross-referenced (DRAFT: pending Ian's answers; not in memory yet)
+| # | Client note | How it fits what we read in the brand files | What it changes in our notes |
+|---|---|---|---|
+| C1 | Overlapping borders, pictures and text boxes is on-brand and adds depth (Capabilities_Motion) | Matches every file: outline offset from its box (Capabilities), headline line 2 overlapping the photo's top edge (foyer, guide posters), content box overlapping the photo's bottom edge (posters), outline frames crossing panels (registration desk) | Remove the "nothing overlaps" note entirely. Overlap is a tool for depth, used with purpose |
+| C2 | Background grids are not always useful: only for Digital Solutions, blueprints and truss-building looks. Don't add them everywhere | Fits Ian's answer 1 (tasteful background effects stay): the grid is one effect, not the default | Grid stays on CYL-7 Digital Solutions, CYL-3 Advanced Manufacturing, CYL-4 Design & Estimating, HALL-1 drawing set, CYL-5 F house build. Other scenes keep glow, drifting squares and nodes but lose the grid layer (pending Ian's OK, question Q2) |
+| C3 | The One Dot on the top corner of BUILT (foyer wall) is liked; use it when the layout permits, don't force it, and don't force a text box onto every header. Lines + rectangles connecting content pieces are liked, also not forced | Foyer, A588 and guide posters: the One Dot squircle sits at the top-left of the first headline letter, partly behind it, on **free type with no box**. Registration desk and the guide: thin lines with short thick bars and square nodes link panels | Headers may be free type (no box) with the One Dot on the first letter. Boxes only where they help. Connector lines + rectangles where they link real content |
+| C4 | Use the colourways in the new examples to vary text/header boxes, lines, One Dots and tracing rectangles. Notice the header text set in a colour that extends from the subheader box beneath it (V6 guide, Map_Motion, Hat Station) | A588: BUILT FOR HOW in Builder Blue over a Builder Blue box holding YOU BUILD. Hat Station: HATS in Graphite over a Graphite box holding OFF TO YOU in Safety Green. Map_Motion: 10M+ in Digital Blue over a Digital Blue bar holding the label. Guide posters: line 1 in Graphite/Dark Navy, line 2 in white over the photo | New header lockup: line 1 is set in the same colour as the box under it, which holds line 2, so the two read as one shape. Rotate colourways per scene: Builder Blue/Limestone, Graphite/Safety Green, Digital Blue/Dark Navy, Builder Red or Craftsman Red accents. Lines, One Dots and tracing rectangles take the scene's accent |
+
+Practical blocker found while cross-checking (crucial):
+- **Brother 1816 is not a font in Figma** (checked 17 Dec: 8,927 fonts available, no Brother). We still have no OTF/TTF files.
+- Our glyph outlines are missing letters:
+  - Medium: C J K P Q X Z and digits 3 4 5 7 9.
+  - Bold: Q V Z and digits 0 2 3 4 5 7 9.
+  - Regular: J K Q X Z.
+  - No weight has punctuation such as + % : ! ? ( ).
+- The client's 17 Dec PDFs add **ExtraBold digits 0–9** (to be merged into the glyph JSON). K Q X Z are still missing in most weights.
+- Without the font files, "Brother 1816 everywhere" means outlined vector type with gaps (e.g. EXPERTISE needs X, WORK needs K in Medium).
+## 5. More client notes (later)
 _(empty)_
