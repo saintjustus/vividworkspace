@@ -1,0 +1,17 @@
+# NE27 Content Board review notes (ingested log)
+
+The **REVIEW NOTES** boxes on the Figma page ★ Content Board (by screen area) work like the old Review Board (Ian, 16 Dec 2026): an agent reads every box, copies each note here word for word with the date and theme, logs it (`ctx.mjs log`), and then **clears the box** back to its placeholder ("Type review notes for revisions here…"). This file is the record; the board only holds new, unread notes. Open items stay open here until an agent marks them done.
+
+Status: **Done** (acted on), **Open** (not done yet), **Waiting** (blocked on someone else).
+
+## Ingested 17 Dec 2026 (Agent B), notes typed 16 Dec
+
+| Theme | Note (verbatim) | Status |
+|---|---|---|
+| H2 | "Have you forgotten where the door cutouts are? Refer to the Hallway screen document to guestimade the hallway cutouts and don’t put content there (anything important at least)   Slow down the animations by a low, make this anmation take 20 seconds" | **Done**: R8 S52 checked against the Forum door map and slowed (Ian later: total time doesn't matter, just slower feeling, so 39 s); S52 confirmed 16 Dec |
+| H3 | "Better, but much too fast. Slow everything down from the transition times and the backround zoom frame lines. Make the video 30 seconds long for now. Get rid of the horizontal progress line. Change the static tunnel direction to a abstract fly through directions (every scene transistion will fly forward in a new direction/way, still forward but not a locked exact straight perfect angle each time) sometimes a bit to the left pan zoom, sometimes a bit down to the right at a turning angle. Include the particles like from H4 and the other good 3D models" | **Done**: R9 S57. Superseded 17 Dec by Ian's new H3 direction (rebuild the C2 National Network layout for the hallway) |
+| C1 | "Bring the previous sine wave versions in here" | **Open** (not started) |
+| C2 | "Refer back to the Remotion + Three.JS version as a final ‘stylyzation’ refference, then expand in figma to the next locations. (AWAITING LOCATIONS + THEMES + ASSETS FROM BFS)" | **Waiting** on BFS (locations, themes, assets) |
+| C6 | "Remove the Transistion. We will manually add transistions for all video looks (also client doesn’t like the slashes for transistions looks too much like last year. Let’s change slasshes to straight verticle for portrait seperation to be accurate to totems." | **Open** (not started). Also a general rule: no built-in transitions in any video look; quadrant splits are straight verticals |
+
+H4, H5, C3, C4, C5, C7, HALO-1 and HALO-2 boxes were empty.
