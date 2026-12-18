@@ -86,7 +86,7 @@ Proxies and frame sheets are in Drive `06_NE27_General_Session/02_previous_years
 - **Comedy and awards assets:** Comedy Club flyer from Courtney, Comedy Night logo, award category names and awards logo. Ask when round 1 is final.
 - **Alpha:** which files need it. Covered in the ESP email.
 - **Specs from ESP:** canvas vs per-screen files, codec, fps, alpha, audio. The tracker also lists the backplate as "TBD if full canvas or 16:9 files".
-- **Brother 1816 font:** still no OTF files (see `BROTHER_1816_FONT_ACTION.md`). Code-built 3D type needs the real OTFs from BFS. Until then, traced glyphs or the stand-in.
+- **Brother 1816 font:** resolved 17 Dec. Real TTFs from Ian are in the Drive typography folder, and the glyph library is rebuilt with the full character set, so code-built 3D type can use the real font.
 - The run of show is filed but ignored until the templates are locked; it only supplies names.
 
 ## Files

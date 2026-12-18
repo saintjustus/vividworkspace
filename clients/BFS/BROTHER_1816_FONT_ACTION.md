@@ -1,4 +1,12 @@
-# 🚨 CRITICAL: Brother 1816 font files (open since 4 Dec, Agent B)
+# ✅ RESOLVED 17 Dec 2026: Brother 1816 font files (open 4–17 Dec, Agent B)
+
+**Resolved:** Ian supplied the real font files (Drive root `Brother1816.zip`, TipoType Version 1.000). Filed in `_clients/BFS/01_brand_identity/typography/Brother1816_font_files/`: `desktop_ttf/` (all 32 styles: 16 weights + 16 Printed, 378 characters each, fsType 0 = installable/embeddable) and `web_woff_eot/`, plus a specimen PNG. Every character the traced set lacked (K Q X Z, all digits, % : ! ? ( ) # + and more) is present. The outlines match the brand-guide glyphs exactly (same widths and bounds), so it is the brand font.
+
+**Glyph library replaced:** `typography/brother1816_glyphs.json` is now built from the TTFs (all 16 weights, full character set; script `scripts/logos/brother_glyphs_from_ttf.py`). Same format and weight keys, plus new keys thin/light/black and every italic. The old traced file is kept as `brother1816_glyphs_v2_traced_backup.json`. Code-built shots pick it up at their next `check`; the stand-in fallbacks in `mograph/lib/bfs.jsx` no longer trigger. Figma agent type still goes in as outlines (the connector can't use installed fonts), now with no gaps.
+
+---
+
+## History (the problem as it was)
 
 **Problem:**
 - We have no Brother 1816 font files (OTF/TTF), only letters traced out of the brand PDFs.
