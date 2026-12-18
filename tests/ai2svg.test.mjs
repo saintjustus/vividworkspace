@@ -5,6 +5,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "no
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { deflateSync } from "node:zlib";
 
 const tool = fileURLToPath(new URL("../scripts/ai2svg.py", import.meta.url));
 const py = process.env.PYTHON || "python";
@@ -42,18 +43,50 @@ try {
     "<</Type/Pages/Kids[3 0 R 5 0 R]/Count 2>>", page(props, 4),
     stream("/OC /V BDC 1 0 0 rg 100 40 50 20 re f EMC /OC /H BDC 0 0 1 rg 200 40 50 20 re f EMC"), page(props, 4),
     "<</Type/OCG/Name(Logo & Mark)>>", "<</Type/OCG/Name(Secret)>>"]));
-  save("nopdf.ai", pdf(["<</Type/Catalog/Pages 2 0 R>>", "<</Type/Pages/Kids[3 0 R]/Count 1>>", page("/Font<</F 5 0 R>>", 4),
+  // saved without PDF content: one file with Illustrator's private data, one without any
+  const noPdf = (priv) => pdf(["<</Type/Catalog/Pages 2 0 R>>", "<</Type/Pages/Kids[3 0 R]/Count 1>>",
+    page("/Font<</F 5 0 R>>", 4).replace(/>>$/, "/PieceInfo<</Illustrator<</Private 6 0 R>> >> >>"),
     stream("BT /F 9 Tf 9 80 Td (This is an Adobe Illustrator File that was) Tj 0 -12 Td (saved without PDF Content.) Tj ET"),
-    "<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>"]));
-  save("old.ai", "%!PS-Adobe-3.0\n%%Creator: Adobe Illustrator(R) 8.0\n");
+    "<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>", priv ? "<</AIPrivateData1 7 0 R>>" : "<<>>",
+    ...(priv ? [stream("%AI12_CompressedData" + deflateSync(Buffer.from(priv)).toString("latin1"))] : [])]);
+  save("broken.ai", noPdf(""));
+  save("native.ai", noPdf(["%AI5_BeginLayer", "1 1 1 1 0 0 1 0 79 128 255 0 50 0 Lb", "(Main art) Ln",
+    "-500 0 m", "500 0 L", "(N) *", // a guide, must not join the next shape
+    "0 0 0 0 1 0 0 Xa", "10 10 m", "110 10 L", "110 60 L", "10 60 L", "f",
+    "0 0 0 0 0 1 0 XA", "4 w", "10 100 m", "110 100 L", "S",
+    "1 Xw", "0 0 0 0 0.2 0.2 0.2 Xa", "0 0 m", "900 0 L", "900 900 L", "f", "0 Xw", // a hidden object
+    "/AI11Text :", "LB", "%AI5_EndLayer--",
+    "%AI5_BeginLayer", "0 1 1 1 0 0 1 0 79 128 255 0 50 0 Lb", "(Off) Ln", "0 0 m", "5 5 L", "5 0 L", "f", "LB",
+    "%AI5_EndLayer--"].join("\r")));
+  save("logo.eps", `%!PS-Adobe-3.0 EPSF-3.0
+%%BoundingBox: 0 0 200 100
+<</ShadingType 2/ColorSpace/DeviceRGB/Coords[20 0 120 0]/Extend[true true]/Function<</FunctionType 2/Domain[0 1]/C0[1 0 0]/C1[0 0 1]/N 1>> >>
+gsave 20 20 100 50 rectclip shfill grestore showpage
+%%EOF
+`);
   save("._grad.ai", "mac metadata");
 
   let r = run(dir);
   assert.equal(r.status, 1, r.stdout + r.stderr);
-  assert.match(r.stdout, /2\/4 converted, 0 with warnings, 2 failed/);
-  assert.match(r.stdout, /FAIL .*nopdf\.ai: saved without PDF content/);
-  assert.match(r.stdout, /FAIL .*old\.ai: old PostScript/);
-  assert.ok(!existsSync(join(dir, "svg", "nopdf.svg")), "the Illustrator notice must never be written as artwork");
+  assert.match(r.stdout, /FAIL .*broken\.ai: no AIPrivateData/);
+  assert.ok(!existsSync(join(dir, "svg", "broken.svg")), "the Illustrator notice must never be written as artwork");
+
+  const p = svg("native.svg");
+  assert.match(r.stdout, /NOT DRAWN, missing from the SVG: live text/);
+  assert.match(r.stdout, /hidden layers left out.*Off/);
+  assert.match(p, /id="Main_art"/);
+  assert.match(p, /d="M10 10L110 10L110 60L10 60Z" fill="#ff0000"/);
+  assert.match(p, /d="M10 100L110 100" fill="none" stroke="#00ff00" stroke-width="4"/);
+  assert.equal((p.match(/<path/g) || []).length, 2, "guides, hidden objects and hidden layers are not drawn");
+  assert.match(p, /viewBox="0 0 104 92"/); // stroke width counts towards the bounds
+
+  if (/logo\.eps: PostScript\/EPS file: needs Ghostscript/.test(r.stdout)) console.log("ai2svg: EPS part SKIPPED (no Ghostscript)");
+  else {
+    const e = svg("logo.svg");
+    assert.match(e, /<linearGradient/);
+    const [, ew, eh] = (run(join(dir, "logo.eps"), "--crop"), svg("logo.svg")).match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/).map(Number);
+    assert.ok(Math.abs(ew - 100) < 2 && Math.abs(eh - 50) < 2, `artwork made only of a gradient survives the crop, got ${ew}x${eh}`);
+  }
 
   const g = svg("grad.svg");
   assert.ok(!g.includes("<image"), "gradients must not be bitmaps");

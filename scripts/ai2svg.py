@@ -1,18 +1,21 @@
-"""Convert Adobe Illustrator files (.ai, also .pdf) to layered SVG vectors. Needs only PyMuPDF.
+"""Convert Illustrator files (.ai, .eps, also .pdf) to layered SVG vectors.
 
-  python -I scripts/ai2svg.py <file.ai | folder> [more ...] [--out DIR] [--crop] [--all-layers] [--png]
+  python -I scripts/ai2svg.py <file | folder> [more ...] [--out DIR] [--crop] [--all-layers] [--png]
 
   --out DIR      where the SVGs go (default: an "svg" folder next to each source file)
   --crop         trim each artboard to its visible artwork (logos); default keeps the artboard size
   --all-layers   include layers that are hidden in Illustrator (default: left out, and listed)
-  --png          also write a 1600 px transparent PNG, drawn from the .ai itself, to compare against
+  --png          also write a 1600 px transparent PNG, drawn from the source itself, to compare against
 
 One SVG per artboard (<name>.svg, or <name>_AB1.svg, _AB2 ... when there are several). Illustrator layers
 become named groups, text becomes outlines, linear and radial gradients stay real gradients. Anything that
 can't stay a vector (placed photos, baked effects, mesh gradients) is kept as a bitmap and reported as WARN.
-Exits 1 if any file fails. How-to: scripts/README.md.
+Exits 1 if any file fails. How-to and setup: scripts/README.md.
+
+Needs PyMuPDF. EPS and old PostScript .ai files also need Ghostscript ($GHOSTSCRIPT, PATH, or unpacked in
+MotionPipeline/tools); .ai files saved without PDF content need a Zstandard library (backports.zstd).
 """
-import argparse, ctypes, os, re, site, sys
+import argparse, ctypes, glob, os, re, shutil, site, subprocess, sys, tempfile
 from xml.sax.saxutils import unescape
 
 try:
@@ -24,6 +27,9 @@ except ModuleNotFoundError:  # python -I hides the per-user site-packages
     except ModuleNotFoundError:
         sys.exit("PyMuPDF is missing: pip install pymupdf")
 
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "logos"))
+import ai_private_convert
+
 mu = pymupdf.mupdf
 NO_PDF = re.compile(r"saved\s+without\s+PDF\s+Content", re.I)
 # MuPDF's SVG writer draws every gradient as <image x y width height href=png>. Real images have no x/y.
@@ -34,22 +40,64 @@ class Refused(Exception):
     pass
 
 
-def open_ai(path):
+class NoPdfContent(Exception):
+    pass
+
+
+def ghostscript():
+    found = [os.environ.get("GHOSTSCRIPT"), shutil.which("gswin64c"), shutil.which("gs")]
+    for root in (os.path.expanduser("~"), "C:/", "D:/", "R:/"):
+        found += sorted(glob.glob(os.path.join(root, "MotionPipeline/tools/ghostscript*/bin/gswin64c.exe")), reverse=True)
+    return next((g for g in found if g and os.path.exists(g)), None)
+
+
+def postscript_to_pdf(path):
+    gs = ghostscript()
+    if not gs:
+        raise Refused("PostScript/EPS file: needs Ghostscript (setup in scripts/README.md)")
+    with tempfile.TemporaryDirectory() as tmp:
+        pdf = os.path.join(tmp, "out.pdf")
+        r = subprocess.run([gs, "-q", "-dSAFER", "-dBATCH", "-dNOPAUSE", "-dEPSCrop", "-sDEVICE=pdfwrite",
+                            "-dAutoFilterColorImages=false", "-dColorImageFilter=/FlateEncode",
+                            "-dAutoFilterGrayImages=false", "-dGrayImageFilter=/FlateEncode", "-o", pdf,
+                            os.path.abspath(path)], capture_output=True, text=True, errors="replace", timeout=120)
+        if r.returncode or not os.path.exists(pdf):
+            raise Refused("Ghostscript could not read it: " + (r.stderr or r.stdout).strip()[-200:])
+        with open(pdf, "rb") as f:
+            return f.read()
+
+
+def open_source(path):
     with open(path, "rb") as f:
         head = f.read(1024)
-    if b"%PDF-" not in head:
-        if b"%!PS" in head:
-            raise Refused("old PostScript-based .ai: convert it with Ghostscript first (scripts/logos/logo_convert.py)")
-        raise Refused("not an Illustrator or PDF file")
-    doc = pymupdf.open(path, filetype="pdf")
+    if b"%PDF-" in head:
+        doc = pymupdf.open(path, filetype="pdf")
+    elif b"%!PS" in head or head[:4] == b"\xc5\xd0\xd3\xc6":  # the second is an EPS with a preview image
+        doc = pymupdf.open("pdf", postscript_to_pdf(path))
+    else:
+        raise Refused("not an Illustrator, EPS or PDF file")
     if doc.needs_pass:
         raise Refused("password protected")
     if len(doc) == 0:
         raise Refused("no artboards")
     if NO_PDF.search(doc[0].get_text()):
-        raise Refused("saved without PDF content: for a flat logo use scripts/logos/ai_private_convert.py "
-                      "(Python 3.14+), otherwise ask for a PDF, SVG or EPS")
+        raise NoPdfContent
     return doc
+
+
+def convert_private(path, stem, out, all_layers, png):
+    """A file saved without PDF content: read Illustrator's own data instead."""
+    svg, count, missing, hidden, (w, h), groups = ai_private_convert.convert(path, all_layers)
+    file = os.path.join(out, stem + ".svg")
+    with open(file, "w", encoding="utf-8", newline="\n") as f:
+        f.write(svg)
+    if png:
+        ai_private_convert.write_png(file, file[:-4] + ".png")
+    notes = ["saved without PDF content: read from Illustrator's own data, cropped to the artwork; compare it by eye"]
+    if hidden and not all_layers:
+        notes.append(f"hidden layers left out (--all-layers adds them): {', '.join(hidden)}")
+    warn = [f"NOT DRAWN, missing from the SVG: {', '.join(missing)}"] if missing else []
+    return notes, [(stem, f"{w:g}x{h:g}, {groups} layer group(s), 0 gradient(s)", warn)]
 
 
 # ---- gradients -------------------------------------------------------------------------------------------
@@ -237,8 +285,12 @@ def visible_box(page):
     return box & pymupdf.Rect(0, 0, page.rect.width, page.rect.height)
 
 
-def convert(path, out, crop=False, all_layers=False, png=False):
-    doc = open_ai(path)
+def convert(path, stem, out, crop=False, all_layers=False, png=False):
+    os.makedirs(out, exist_ok=True)
+    try:
+        doc = open_source(path)
+    except NoPdfContent:
+        return convert_private(path, stem, out, all_layers, png)
     notes = []
     layers = doc.get_ocgs()
     off = (doc.get_layer() or {}).get("off") or []  # get_ocgs()["on"] misses some hidden layers
@@ -253,8 +305,7 @@ def convert(path, out, crop=False, all_layers=False, png=False):
     elif hidden:
         notes.append(f"hidden layers left out (--all-layers adds them): {', '.join(hidden)}")
     known = shading_coords(doc)
-    stem, results = os.path.splitext(os.path.basename(path))[0], []
-    os.makedirs(out, exist_ok=True)
+    results = []
     for i, page in enumerate(doc):
         name = stem if len(doc) == 1 else f"{stem}_AB{i + 1}"
         warn = []
@@ -297,20 +348,22 @@ def main():
     for p in a.inputs:
         if os.path.isdir(p):  # "._x.ai" files are macOS metadata, not artwork
             files += [os.path.join(p, n) for n in sorted(os.listdir(p))
-                      if n.lower().endswith(".ai") and not n.startswith("._")]
+                      if n.lower().endswith((".ai", ".eps")) and not n.startswith("._")]
         else:
             files.append(p)
     if not files:
-        sys.exit("no .ai files found")
-    failed, warned, written = 0, 0, {}
+        sys.exit("no .ai or .eps files found")
+    failed, warned, written = 0, 0, set()
     for path in files:
         out = os.path.abspath(a.out or os.path.join(os.path.dirname(os.path.abspath(path)), "svg"))
-        key = os.path.join(out, os.path.splitext(os.path.basename(path))[0]).lower()
+        stem, ext = os.path.splitext(os.path.basename(path))
+        if (out, stem.lower()) in written:  # logo.ai next to logo.eps
+            stem += "_" + ext[1:].lower()
         try:
-            if key in written:
-                raise Refused(f"same output name as {written[key]}, use a different --out")
-            written[key] = path
-            notes, results = convert(path, out, a.crop, a.all_layers, a.png)
+            if (out, stem.lower()) in written:
+                raise Refused(f"{stem}.svg was already written from another file, use a different --out")
+            written.add((out, stem.lower()))
+            notes, results = convert(path, stem, out, a.crop, a.all_layers, a.png)
         except Exception as e:
             failed += 1
             print(f"FAIL  {path}: {e}")

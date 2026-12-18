@@ -87,25 +87,29 @@ random-order stagger, stagger clip content, skewed layers, size keyframes on any
 The same list is in docs/FIGMA_EFFECTS.md.
 
 ## Illustrator files to vectors (`scripts/ai2svg.py`, 18 Dec 2026)
-Turns client `.ai` files into SVGs that can be dropped into Figma or loaded by a mograph shot. Runs on either
-machine; needs only Python and PyMuPDF (`pip install pymupdf`), no Illustrator.
+Turns client `.ai` and `.eps` files into SVGs that can be dropped into Figma or loaded by a mograph shot. No
+Illustrator needed.
 
-`python -I scripts/ai2svg.py <file.ai | folder> [more ...] [--out DIR] [--crop] [--all-layers] [--png]`
+`python -I scripts/ai2svg.py <file | folder> [more ...] [--out DIR] [--crop] [--all-layers] [--png]`
 
 - One SVG per artboard, in an `svg` folder next to the source unless `--out` is given (keep output out of git).
-  `--crop` trims to the visible artwork (logos). `--png` adds a 1600 px transparent PNG drawn from the `.ai`.
+  `--crop` trims to the visible artwork (logos). `--png` adds a 1600 px transparent PNG drawn from the source.
 - Layers become named groups with `id`s, text becomes outlines, linear and radial gradients stay real gradients.
 - Layers hidden in Illustrator are left out and listed; `--all-layers` includes them.
-- **WARN** = something in the SVG is a bitmap: a placed photo, a baked effect or a mesh gradient. Check it before
-  using the file large.
-- **FAIL** = nothing written. Either the file was saved without PDF content (flat logos:
-  `scripts/logos/ai_private_convert.py`, needs Python 3.14+; anything else: ask for a PDF, SVG or EPS), or it is
-  an old PostScript `.ai`.
-- EPS files, and contact sheets for batches of logos: `scripts/logos/logo_convert.py` (needs Ghostscript). It
-  writes the first artboard only and turns gradients into bitmaps, so use `ai2svg.py` for `.ai` files.
+- **WARN "bitmap"** = part of the SVG is a bitmap: a placed photo, a baked effect or a mesh gradient. Check it
+  before using the file large.
+- **Files saved without PDF content** are read from Illustrator's own data (`scripts/logos/ai_private_convert.py`):
+  fills, strokes, clips, opacity and layers, always cropped to all the artwork, including anything outside the
+  artboard. **WARN "NOT DRAWN"** = something is missing from the SVG (live text, gradients, placed images, ...).
+  Compare these by eye; spot colours can differ slightly.
+- Batches of logos with a contact sheet: `scripts/logos/logo_convert.py <workdir>`, then `logo_sheet.py`.
 
-Checked against MuPDF's own render of 23 BFS files plus made-up gradient cases, drawn in Chrome: mean
-difference at most 2/255, all of it on antialiased edges.
+Setup per machine: `pip install pymupdf backports.zstd` (zstd is built in from Python 3.14). For EPS and old
+PostScript `.ai`: Ghostscript from github.com/ArtifexSoftware/ghostpdl-downloads, unpacked with 7-Zip (no admin
+needed) to `MotionPipeline/tools/ghostscript-<version>` on C: (home folder), D: or R:, or set `GHOSTSCRIPT`.
+
+Checked on 111 sponsor logos and 37 BFS files, drawn in Chrome against the source's own render. The reader for
+files without PDF content was checked on 51 files that have both.
 
 ## Tests
 `npm test` runs the preflight and converter unit tests. The V3 checker was checked against a deliberately
