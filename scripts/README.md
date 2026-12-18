@@ -108,6 +108,20 @@ Setup per machine: `pip install pymupdf backports.zstd` (zstd is built in from P
 PostScript `.ai`: Ghostscript from github.com/ArtifexSoftware/ghostpdl-downloads, unpacked with 7-Zip (no admin
 needed) to `MotionPipeline/tools/ghostscript-<version>` on C: (home folder), D: or R:, or set `GHOSTSCRIPT`.
 
+Other converters tried on the 111 sponsor logos (18 Dec 2026). "Wrong" = over 5% of pixels off, or the wrong
+proportions, against Ghostscript's render of the 106 files with normal content:
+
+| | Wrong | Mean difference (of 255) | The 5 files without PDF content |
+|---|---|---|---|
+| `ai2svg.py` | 1 (2% proportions, same in every tool) | 0.8 | converted |
+| Affinity (through its MCP) | 2 | 1.3 | Illustrator's notice page instead of the logo |
+| Poppler 26.09 `pdftocairo` | 2 | 3.6 | notice page |
+| Inkscape 1.4.4 | 6, and 1 crash | 3.8 | notice page |
+
+Affinity is the one to use by hand when a file needs editing: it has to be open, its scripts only reach the Desktop,
+and it leaves some text live. Ghostscript and MuPDF share a CMYK profile, which helps `ai2svg.py` on colour here;
+against the previews Illustrator saved in the files, Affinity and `ai2svg.py` tie (median colour error 4).
+
 Checked on 111 sponsor logos and 37 BFS files, drawn in Chrome against the source's own render. The reader for
 files without PDF content was checked on 51 files that have both.
 
