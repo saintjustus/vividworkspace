@@ -421,7 +421,17 @@
         "428:385",
         "429:139"
       ],
-      "display": "Builder Audiences"
+      "display": "Builder Audiences",
+      "r6_drafts": [
+        {
+          "page": "83:146",
+          "id": "670:6400",
+          "name": "[B] S91_HALL-2_Audiences_R6Style_RoundedCards",
+          "made": "2026-12-17",
+          "pushed": false,
+          "preflight": "READY"
+        }
+      ]
     },
     {
       "id": "HALL-3",
@@ -469,7 +479,17 @@
         "431:342",
         "431:582"
       ],
-      "display": "Breadth of Offering"
+      "display": "Breadth of Offering",
+      "r6_drafts": [
+        {
+          "page": "83:146",
+          "id": "670:7984",
+          "name": "[B] S92_HALL-3_Breadth_R6Style_NoGrid",
+          "made": "2026-12-17",
+          "pushed": false,
+          "preflight": "READY"
+        }
+      ]
     },
     {
       "id": "HALL-4",
@@ -519,7 +539,17 @@
         "432:496",
         "432:610"
       ],
-      "display": "National Scale & Local Expertise"
+      "display": "National Scale & Local Expertise",
+      "r6_drafts": [
+        {
+          "page": "83:146",
+          "id": "670:10562",
+          "name": "[B] S93_HALL-4B_StreamsToLocal_R6Style",
+          "made": "2026-12-17",
+          "pushed": false,
+          "preflight": "READY"
+        }
+      ]
     },
     {
       "id": "HALL-5",
@@ -579,7 +609,17 @@
         "524:4760",
         "524:2376"
       ],
-      "display": "Sponsor Recognition"
+      "display": "Sponsor Recognition",
+      "r6_drafts": [
+        {
+          "page": "83:146",
+          "id": "653:2",
+          "name": "[B] S90_HALL-5_Sponsors_OnePerTier_West_R12_GradientBorder",
+          "made": "2026-12-17",
+          "pushed": false,
+          "preflight": "READY"
+        }
+      ]
     },
     {
       "id": "CYL-1",
@@ -646,7 +686,17 @@
       },
       "archived_clips": [],
       "parked": [],
-      "display": "Enterprise Capabilities"
+      "display": "Enterprise Capabilities",
+      "r6_drafts": [
+        {
+          "page": "40:4",
+          "id": "656:4001",
+          "name": "[B] S74_CYL-1_EnterpriseCap_R6_FlatLine_HeaderInStrip",
+          "made": "2026-12-17",
+          "pushed": false,
+          "preflight": "READY"
+        }
+      ]
     },
     {
       "id": "CYL-2",
@@ -694,9 +744,20 @@
       },
       "archived_clips": [],
       "parked": [
-        "256:32"
+        "256:32",
+        "330:49"
       ],
-      "display": "National Network"
+      "display": "National Network",
+      "r6_drafts": [
+        {
+          "page": "40:4",
+          "id": "667:2",
+          "name": "[B] S75_CYL-2_NationalNetwork_R4_MarketMap",
+          "made": "2026-12-17",
+          "pushed": false,
+          "preflight": "READY"
+        }
+      ]
     },
     {
       "id": "CYL-3",
@@ -768,6 +829,16 @@
           "why": "Ian (17 Dec): place the polish draft as the confirmed design; no client notes on the old clip",
           "parked": "2026-12-17"
         }
+      ],
+      "r6_drafts": [
+        {
+          "page": "40:4",
+          "id": "659:2",
+          "name": "[B] S76_CYL-3_AdvMfg_R6_VideoCentre_ScanHeaders",
+          "made": "2026-12-17",
+          "pushed": false,
+          "preflight": "READY"
+        }
       ]
     },
     {
@@ -828,6 +899,16 @@
           "superseded": "2026-12-17",
           "why": "Ian (17 Dec): place the polish draft as the confirmed design; no client notes on the old clip",
           "parked": "2026-12-17"
+        }
+      ],
+      "r6_drafts": [
+        {
+          "page": "40:4",
+          "id": "662:7203",
+          "name": "[B] S77_CYL-4_DesignEstimating_R6_PrimaryLandscape_Loop",
+          "made": "2026-12-17",
+          "pushed": false,
+          "preflight": "READY"
         }
       ]
     },
@@ -921,7 +1002,17 @@
       "parked": [
         "251:2914"
       ],
-      "display": "People & Expertise"
+      "display": "People & Expertise",
+      "r6_drafts": [
+        {
+          "page": "157:2",
+          "id": "666:2",
+          "name": "[B] S78_CYL-6_PeopleExpertise_R6_FrostedQuadrants",
+          "made": "2026-12-17",
+          "pushed": false,
+          "preflight": "READY"
+        }
+      ]
     },
     {
       "id": "CYL-7",
@@ -966,7 +1057,17 @@
       },
       "archived_clips": [],
       "parked": [],
-      "display": "Digital Solutions"
+      "display": "Digital Solutions",
+      "r6_drafts": [
+        {
+          "page": "157:2",
+          "id": "664:2",
+          "name": "[B] S79_CYL-7_DigitalSolutions_R5_FourQuadrants",
+          "made": "2026-12-17",
+          "pushed": false,
+          "preflight": "READY"
+        }
+      ]
     },
     {
       "id": "HALO-1",
@@ -1043,7 +1144,17 @@
         "258:288",
         "259:551"
       ],
-      "display": "Stat Conveyor"
+      "display": "Stat Conveyor",
+      "r6_drafts": [
+        {
+          "page": null,
+          "id": "670:12835",
+          "name": "[B] S94_HALO-2_StatConveyor_R6Style",
+          "made": "2026-12-17",
+          "pushed": false,
+          "preflight": "READY"
+        }
+      ]
     }
   ],
   "_naming": "Visible names are '<id> <display>' (display = Sheet theme without the 'Halo: ' prefix), e.g. 'HALO-2 Stat Conveyor v001.mp4'.",

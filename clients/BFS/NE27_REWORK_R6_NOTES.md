@@ -124,3 +124,24 @@ Same rules as the shared style pass, each as a new frame copy:
 | HALO-1 Fleet Loop | `S06 R6 Halo Fleet Loop` (Isaiah's) | Notes only, for Agent A |
 | HALO-2 Stat Conveyor | `S04 Halo Stat Conveyor` | Stat boxes in the map style. Photo slots rounded with offset outlines. Lockup matches A588. No 3D |
 | CYL-5 Delivery & Installed Services | `S73 House Build 3D` (code shot) | Overlay restyle only (header/chips/headline/VID box). Grid stays (truss build) |
+
+## Build record (17 Dec, Agent B): what was built, where, and how it differs from the notes
+All frames are new copies; sources untouched. **Nothing is pushed** (no Frame.io, Drive or Sheet change). Gate V2 (preflight v2): **READY, 0 BLOCK on all 11**. WARNs are raster images (stand-in photos) and static drop shadows, both to be checked at V3 if any is rendered.
+
+| Row | New frame (id, page) | From | What changed | Divergence from the plan above |
+|---|---|---|---|---|
+| HALL-5 Sponsor Recognition | `[B] S90_HALL-5_Sponsors_OnePerTier_West_R12_GradientBorder` (653:2, Hallway Combined) | S67 (565:2) | Simple gradient border only (banner C), border fades on left, right and bottom; busier banners, sweep and background lines hidden | none |
+| CYL-1 Enterprise Capabilities | `[B] S74_CYL-1_EnterpriseCap_R6_FlatLine_HeaderInStrip` (656:4001, Expo Cylinder) | S68 (582:2) | Grid hidden; network line flattened to one level line with rounded orthogonal stems (no rise and fall); Digital Blue bus segments; header boxes moved into the strip beside the cards, tied into the progression | Keeps the existing headline "WE BRING MORE OF THE / JOB TOGETHER." (brief line still waiting on Ian) |
+| CYL-2 National Network | `[B] S75_CYL-2_NationalNetwork_R4_MarketMap` (667:2, Expo Cylinder) | new | 8 market shapes from the client's .ai (Albers fit, rms 0.08), 268 round ticks (565 sites merged within 9 px, same market only), coloured per market, west-to-east wave with a wide glow that shrinks to rest; COAST TO / COAST. lockup; 565 / 43 / 8 stat boxes; Southeast zoom panel 18–27 s with 24 highlighted ticks and pulsing rings; halves L/R | Old `[A] S04_R6_MissionControl_R3` (330:49) moved to 🗄 Parked (Ian). Continuous pan not added yet; both halves identical for now. Install Services chip says TO CONFIRM: the location sheet marks no install site in the Southeast. Tick colours outside the palette, see below |
+| CYL-3 Advanced Manufacturing | `[B] S76_CYL-3_AdvMfg_R6_VideoCentre_ScanHeaders` (659:2) | S70 (606:2) | Per quadrant, cascaded 0.4 s: video slot takes centre at about 5–6 s, drawing moves to the bottom, soft darker side holds the stat; one scanning header per quadrant (banner → full box MORE PRECISION. → shrinks to the corner adding LESS WORK ON SITE) | none |
+| CYL-4 Design & Estimating | `[B] S77_CYL-4_DesignEstimating_R6_PrimaryLandscape_Loop` (662:7203) | S72 (617:2) | Great room shortened so the hallway stays in view; Primary Suite now 2nd (landscape slot 640×360), Entry 3rd, Study removed; 40 s with a continuous pan and a reset to the plain plan for a seamless loop | Primary slot overlaps the W.I.C./Linen labels while open |
+| CYL-6 People & Expertise | `[B] S78_CYL-6_PeopleExpertise_R6_FrostedQuadrants` (666:2, Ideation Examples) | new, HALL-2 language | 4 even quadrants, frosted glass cards, full-quadrant hero pulls at 2.5 / 7.5 / 12.5 / 17.5 s | Photos are HALL-2 stand-ins |
+| CYL-7 Digital Solutions | `[B] S79_CYL-7_DigitalSolutions_R5_FourQuadrants` (664:2, Ideation Examples) | S05 (252:2396) | 4 equal quadrants, each a video slot + text box (Graphite, Safety Green bar, One Dot, outline drift); compact DIGITAL SOLUTIONS headers sit on the circuitry bus | Tool 4 name is a stand-in (DIGITAL TOOL 4) |
+| HALL-2 Builder Audiences (style) | `[B] S91_HALL-2_Audiences_R6Style_RoundedCards` (670:6400) | S52 (475:2) | Rounded cards and boxes | style only |
+| HALL-3 Breadth (style) | `[B] S92_HALL-3_Breadth_R6Style_NoGrid` (670:7984) | S66 (547:2) | Dot grid hidden (6 layers) | style only |
+| HALL-4 Streams to Local (style) | `[B] S93_HALL-4B_StreamsToLocal_R6Style` (670:10562) | S69 (603:2) | 16 square corner handles hidden, 11 boxes rounded | style only |
+| HALO-2 Stat Conveyor (style) | `[B] S94_HALO-2_StatConveyor_R6Style` (670:12835, Expo Halo) | S04 Halo (Agent B) | 12 boxes rounded | style only |
+
+Not copied: HALL-1 (drawing set keeps its grid; already in the language), CYL-5 F (code shot, keeps its grid), HALO-1 (Isaiah's frame: notes only).
+
+**CYL-2 tick colours (needs Ian's OK):** Pacific Digital Blue #14C0FF, Northwest Safety Green #A8D542, Mountain Limestone #EFEFEF, then five outside the core palette so each market reads distinct: South Central #FDC75F, North Central #5EE6C8, Mid-Atlantic #FF9F43, Southeast #C9A8FF, Northeast #FF6B8A. Market fills are the client .ai's own blues.
