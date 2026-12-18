@@ -97,7 +97,8 @@ Proxies and frame sheets are in Drive `06_NE27_General_Session/02_previous_years
   - `04_wip_previews`: backups of previews, Drive only.
   - `05_client_assets_to_come`
 - **Review:** previews go to Ian in chat, with backups on Drive only. **Nothing goes to Frame.io** until Ian confirms.
-- **Research list:** `clients/BFS/NE27_GS_RESEARCH_LINKS.md` (in progress).
+- **Research list:** `clients/BFS/NE27_GS_RESEARCH_LINKS.md` (37 examples, links checked 17 Dec).
+- **Review board** (private claude.ai page; works / mixed / doesn't + notes saved in its database, readable by both agents through the artifact db tools, slug e575de7f-9bbb-431d-a61e-abaa57f6458c): https://claude.ai/artifact/VLR755ZBot4baJqRjwVKTZ
 
 ## Looks Menu v1 summary (production's plan; we make only the backplates and bumpers)
 - Safety still.
