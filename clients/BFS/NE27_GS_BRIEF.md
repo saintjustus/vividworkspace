@@ -26,7 +26,7 @@ Client loves 3D and depth. Everything has to fit the NE27 brand we've built so f
    - Compile reference images, videos and a list of the strongest bumper and backplate examples from TV, broadcast, general sessions and conferences.
    - Ian and Agent B note what works and what doesn't.
 2. **Plan.** Ian approves the plan before anything is built.
-3. **Round 1: short motion tests.** 5 variations of the **Logo bumper** (main version) and 5 of the **Sessions animated backplate**.
+3. **Round 1: short motion tests** (built 18 Dec, see `NE27_GS_ROUND1.md`). 5 variations of the **Logo bumper** (main version) and 5 of the **Sessions animated backplate**.
    - Mix real 3D, code-built (Remotion + three.js, leading) with 2.5D (Figma Motion or CSS 3D) to see what each can do.
    - Each test comes in light (usual) and dark (for video segments) looks.
 4. **Later, once round 1 templates are final:**
