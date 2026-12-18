@@ -53,3 +53,10 @@ Rules
   - Ghostscript 10.08.1 (`MotionPipeline/tools/ghostscript-10.08.1/bin/gswin64c.exe`) renders EPS.
   - Tested on SureSill, Wurth and AMSCO. Some AI artboards carry a white background that has to be removed for transparent use.
   - Isaiah's agent is working out the proper extraction today, so the conversion of all 109 files is his. Don't duplicate it.
+
+## EPS/AI conversion (17 Dec 2026, Agent B, Ian's go)
+- 111 EPS/AI files in `Sponsorship Logos/Logo Files` converted with Ghostscript (EPS → PDF, EPSCrop) + PyMuPDF (crop to artwork, SVG with text as paths, 1600 px transparent PNG). Script: `scripts/logos/logo_convert.py`; contact sheet `scripts/logos/logo_sheet.py`. No new software was installed: Ghostscript and PyMuPDF were already on the render PC (see that machine's local notes). Inkscape is not needed.
+- Output: Drive `Sponsorship Logos/Converted from EPS-AI (SVG + PNG)/` (SVG/, PNG/, `_Contact sheet (all 111).png`). 106 converted.
+- 5 `.ai` files were saved without PDF content, so only Illustrator can open them: **Culpeper, Delaney Hardware, Momnt, Quikrete, CNC Cabinetry**. Ask BFS for PDF, EPS, SVG or PNG versions.
+- Watch-outs: Norske is a reverse (white) logo, so it needs a dark card. LS Liquidity Services and Adami S/A each hold two lockups in one file, so crop to one before use.
+- S67 HALL-5 West: 33 of the 34 stand-ins now have a real file; only Culpeper (Diamond 7) is still missing.
