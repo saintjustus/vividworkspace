@@ -86,6 +86,26 @@ underline/strikethrough, mixed styles in one text layer, animated text content, 
 random-order stagger, stagger clip content, skewed layers, size keyframes on anything but rectangles/ellipses.
 The same list is in docs/FIGMA_EFFECTS.md.
 
+## Illustrator files to vectors (`scripts/ai2svg.py`, 18 Dec 2026)
+Turns client `.ai` files into SVGs that can be dropped into Figma or loaded by a mograph shot. Runs on either
+machine; needs only Python and PyMuPDF (`pip install pymupdf`), no Illustrator.
+
+`python -I scripts/ai2svg.py <file.ai | folder> [more ...] [--out DIR] [--crop] [--all-layers] [--png]`
+
+- One SVG per artboard, in an `svg` folder next to the source unless `--out` is given (keep output out of git).
+  `--crop` trims to the visible artwork (logos). `--png` adds a 1600 px transparent PNG drawn from the `.ai`.
+- Layers become named groups with `id`s, text becomes outlines, linear and radial gradients stay real gradients.
+- Layers hidden in Illustrator are left out and listed; `--all-layers` includes them.
+- **WARN** = something in the SVG is a bitmap: a placed photo, a baked effect or a mesh gradient. Check it before
+  using the file large.
+- **FAIL** = nothing written: the file was saved without PDF content (only Illustrator can read it; ask for a
+  PDF, SVG or EPS) or is an old PostScript `.ai`.
+- EPS files, and contact sheets for batches of logos: `scripts/logos/logo_convert.py` (needs Ghostscript). It
+  writes the first artboard only and turns gradients into bitmaps, so use `ai2svg.py` for `.ai` files.
+
+Checked against MuPDF's own render of 23 BFS files plus made-up gradient cases, drawn in Chrome: mean
+difference at most 2/255, all of it on antialiased edges.
+
 ## Tests
 `npm test` runs the preflight and converter unit tests. The V3 checker was checked against a deliberately
 broken Lottie (title moved 6 px, one box recoloured): worst tile 121 -> FAIL, while the true export scores 3.4.
