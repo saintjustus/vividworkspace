@@ -62,6 +62,9 @@ Rules
   - **ECMD** has its globe back and **ClarkDietrich** the left of its emblem (the old crop ignored gradient areas).
   - **Momnt** is teal/coral, as in the preview Illustrator saved inside the file; the earlier navy/pink was a colour conversion error.
   - If any of these three is already placed in Figma, swap it. The other 108 look the same; their crop is slightly tighter.
+- **Colours checked 18 Dec (Agent A):** for the 106 logos with normal content, the SVG colours match Adobe's own conversion (US Web Coated SWOP v2 to sRGB) of the CMYK, spot and RGB values in the originals, within 2 of 255. Don't judge colour by the preview Illustrator saves in a file: those are off by up to 50. Pure K black comes out as `#231f20`, as in Illustrator, not `#000000`.
+- **In Figma:** all 111 are on page "NE27 Sponsor Logos (import check)", frame `[A] NE27 Sponsor Logos`. Stored colours are identical to the SVGs on all 111.
+- No logo is in the set twice. Two client files hold two versions side by side: Adami (stacked + horizontal) and Liquidity Services (colour + reversed).
 - Bitmap parts in the client's own EPS (300 dpi, from Illustrator): the shadow in **USG** is 593 px wide, about 43% of the logo, so it softens above roughly 1,400 px logo width; **ClarkDietrich** has two small ones, fine to roughly 2,400 px.
 - Watch-outs: Norske is a reverse (white) logo, so it needs a dark card. LS Liquidity Services and Adami S/A each hold two lockups in one file, so crop to one before use.
 - S67 HALL-5 West: 33 of the 34 stand-ins now have a real file; only Culpeper (Diamond 7) is still missing. (18 Dec: Culpeper now converted too, so all 34 have a file; not yet placed in Figma.)
