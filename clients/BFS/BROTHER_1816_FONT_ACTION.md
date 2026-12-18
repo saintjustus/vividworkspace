@@ -6,17 +6,15 @@
 - Figma has no Brother 1816 either (checked 17 Dec: 8,927 fonts, none Brother).
 - So every NE27 header is either a stand-in font (Montserrat) or traced type with gaps.
 
-**The font:** Brother 1816 by TipoType (Fernando Díaz, Ignacio Corbo). 16 weights plus 16 "Printed" weights. Sold as desktop/web fonts on tipotype.com, MyFonts and Fontspring (desktop from about $149 for the 16-font family). Also on **Adobe Fonts** (included with Creative Cloud).
+**The font:** Brother 1816 by TipoType (Fernando Díaz, Ignacio Corbo). 16 weights plus 16 "Printed" weights. Sold as desktop/web fonts on tipotype.com, MyFonts and Fontspring (desktop from about $149 for the 16-font family). On **Adobe Fonts** it is **web only** (checked 17 Dec 2026): no desktop activation, and even web use needs a paid plan, so a free Adobe account does not give it.
 
 ## How to get the correct files, best first
 1. **Ask BFS for the OTF files (recommended, free, fastest).**
    - BFS holds the licence and approved our use on 4 Dec. Their creative team uses the font in every file they sent (job numbers 61384 / 68850).
    - Ask for the full **Brother 1816 family as .otf** (at least Regular, Book, Medium, Bold, ExtraBold; italics if they have them), shared to the Drive client library: `_clients/BFS/01_brand_identity/typography/`.
    - Suggested ask: "Could your design team share the Brother 1816 desktop font files (.otf) you use for the BFS brand, so our motion team can match the brand type exactly under your licence?"
-2. **If BFS can't share files: Adobe Fonts.** If you or Isaiah have Creative Cloud, activate Brother 1816 at fonts.adobe.com/fonts/brother-1816 on both PCs.
-   - You can then type it in Figma (desktop app / font helper) and in After Effects.
-   - Limit: Adobe hides the font files, so agents can't trace full letters from them or load them in Remotion.
-3. **If neither works: buy a desktop licence** (TipoType, MyFonts or Fontspring). It's our own licence with real OTF files, and needs your OK for the purchase.
+2. ~~Adobe Fonts~~ **ruled out (17 Dec 2026).** Brother 1816 is marked "Web only" on fonts.adobe.com, and web use needs a paid plan. There is no desktop activation, so it can't reach Figma, After Effects or our renderer, with a free or a paid account.
+3. **If BFS can't share files: buy a desktop licence** (TipoType, MyFonts or Fontspring). It's our own licence with real OTF files, and needs your OK for the purchase.
 
 ## What happens once we have the OTFs
 - **Both PCs:** install them (right-click › Install for all users).
