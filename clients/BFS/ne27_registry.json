@@ -556,20 +556,17 @@
       "old_id": "H5",
       "area": "Hallway",
       "theme": "Sponsor Recognition",
-      "concept": "In review",
-      "sheet_status": "In progress",
+      "concept": "Confirmed",
+      "sheet_status": "Awaiting Assets",
       "owner": "Agent B",
-      "confirmed": [],
-      "candidates": [
+      "confirmed": [
         {
           "page": "83:146",
           "id": "701:4491",
-          "name": "[B] S95_HALL-5_Sponsors_AllTiers_West_R13",
-          "made": "2026-12-18",
-          "pushed": false,
-          "preflight": "READY",
-          "note": "all 161 sponsors of the 12.16 list; logo map clients/BFS/ne27_sponsor_logo_map.json 18 Dec later: South (right) wall built with all 161 too, same 8 slides; thin logos evened; preflight READY 0 BLOCK / 318 WARN."
-        },
+          "name": "[B] S95_HALL-5_Sponsors_AllTiers_West_R13"
+        }
+      ],
+      "candidates": [
         {
           "page": "83:146",
           "id": "565:2",
@@ -587,37 +584,47 @@
         }
       ],
       "board": {
-        "section": "469:3929",
+        "section": "469:3924",
         "copies": [
-          "708:2",
-          "678:6443",
-          "574:2"
+          "713:7"
         ],
-        "note": "18 Dec: S95 newest, then S90, S67 (S65 copy dropped)"
+        "note": "18 Dec: S95 confirmed (Ian); To review band back to the empty slot (S90, S67 and the old S95 copies removed)"
       },
       "clip": {
-        "version": "v001",
-        "frameio_file_id": "8916a2e4-b86f-4199-b49e-bc11a56bbb81",
-        "bytes": 25240061,
+        "version": "v002",
+        "frameio_file_id": "38c2ef77-c842-4a55-a7e1-5d86f5df651f",
+        "bytes": 6443451,
         "share_id": "8bf79ef3-5b40-43e4-a3ed-60eb5d90d820",
         "link": "https://f.io/nkwgvkGc",
-        "file_name": "HALL-5 Sponsor Recognition v001.mp4",
+        "file_name": "HALL-5 Sponsor Recognition v002.mp4",
         "local": "MotionPipeline/renders/BFSNE27_Tracker/HALL-5 Sponsor Recognition/",
         "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/HALL-5 Sponsor Recognition/",
         "source": {
           "kind": "figma",
-          "frame": "565:2",
-          "made": "2026-12-16",
-          "how": "Figma export_video 4032x1024 30 fps, 47.5 s (the S67 One Per Tier West v002 review export from BFSNE27HALL/_review/, made after the last logged S67 change)",
-          "pushed": "2026-12-17 on Ian's instruction ('add the sponsorship render to the content tracker right now')"
+          "frame": "701:4491",
+          "made": "2026-12-18",
+          "how": "Figma export_video 4032x1024 30 fps, 60 s, re-encoded WIP H.264 (x264 crf 22)",
+          "pushed": "2026-12-18 on Ian's instruction ('move to confirmed and export out a copy to the Frame.IO + content tracker')",
+          "verified": "2026-12-18: frames of this export checked by eye (Agent B)",
+          "fp": "fff662fbe321cafd",
+          "fp_on": "2026-12-18"
         }
       },
-      "archived_clips": [],
+      "archived_clips": [
+        {
+          "version": "v001",
+          "frameio_file_id": "8916a2e4-b86f-4199-b49e-bc11a56bbb81"
+        }
+      ],
       "parked": [
         "301:43",
         "512:5",
+        "524:2",
+        "524:2376",
         "524:4760",
-        "524:2376"
+        "543:2",
+        "565:2",
+        "653:2"
       ],
       "display": "Sponsor Recognition",
       "r6_drafts": [
@@ -627,7 +634,8 @@
           "name": "[B] S90_HALL-5_Sponsors_OnePerTier_West_R12_GradientBorder",
           "made": "2026-12-17",
           "pushed": false,
-          "preflight": "READY"
+          "preflight": "READY",
+          "note": "parked 18 Dec (superseded by S95)"
         }
       ]
     },
