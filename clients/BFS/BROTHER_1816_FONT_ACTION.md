@@ -35,3 +35,8 @@
 ## Until then
 - The client's 17 Dec PDFs add Brother ExtraBold digits 0–9, which I'm merging into the glyph set.
 - Headers use traced Brother where every letter exists. Words with a missing letter stay in the stand-in font and are flagged in the layer name (`_STANDIN`), so they're easy to find and swap.
+
+## Installing on a machine (17 Dec 2026)
+- **Ian's PC (DESKTOP-0KMSU9O): installed.** All 32 styles for the Windows user, so they persist after restart. Every desktop app and Chrome (Remotion's renderer) can use `font-family: "Brother 1816"` or `"Brother 1816 Printed"`.
+- **Isaiah's PC (DEK-55993): not installed yet.** Open Drive `_clients/BFS/01_brand_identity/typography/Brother1816_font_files/desktop_ttf/`, select all 32 .ttf, right-click › Install. Only needed for live Brother text in desktop apps or DOM text in code shots; outline type works without it.
+- **Figma in the browser** only sees PC fonts through Figma's font installer (not on Ian's PC). It helps humans only: the agents' connector can't use local fonts, so agent type stays as outlines.
