@@ -47,8 +47,8 @@ def open_ai(path):
     if len(doc) == 0:
         raise Refused("no artboards")
     if NO_PDF.search(doc[0].get_text()):
-        raise Refused('saved without PDF content, so only Illustrator can read it: re-save with '
-                      '"Create PDF Compatible File" ticked, or ask for a PDF/SVG/EPS')
+        raise Refused("saved without PDF content: for a flat logo use scripts/logos/ai_private_convert.py "
+                      "(Python 3.14+), otherwise ask for a PDF, SVG or EPS")
     return doc
 
 

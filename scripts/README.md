@@ -98,8 +98,9 @@ machine; needs only Python and PyMuPDF (`pip install pymupdf`), no Illustrator.
 - Layers hidden in Illustrator are left out and listed; `--all-layers` includes them.
 - **WARN** = something in the SVG is a bitmap: a placed photo, a baked effect or a mesh gradient. Check it before
   using the file large.
-- **FAIL** = nothing written: the file was saved without PDF content (only Illustrator can read it; ask for a
-  PDF, SVG or EPS) or is an old PostScript `.ai`.
+- **FAIL** = nothing written. Either the file was saved without PDF content (flat logos:
+  `scripts/logos/ai_private_convert.py`, needs Python 3.14+; anything else: ask for a PDF, SVG or EPS), or it is
+  an old PostScript `.ai`.
 - EPS files, and contact sheets for batches of logos: `scripts/logos/logo_convert.py` (needs Ghostscript). It
   writes the first artboard only and turns gradients into bitmaps, so use `ai2svg.py` for `.ai` files.
 
