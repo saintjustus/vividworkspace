@@ -70,3 +70,12 @@ Rules
 - Bitmap parts in the client's own EPS (300 dpi, from Illustrator): the shadow in **USG** is 593 px wide, about 43% of the logo, so it softens above roughly 1,400 px logo width; **ClarkDietrich** has two small ones, fine to roughly 2,400 px.
 - Watch-outs: Norske is a reverse (white) logo, so it needs a dark card. LS Liquidity Services and Adami S/A each hold two lockups in one file, so crop to one before use.
 - S67 HALL-5 West: 33 of the 34 stand-ins now have a real file; only Culpeper (Diamond 7) is still missing. (18 Dec: Culpeper now converted too, so all 34 have a file; not yet placed in Figma.)
+
+## All 161 sponsors placed (18 Dec 2026, Agent B): `[B] S95_HALL-5_Sponsors_AllTiers_West_R13` (701:4491)
+- **Check against the 12.16 xlsx:** 161 rows, 161 slots on S95, each in its own tier, none missing, none extra (scripted cross-check of names and tiers). S67/S90 had only 80 of the 161.
+- **Sponsor → file map:** `clients/BFS/ne27_sponsor_logo_map.json` (hand-checked; all 159 files in `Logo Files` used once). EPS/AI come from `Converted from EPS-AI (SVG + PNG)/PNG` (Isaiah's ai2svg set of 18 Dec, so ECMD, ClarkDietrich and Momnt are the fixed versions).
+- **No file yet (name stand-ins):** The Forest City Trading Group (FCTG), Gold; All Weather Woods / Humboldt Sawmill, Bronze.
+- **Layout (Ian 18 Dec):** header and tier words at 60%, rule at y 230, logo area x 160–2272, y 262–728. No Diamond cards or sheen. Slots: Diamond 380×170 (2 slides, 5 per row), Platinum 340×115 (5/4/4), Gold 300×100 (6/5/5), Silver 260×88 (7/7/7), Bronze 205×66 (2 slides, 9/8/8/8/8 and 8×5), Outside Booth 205×66 (6/5). Optical cap 60% of slot area kept. 60 s: Diamond 1.2–16.6, Platinum 16.8–23.8, Gold 24.0–31.0, Silver 31.2–38.2, Bronze 38.4–52.0, Outside Booth 52.2–59.6.
+- **File fixes made for placement:** Huber, Top Notch and VELUX SVGs re-rendered in Chrome (MuPDF dropped their CSS/text); Adami cropped to the horizontal lockup; Liquidity Services cropped to the colour lockup; Hyundai SVG re-rendered larger; white backgrounds of opaque files made transparent.
+- **Still low resolution:** Frameport (PNG is 120 px; it is upscaled 1.6× at the 3× render). Ask BFS for a vector or larger file.
+- **Small on screen because of their shape** (tall or thin marks in a wide slot): Sierra Pacific, The French Steel Company (light grey), KING OF FREIGHT, Union Pacific, Dakeryn, Daltile.

@@ -1,6 +1,6 @@
 {
   "_about": "NE27 content tracker registry: machine-readable source of truth (audit 3.2). Human view: NE27_STATUS.md. Update this file with every state change, then run scripts/ne27-audit.mjs.",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "updated_by": "Agent B",
   "id_map": {
     "H1": "HALL-1",
@@ -563,6 +563,15 @@
       "candidates": [
         {
           "page": "83:146",
+          "id": "701:4491",
+          "name": "[B] S95_HALL-5_Sponsors_AllTiers_West_R13",
+          "made": "2026-12-18",
+          "pushed": false,
+          "preflight": "READY",
+          "note": "all 161 sponsors of the 12.16 list; logo map clients/BFS/ne27_sponsor_logo_map.json"
+        },
+        {
+          "page": "83:146",
           "id": "565:2",
           "name": "[B] S67_HALL-5_Sponsors_OnePerTier_West_R11"
         },
@@ -580,10 +589,11 @@
       "board": {
         "section": "469:3929",
         "copies": [
-          "574:2",
-          "545:5",
-          "525:2523"
-        ]
+          "704:5",
+          "678:6443",
+          "574:2"
+        ],
+        "note": "18 Dec: S95 newest, then S90, S67 (S65 copy dropped)"
       },
       "clip": {
         "version": "v001",
