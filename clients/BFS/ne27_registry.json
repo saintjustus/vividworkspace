@@ -568,7 +568,7 @@
           "made": "2026-12-18",
           "pushed": false,
           "preflight": "READY",
-          "note": "all 161 sponsors of the 12.16 list; logo map clients/BFS/ne27_sponsor_logo_map.json"
+          "note": "all 161 sponsors of the 12.16 list; logo map clients/BFS/ne27_sponsor_logo_map.json 18 Dec later: South (right) wall built with all 161 too, same 8 slides; thin logos evened; preflight READY 0 BLOCK / 318 WARN."
         },
         {
           "page": "83:146",
@@ -589,7 +589,7 @@
       "board": {
         "section": "469:3929",
         "copies": [
-          "704:5",
+          "708:2",
           "678:6443",
           "574:2"
         ],
