@@ -16,7 +16,7 @@ import React, { useEffect, useState } from "react";
 import * as THREE from "three";
 import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { Img, continueRender, delayRender, cancelRender } from "remotion";
+import { Img, AbsoluteFill, continueRender, delayRender, cancelRender, useVideoConfig } from "remotion";
 import { C, rgba, layoutLine, Type, useMeasure, abs } from "./bfs.jsx";
 import { clamp, lerp, segment, cubicInOut } from "./math.js";
 
@@ -76,6 +76,27 @@ export function Backdrop({ look, glow = 0.55, grid = false, children }) {
 /** Thin divider lines on the screen seams (Ian, 17 Dec: one connected piece, line dividers at the seams). */
 export function Seams({ look, width = 6, opacity = 1 }) {
   return GS.seams.map((x) => <div key={x} style={abs({ left: x - width / 2, top: 0, width, height: GS.H, background: look.seam, opacity })} />);
+}
+
+/**
+ * Like bfs Stage, with an optional punch (zoom about the canvas centre) folded into the stage transform, drawn as two
+ * halves. Chrome clips a composited layer past 16384 px, and any transformed or filtered child promotes the stage to
+ * one, which cut off the right edge of screen 5 (found 18 Dec on round 2). Each half is 8640 px wide and shows its own
+ * side of the same children, so no layer is ever wider than the limit. Children render twice: keep them frame-pure.
+ */
+export function PunchStage({ W = GS.W, H = GS.H, punch = 1, background, children }) {
+  const { width, height } = useVideoConfig();
+  const s = (width / W) * punch, HW = W / 2, OV = 48;               // halves overlap by OV px so no hairline shows at the join
+  const ox = (width - W * s) / 2, oy = (height - H * s) / 2;
+  const half = (k) => {
+    const x0 = k ? HW - OV : 0;
+    return (
+      <div key={k} style={abs({ left: ox + x0 * s, top: oy, width: HW + OV, height: H, transform: `scale(${s})`, transformOrigin: "0 0", overflow: "hidden", background })}>
+        <div style={abs({ left: -x0, top: 0, width: W, height: H })}>{children}</div>
+      </div>
+    );
+  };
+  return <AbsoluteFill style={{ background: background || "transparent", overflow: "hidden" }}>{half(0)}{half(1)}</AbsoluteFill>;
 }
 
 // ---------------------------------------------------------------- brand pieces (DOM, design px)
