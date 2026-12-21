@@ -1,4 +1,6 @@
-// BFS NE27 content tracker: setup (v6, 17 Dec 2026: + "Last updated (auto)" stamp via onEdit; v5 15 Dec: BFS Notes + ESP Notes, colour per Status).
+// BFS NE27 content tracker: setup (v7, 21 Dec 2026: every column whose header contains "BFS Notes" counts as a BFS notes
+// column, e.g. "(old) V.1 - BFS Notes" and "(Current) V.2 - BFS Notes": BFS can edit them and they never stamp the row;
+// v6, 17 Dec 2026: + "Last updated (auto)" stamp via onEdit; v5 15 Dec: BFS Notes + ESP Notes, colour per Status).
 // Paste over everything in the Sheet's Extensions > Apps Script, Save, choose restructureTracker, Run.
 // Columns are found by their header names, so moving columns around is fine. Re-running is safe.
 //
@@ -7,9 +9,9 @@
 //   - Status: drop-down (In progress, Awaiting Assets, Needs Review, Complete), one colour per status
 //   - notes: "BFS Notes" (BFS types here) then "ESP Notes" (ours, locked), then "Asset Upload", then "Assets Delivered"
 //     ESP Notes starts as "TBD – awaiting assets: ..." for each row; it is only overwritten while it still holds
-//     the old Ian H. log text or is empty
+//     the old Ian H. log text (v7: an emptied cell stays empty)
 //   - "Assets Delivered" is a Yes / No drop-down
-//   - row heights and locks are rebuilt; BFS can edit only Reviewed?, BFS Notes and Assets Delivered
+//   - row heights and locks are rebuilt; BFS can edit only Reviewed?, the BFS Notes column(s) and Assets Delivered
 //   - removes the old note-log trigger (no longer used)
 
 const ISAIAH_EMAIL = 'isaiahmincher@gmail.com'; // can edit the locked columns too
@@ -44,6 +46,11 @@ function finder(sh) {
   const heads = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(norm);
   return (...keys) => { for (const k of keys) { const i = heads.findIndex((h) => h.startsWith(k)); if (i >= 0) return i + 1; } return 0; };
 }
+// Every BFS notes column (any header containing "bfs notes"), left to right.
+function bfsCols(sh) {
+  const heads = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(norm);
+  return heads.map((h, i) => (h.includes('bfs notes') ? i + 1 : 0)).filter(Boolean);
+}
 function need(f, ...keys) { const c = f(...keys); if (!c) throw new Error('Column not found: ' + keys.join(' / ')); return c; }
 
 function restructureTracker() {
@@ -61,8 +68,10 @@ function restructureTracker() {
   sh.getRange(1, need(f, 'delivered', 'assets delivered')).setValue('Assets Delivered');
   sh.getRange(1, need(f, 'status')).setValue('Status');
   f = finder(sh);
-  const bfsOld = f('bfs notes', 'add asset note');
-  if (bfsOld) {
+  const bfsOld = bfsCols(sh).length ? 0 : f('add asset note');
+  if (bfsCols(sh).length) {
+    // already there (v7: possibly several, e.g. old V.1 + current V.2): leave names and order alone
+  } else if (bfsOld) {
     sh.getRange(1, bfsOld).setValue('BFS Notes');
   } else {
     const c = f('esp notes');
@@ -76,14 +85,17 @@ function restructureTracker() {
   const order = ['bfs notes', 'esp notes', 'asset upload', 'assets delivered'];
   for (let i = 1; i < order.length; i++) {
     f = finder(sh);
-    const prev = f(order[i - 1]), cur = f(order[i]);
+    const bc = bfsCols(sh);
+    const at = (k) => (k === 'bfs notes' ? bc[bc.length - 1] || 0 : f(k));
+    const prev = at(order[i - 1]), cur = at(order[i]);
+    if (!prev || !cur) continue;
     if (cur !== prev + 1) sh.moveColumns(sh.getRange(1, cur), prev + 1);
   }
 
   // 4. Values and drop-downs.
   f = finder(sh);
   const idC = need(f, 'id'), st = need(f, 'status'), rev = need(f, 'reviewed');
-  const bfs = f('bfs notes'), esp = f('esp notes'), up = f('asset upload'), del = f('assets delivered');
+  const bfsAll = bfsCols(sh), esp = f('esp notes'), up = f('asset upload'), del = f('assets delivered');
   const ids = sh.getRange(2, idC, n).getValues().map((r) => String(r[0]).trim());
   const col = (c) => sh.getRange(2, c, n);
 
@@ -97,13 +109,15 @@ function restructureTracker() {
   eR.clearDataValidations();
   eR.setValues(eV.map((r, i) => {
     const v = String(r[0]).trim();
-    const old = !v || / · Ian H\.: /.test(v);
+    const old = / · Ian H\.: /.test(v); // v7: an emptied ESP Notes cell stays empty
     return [old && ESP_START[ids[i]] ? `TBD – awaiting assets: ${ESP_START[ids[i]]}` : r[0]];
   })).setWrap(true).setHorizontalAlignment('left').setVerticalAlignment('top');
 
-  const bR = col(bfs), bV = bR.getValues();
-  bR.clearDataValidations().setValues(bV.map((r) => [typeof r[0] === 'boolean' || /^(true|false)$/i.test(String(r[0])) ? '' : r[0]]))
-    .setWrap(true).setHorizontalAlignment('left').setVerticalAlignment('top');
+  for (const bc of bfsAll) {
+    const bR = col(bc), bV = bR.getValues();
+    bR.clearDataValidations().setValues(bV.map((r) => [typeof r[0] === 'boolean' || /^(true|false)$/i.test(String(r[0])) ? '' : r[0]]))
+      .setWrap(true).setHorizontalAlignment('left').setVerticalAlignment('top');
+  }
 
   const dR = col(del), dV = dR.getValues();
   dR.clearDataValidations();
@@ -117,7 +131,7 @@ function restructureTracker() {
   // 5. Colours.
   const L = (c) => sh.getRange(1, c).getA1Notation().replace(/\d+/g, '');
   const rule = (ranges, formula, color) => SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied(formula).setBackground(color).setRanges(ranges).build();
-  const assetCells = [col(bfs), col(esp), col(up), col(del)];
+  const assetCells = [...bfsAll.map(col), col(esp), col(up), col(del)];
   sh.setConditionalFormatRules([
     rule(assetCells, `=$${L(del)}2="Yes"`, GREEN),
     rule(assetCells, `=AND($${L(st)}2="Awaiting Assets",$${L(del)}2<>"Yes")`, ORANGE),
@@ -128,7 +142,7 @@ function restructureTracker() {
   ]);
   sh.autoResizeRows(2, n);
 
-  // 6. Locks: BFS can edit only Reviewed?, BFS Notes and Assets Delivered.
+  // 6. Locks: BFS can edit only Reviewed?, the BFS Notes columns and Assets Delivered.
   const me = Session.getEffectiveUser().getEmail();
   const lock = (p) => {
     p.addEditor(me);
@@ -138,8 +152,8 @@ function restructureTracker() {
     return p;
   };
   ss.getProtections(SpreadsheetApp.ProtectionType.SHEET).forEach((p) => p.remove());
-  lock(sh.protect().setDescription('Tracker: Vivid only, except Reviewed?, BFS Notes, Assets Delivered'))
-    .setUnprotectedRanges([col(rev), col(bfs), col(del)]);
+  lock(sh.protect().setDescription('Tracker: Vivid only, except Reviewed?, both BFS Notes columns, Assets Delivered'))
+    .setUnprotectedRanges([col(rev), ...bfsAll.map(col), col(del)]);
   const howTo = ss.getSheetByName('How to use');
   if (howTo) lock(howTo.protect().setDescription('How to use: Vivid only'));
 
@@ -151,7 +165,7 @@ function restructureTracker() {
 
 // ---- v6 (Ian, 17 Dec 2026): "Last updated (auto)" column ----
 // Simple trigger: runs on every manual edit, needs no authorisation.
-// When Ian or Isaiah edits a row (any column except Reviewed?, BFS Notes, Assets Delivered and the stamp itself),
+// When Ian or Isaiah edits a row (any column except Reviewed?, the BFS Notes columns, Assets Delivered and the stamp itself),
 // the row's "Last updated" cell gets the date/time + name, and its Reviewed? box is unticked so BFS sees there is
 // something new to review. Edits made through the Sheets API (the agents) do not fire onEdit: the agent writes the
 // stamp and unticks Reviewed? itself.
@@ -168,7 +182,7 @@ function onEdit(e) {
     const f = finder(sh);
     const stampC = f('last updated'), rev = f('reviewed'), idC = f('id');
     if (!stampC) return;
-    const skip = [stampC, rev, f('bfs notes'), f('assets delivered')].filter(Boolean);
+    const skip = [stampC, rev, ...bfsCols(sh), f('assets delivered')].filter(Boolean);
     let counts = false;
     for (let c = e.range.getColumn(); c <= e.range.getLastColumn(); c++) if (!skip.includes(c)) counts = true;
     if (!counts) return;
