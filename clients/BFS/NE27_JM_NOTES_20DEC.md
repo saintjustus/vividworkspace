@@ -348,6 +348,8 @@ The photo mocks are review mock-ups only: not preflighted, never to be rendered 
 Drive (Isaiah's OK, 21 Dec: copied from DEK-55993 through Google Drive for desktop, so the files count against Isaiah's storage, not Ian's): `VividWorkspace_Delivery/BFSNE27_Review_JM20DEC (drafts, not live)/`, beside `BFSNE27_Tracker`, not inside it.
 - `drafts 4606x1728/`: the five renders in the table above.
 - `photo mock-ups 2304x864/`: `<clip name> photo mock-up.mp4` for each (2304×864, 30 fps, same lengths).
-File sizes on Drive match the local files byte for byte (size check, no `rclone check`: rclone has no remote on this machine). No share links were made. Nothing is on Frame.io, the Sheet or the Content Board.
+File sizes on Drive match the local files byte for byte (size check, no `rclone check`: rclone has no remote on this machine). No share links were made on Drive. Nothing is on the Sheet or the Content Board.
+
+Frame.io (21 Dec, Agent B, on Ian's ask): the five drafts (4606×1728, the same files as on Drive) are in their own folder `Cylinder - JM 12-20 drafts (not live)` (1d14d9ef-1af8-42d5-a9ff-270b6fc0e7e7) at the BFS National Event 2027 project root, not in Content Tracker. Public share, downloads off: https://f.io/I9fCiWW1 (share 151adb60-6c4e-43e3-b112-8996038bf616). File ids: CYL-2 A v009 8ef8b9c9…, CYL-2 B v009 3a798443…, CYL-3 v006 4ff50ac1…, CYL-4 v007 da1cb7ce…, CYL-6 v007 4bd91391…. The photo mock-ups were not uploaded.
 
 Still open after round 2: section 5 items 1–6 and 8, plus (a) the level of the background motion, (b) the faster chases on CYL-6, (c) whether the angled footage opening on CYL-6 reads as a slash transition.
