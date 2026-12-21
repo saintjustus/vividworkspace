@@ -1,0 +1,290 @@
+# NE27 cylinder: Jack's notes of 20 Dec (JM | 12/20) and the rework scripts
+
+Source: the tracker Sheet, column **BFS Notes**, rows CYL-2, CYL-3, CYL-4 and CYL-6, read 20 Dec 2026 by Agent A (Isaiah's ask: new edits and renders from these notes, following Jack's structure and asset counts, his on-screen messaging as the main copy, scripts that stay close to the current concepts unless Jack says otherwise).
+
+Jack was looking at the live tracker clips: CYL-2 v007, CYL-3 v004 (S70), CYL-4 v005 (S72), CYL-6 v005 (S04 R5).
+
+**Nothing here is live.** New Figma frame copies only; sources untouched; no Frame.io, Sheet or Drive change until Ian or Isaiah says so (`NE27_STATUS.md`, rules).
+
+## 1. New frames (page NE27 Expo Cylinder, x 24400)
+
+| Row | New frame | From | Length | Draft clip name |
+|---|---|---|---|---|
+| CYL-2 (A) | `[A] S96_CYL-2A_NationalNetwork_R5_CapabilityFootprint` | map look of the live v007 (`305:43`), data from Jack's reference | 48 s | CYL-2 National Network A Capability Footprint v008 |
+| CYL-2 (B) | `[A] S97_CYL-2B_NationalNetwork_R5_MarketSpotlights` | `305:43` zooms + R3 (`330:49`) photo cards and video slots | about 66 s | CYL-2 National Network B Market Spotlights v008 |
+| CYL-3 | `[A] S98_CYL-3_AdvMfg_R7_FiveCategories` | S70 (`606:2`) drawings, S76 (`659:2`) video-centre idea | 48 s | CYL-3 Advanced Manufacturing v005 |
+| CYL-4 | `[A] S99_CYL-4_DesignEstimating_R7_PlanFrameModel` | S72 (`617:2`) plan artwork | 36 s | CYL-4 Design & Estimating v006 |
+| CYL-6 | `[A] S100_CYL-6_PeopleExpertise_R7_PanelsToFootage` | S04 R5 (`550:21`) angled panels | 42 s | CYL-6 People & Expertise v006 |
+
+Shared build rules: 2303×864 frame, two identical halves (1151.5 each) unless a script says otherwise, seam-safe; Dark Navy or blueprint Builder Blue ground, no white fields; no text or key content below y 734 (bottom 15 %); slow, eased motion, borders lead entrances, nothing vanishes abruptly, no slash transitions; Montserrat stands in for Brother 1816 (`_STANDIN` layers), Roboto Condensed for drawing annotations; brand palette only; Lottie-safe effects; every asset is a named slot (`VID_##…`, `IMG_##…`) so BFS footage drops in one for one.
+
+## 2. Scripts
+
+### CYL-2 A. National Capability Footprint (S96, 48 s)
+Jack: keep the map look, isolate and light up the locations of each value-added capability with a big count and the capability name; moments can be spread through the loop as transitions into that capability's footage. Messaging: COAST TO COAST. / NATIONAL RESOURCES. LOCAL EXPERTISE.
+
+| Time | Beat | On screen |
+|---|---|---|
+| 0–5 s | Map draws, every location ramps in west to east | **COAST TO COAST.** |
+| 5–12 | Capability 1: other ticks dim, its sites light with rings | **51** · READY-FRAME® LOCATIONS |
+| 12–19 | Capability 2 | **150** · COMPONENTS LOCATIONS |
+| 19–26 | Capability 3 | **137** · MILLWORK LOCATIONS |
+| 26–33 | Capability 4 | **49** · ENGINEERED WOOD PRODUCTS (EWP) LOCATIONS |
+| 33–40 | Capability 5 | **372** · INSTALLED SERVICES LOCATIONS |
+| 40–46 | All sites back on | **NATIONAL RESOURCES. LOCAL EXPERTISE.** + 550 Locations · 43 States · 29K+ Team Members |
+| 46–48 | Settle to the opening state (loop) | |
+
+Each capability moment ends on a small footage hand-off slot (`VID_CAP_##`) so it can cut into that capability's sequence. Each moment is self-contained (7 s) and can be lifted out on its own.
+
+Data: site positions and counts are taken from Jack's reference (capability-map-ne.lovable.app, "Updated August 2026"): Ready-Frame 51, Components 150, Millwork 137, EWP 49, Install Services 372; 550 locations, 43 states, 29K+ team members. **Working figures: Tait Langston (BFS) is to send verified counts and geographic data.** Our 16 Dec location sheet only carries one line of business per site, so it can't give these counts.
+
+### CYL-2 B. Market Spotlights (S97, about 66 s)
+Jack: keep the zooms and transitions; up to 6 markets, each with 1 identifier, about 2–4 video clips, up to 3 photos, optional descriptors (DESIGN / MANUFACTURE / DELIVER / INSTALL), optional attributed customer quote; some markets go to full-screen footage and don't come straight back to the map; vary the transitions.
+
+| Time | Beat | Slots |
+|---|---|---|
+| 0–4 s | Map home base, six market nodes pulse | |
+| 4–14 | Market 1: zoom in, identifier, descriptor chips, photo cards, then back to the map | 2 video, 3 photo, chips DESIGN · MANUFACTURE · DELIVER · INSTALL |
+| 14–24 | Market 2: zoom, identifier, then **full-screen footage**; cuts straight to market 3 | 3 video, 1 photo, chips MANUFACTURE · DELIVER |
+| 24–34 | Market 3: opens from footage, identifier over it, **customer quote**, then back to the map | 2 video, 2 photo, quote + attribution |
+| 34–44 | Market 4: zoom, identifier, photo cards side by side with a video slot | 2 video, 3 photo, chips DESIGN · INSTALL |
+| 44–54 | Market 5: zoom, straight to **full-screen footage** with the identifier | 4 video (sequence), chips DELIVER · INSTALL |
+| 54–62 | Market 6: slides in from market 5's footage, photo cards, back to the map | 2 video, 2 photo, chips DESIGN · MANUFACTURE |
+| 62–66 | Map home base, all six nodes lit | **NATIONAL RESOURCES. LOCAL EXPERTISE.** |
+
+Totals: 6 identifiers, 15 video slots, 11 photo slots, 1 quote. Market names are stand-ins (DALLAS, TX is Jack's own example) until BFS confirms the markets and descriptors.
+
+### CYL-3 Advanced Manufacturing (S98, 48 s)
+Jack: likes the blueprint look; wants identifiers, stats and footage much bigger, less dense; five categories (EWP and READY-FRAME® split); larger rotating panels, fewer at once, drawings that open into full-screen footage; READY-FRAME® shows two stats one after the other and its precut members move into place; Doors & Millwork leans on manufacturing, machining and pre-hung assembly; title block reads BUILDERS FIRSTSOURCE • ADVANCED MANUFACTURING; drawing labels as listed; unverified specs and dimensions simplified or removed.
+
+One category at a time, full height of each half (the same on both halves).
+
+| Time | Beat | On screen |
+|---|---|---|
+| 0–3 s | Headline on the blueprint ground | **MORE PRECISION. LESS WORK ON SITE.** |
+| 3–11 | 01, drawing traces on, stat lands, the sheet opens into footage | **01 \| TRUSSES** · **270K** Homes supplied annually · Roof Truss Elevation |
+| 11–19 | 02 | **02 \| WALL PANELS** · **12,600** Homes supplied annually · Wall Panel Elevation |
+| 19–27 | 03 | **03 \| ENGINEERED WOOD PRODUCTS (EWP)** · **40** EWP saws nationwide · Engineered Floor System |
+| 27–37 | 04, labelled precut members slide into the wall; two stats in turn | **04 \| READY-FRAME®** · **39% LESS LABOR.** then **25%+ FEWER FRAMING DAYS.** · Precut Framing Layout |
+| 37–45 | 05 | **05 \| DOORS & MILLWORK** · **10M+** Doors annually · Pre-Hung Door Elevation |
+| 45–48 | Headline returns, loop | **MORE PRECISION. LESS WORK ON SITE.** |
+
+Each category: 1 identifier, 1–2 stats, 1 video slot (`VID_01`–`VID_05`: truss plant, panel line, EWP saw, READY-FRAME® precut line, door shop: machining and pre-hung assembly). The READY-FRAME® drawing is our stand-in until BFS sends the assembled and exploded schematic vectors. READY-FRAME® stats are approved BFS messaging; the others await BFS verification.
+
+### CYL-4 Design & Estimating (S99, 36 s)
+Jack: the room-by-room plan with video reveals moves to HALL-3. CYL-4 becomes structural design and estimating: architectural floor plan → structural framing layout with a few material quantities → 3D structural model. Simple, immersive, minimal copy, no room labels or technical annotations.
+
+| Time | Beat | On screen |
+|---|---|---|
+| 0–8 s | The floor plan draws on (walls, doors, windows only) | step tag 01 FLOOR PLAN |
+| 8–18 | Framing layout draws over the dimmed plan: roof trusses, floor joists, beams; three quantities light up | step tag 02 STRUCTURAL LAYOUT · three quantity chips |
+| 18–27 | The layout lifts into the 3D structural model (full-half slot) | step tag 03 3D MODEL · `VID_01` 3D structural rendering / screen recording |
+| 27–33 | Headline and stat over the model | **SOLVE IT ON PAPER. NOT ON THE JOBSITE.** · **1,170+** Truss and component designers |
+| 33–36 | Back to the blueprint ground (loop) | |
+
+Slots: 1 headline, 1 stat, 1 floor plan (ours, to be replaced by BFS's), 1 framing layout / takeoff (ours, stand-in quantities), 1 3D rendering or screen recording (`VID_01`, stand-in), optional supporting footage `VID_02`. Quantities are stand-ins until BFS supplies a real takeoff.
+
+### CYL-6 People & Expertise (S100, 42 s)
+Jack: likes the angled panels; drop the job titles; a broader mix of candid photos and video (reviewing plans, walking jobsites, coordinating a delivery, talking solutions with builders); panels open into full-screen footage; the customer quote sits over footage long enough to read, then the closing headline; keep it separate from the map.
+
+| Time | Beat | Slots / on screen |
+|---|---|---|
+| 0–8 s | Four angled panels, candid photos, no titles | `IMG_01`–`IMG_04` |
+| 8–15 | Panels open into full-screen footage | `VID_01` (left half), `VID_02` (right half) |
+| 15–22 | A second set of four angled panels | `IMG_05`–`IMG_08` |
+| 22–34 | Full-screen footage with the quote and attribution (on screen 10 s) | `VID_03`, `VID_04` · “They’re supplying more than materials. They’re supplying knowledge and a relationship.” · Greg Karels \| Urban Constructors |
+| 34–40 | Closing headline over footage | `VID_05` · **EXPERTISE BEYOND THE PRODUCT.** |
+| 40–42 | Back to the first panels (loop) | |
+
+Totals: 8 photos, 5 video clips, 1 quote, 1 closing headline (Jack: 6–8 photos, 4–6 clips).
+
+## 3. Jack's notes, word for word
+
+### CYL-2 National Network
+> JM | 12/20
+> Would like to explore two distinct applications of the existing map treatment throughout the cylinder experience.
+>
+> A. NATIONAL CAPABILITY FOOTPRINT
+> ANTICIPATED ASSETS
+> - National location data by capability
+> - Verified location counts by capability
+> - BFS national footprint statistics
+> - Supporting footage and photography from other cylinder sequences, where appropriate
+>
+> ON-SCREEN MESSAGING
+> - COAST TO COAST.
+> - NATIONAL RESOURCES. LOCAL EXPERTISE.
+>
+> Capability categories:
+> - READY-FRAME®
+> - Components
+> - Millwork
+> - Engineered Wood Products (EWP)
+> - Installed Services
+>
+> Tait Langston from BFS to provide verified location counts and corresponding geographic data.
+>
+> CREATIVE DIRECTION
+> Like the existing map aesthetic and would like to build upon it by showcasing the geographic reach of our individual value-added capabilities.
+>
+> Explore animating the map to isolate and illuminate locations associated with each capability, accompanied by a prominent numerical count and capability identifier.
+>
+> These moments could be distributed throughout the cylinder loop, serving as transitions into corresponding capability footage and sequences.
+>
+> CREATIVE REFERENCE
+> https://capability-map-ne.lovable.app/
+>
+> Please reference the capability filtering functionality and corresponding geographic distribution. Retain the visual aesthetic of your existing map treatment. Figures shown in the reference are subject to BFS verification.
+>
+> # # #
+>
+> B. MARKET SPOTLIGHTS
+> Up to 6 featured markets. Anticipate the following per market:
+> - 1 market identifier (city/state or region)
+> - Approximately 2–4 video clips showcasing different capabilities
+> - Up to 3 supporting photos
+> - Optional short capability descriptors
+> - Optional attributed customer quote
+> Asset quantities and combinations will vary by market.
+>
+> ON-SCREEN MESSAGING
+> Market identifiers (e.g., DALLAS, TX) accompanied, where appropriate, by short capability descriptors such as:
+> - DESIGN
+> - MANUFACTURE
+> - DELIVER
+> - INSTALL
+> BFS to confirm final market selections and corresponding descriptors following review of available footage.
+>
+> CREATIVE DIRECTION
+> Like the existing geographic zooms and transitions. Use individual market spotlights to showcase the breadth of capabilities and customer relationships within that market. Multiple capabilities may be featured within a single market.
+>
+> Allow select market stories to transition into immersive, full-screen footage without immediately returning to the map. Vary transitions throughout the overall cylinder experience to avoid an overly repetitive map-based sequence.
+>
+> Where available, incorporate a short, attributed customer quote relevant to the featured market.
+>
+> Please advise on feasibility and any additional assets or data needed to accommodate both map treatments.
+
+### CYL-3 Advanced Manufacturing
+> JM | 12/20
+> ANTICIPATED ASSETS
+> 5 product categories, each consisting of 1 product identifier, 1–2 supporting statistics and at least 1 manufacturing video clip. Supporting photography available where appropriate. BFS will also provide a READY-FRAME® schematic reference.
+>
+> ON-SCREEN MESSAGING
+>
+> MORE PRECISION. LESS WORK ON SITE.
+>
+> 01 | TRUSSES
+> 270K
+> Homes supplied annually
+>
+> 02 | WALL PANELS
+> 12,600
+> Homes supplied annually
+>
+> 03 | ENGINEERED WOOD PRODUCTS (EWP)
+> 40
+> EWP saws nationwide
+>
+> 04 | READY-FRAME®
+> 39% LESS LABOR.
+> 25%+ FEWER FRAMING DAYS.
+>
+> 05 | DOORS & MILLWORK
+> 10M+
+> Doors annually
+>
+> READY-FRAME® statistics reflect previously approved BFS messaging. Remaining statistics are subject to final BFS verification. BFS is exploring additional EWP statistics.
+>
+> CREATIVE DIRECTION
+>
+> Like the blueprint concept and technical drawing aesthetic. Would like to see the product identifiers, statistics and manufacturing footage given significantly more prominence. The current treatment feels a little dense, particularly given the curvature of the cylinder and anticipated viewing distances.
+>
+> Please separate EWP and READY-FRAME® into two distinct categories, bringing the total to five.
+>
+> Open to exploring larger rotating panels, fewer categories appearing simultaneously or transitions from technical drawings into immersive, full-screen manufacturing footage.
+>
+> For READY-FRAME®, please allow for two statistics to appear sequentially, emphasizing labor efficiency and framing speed.
+>
+> For Doors & Millwork, emphasize manufacturing, machining and pre-hung door assembly to reinforce the overarching message of reducing work on the jobsite.
+>
+> BLUEPRINT COPY & TECHNICAL DETAILS
+>
+> Please replace “BUILDERS FIRSTSOURCE • COMPONENT DESIGN” with “BUILDERS FIRSTSOURCE • ADVANCED MANUFACTURING” across all five categories.
+>
+> Suggested illustration labels:
+> - TRUSSES | Roof Truss Elevation
+> - WALL PANELS | Wall Panel Elevation
+> - EWP | Engineered Floor System
+> - READY-FRAME® | Precut Framing Layout
+> - DOORS & MILLWORK | Pre-Hung Door Elevation
+> Please simplify or remove unverified technical specifications, dimensions and engineering annotations while retaining the visual character of the blueprints.
+>
+> READY-FRAME® CREATIVE REFERENCE
+> BFS will provide assembled and exploded schematic illustrations with editable vector files for reference. Please adapt these to your existing blueprint aesthetic.
+>
+> Explore animating the individually labeled, precut framing members into their corresponding positions. This will help visually distinguish READY-FRAME® from prefabricated wall panels while demonstrating the benefits of precision manufacturing.
+>
+> BFS to review final technical illustrations and messaging for accuracy prior to production.
+
+### CYL-4 Design & Estimating
+> JM | 12/20
+> ANTICIPATED ASSETS
+> - 1 headline
+> - 1 supporting statistic
+> - 1 architectural floor plan
+> - 1 structural framing layout or material takeoff
+> - 1 3D structural rendering or screen recording
+> - Supporting design and estimating footage, if needed
+>
+> ON-SCREEN MESSAGING
+> SOLVE IT ON PAPER. NOT ON THE JOBSITE.
+>
+> 1,170+
+> Truss and component designers
+>
+> CREATIVE DIRECTION
+> After further consideration, we think the existing floor plan treatment with individual room-by-room video reveals would be better suited to HALL-3 (Breadth of Offering).
+>
+> For CYL-4, we'd like to shift the focus toward structural design and estimating. Explore a simple animation that progresses from an architectural floor plan to a structural framing layout with select material quantities highlighted, ultimately transitioning into a 3D structural model of the home.
+>
+> The intent is to demonstrate how BFS helps builders plan, quantify materials and solve problems before construction begins.
+>
+> Keep the animation simple and immersive, with minimal supporting copy. No individual room labels or detailed technical annotations needed.
+>
+> BFS is working to source existing structural drawings, renderings and screen recordings to support this treatment.
+
+### CYL-6 People & Expertise
+> JM | 12/20
+> ANTICIPATED ASSETS
+> - 1 closing headline
+> - 1 attributed customer quote
+> - Approximately 4–6 video clips
+> - Approximately 6–8 supporting photos
+>
+> ON-SCREEN MESSAGING
+> “They’re supplying more than materials. They’re supplying knowledge and a relationship.”
+> Greg Karels | Urban Constructors
+>
+> Closing headline
+> EXPERTISE BEYOND THE PRODUCT.
+>
+> CREATIVE DIRECTION
+> Like the existing angled panel treatment. We may not have four strong photos for each of the four employee positions currently featured, particularly Custom Designer. We'd also like the flexibility to showcase additional roles, such as delivery drivers.
+>
+> Please remove the individual job titles and instead feature a broader mix of photography and video showcasing BFS team members applying their expertise and working alongside customers.
+>
+> Prioritize candid interactions and moments of collaboration, such as reviewing plans, walking jobsites, coordinating a delivery with a jobsite crew and discussing solutions with builders.
+>
+> Allow the angled panels to transition into immersive, full-screen footage. Introduce the customer quote over complementary footage, allowing sufficient time for the quote and attribution to be read before resolving to the closing headline.
+>
+> Keep this sequence independent of the map treatment to provide visual variety throughout the cylinder experience.
+
+## 4. Build record
+
+Nothing here is live: no Frame.io upload, no Sheet change, no Drive copy. Renders are local on DEK-55993 (`D:\MotionPipeline\renders\BFSNE27_Tracker\<ID theme>\`), with small previews and contact sheets in `D:\MotionPipeline\renders\BFSNE27_JM20DEC_review\`.
+
+| Frame | Node | Built | Preflight | Local render |
+|---|---|---|---|---|
+| `[A] S98_CYL-3_AdvMfg_R7_FiveCategories` | `737:6107` | 21 Dec, 48 s, two identical halves (`L_Half`, `R_Half`) | READY: 0 BLOCK, 0 WARN, 152 INFO (118 font, 34 pivot) | `CYL-3 Advanced Manufacturing v005.mp4`, Figma export, 4606×1728, 30 fps, 48.03 s |
+
+CYL-3 as built: headline 0–3 s and 45.2–48 s; categories at 3, 11, 19, 27 (10 s) and 37 s. In each, the identifier tab wipes on, the drawing traces on with its illustration label (dimension and callout text from S70 removed, dimension lines kept without numbers), then the drawing opens into the full-sheet `VID_0#_SLOT` with the stat at 200 px. Category 04: 23 labelled members (P, S, K, J, C, H, W tags) slide into a wall with a window opening; 39% LESS LABOR. then 25%+ FEWER FRAMING DAYS. Title block: BUILDERS FIRSTSOURCE • ADVANCED MANUFACTURING, sheet n / 05, the slogan. Stand-ins: Montserrat for Brother 1816, the READY-FRAME® drawing (BFS to send schematic vectors), all five video slots.
