@@ -4,19 +4,19 @@ Source: the tracker Sheet, column **BFS Notes**, rows CYL-2, CYL-3, CYL-4 and CY
 
 Jack was looking at the live tracker clips: CYL-2 v007, CYL-3 v004 (S70), CYL-4 v005 (S72), CYL-6 v005 (S04 R5).
 
-**Nothing here is live.** New Figma frame copies only; sources untouched; no Frame.io, Sheet or Drive change until Ian or Isaiah says so (`NE27_STATUS.md`, rules).
+**Nothing here is live.** New Figma frame copies only; sources untouched; no Frame.io or Sheet change, and nothing in the live `BFSNE27_Tracker` Drive folders, until Ian or Isaiah says so (`NE27_STATUS.md`, rules). On Isaiah's ask (21 Dec) the review copies are in their own Drive folder and on a Figma review page for Ian: see section 6.
 
 ## 1. New frames (page NE27 Expo Cylinder, x 24400)
 
 | Row | New frame | From | Length | Draft clip name |
 |---|---|---|---|---|
-| CYL-2 (A) | `[A] S96_CYL-2A_NationalNetwork_R5_CapabilityFootprint` | map look of the live v007 (`305:43`), data from Jack's reference | 48 s | CYL-2 National Network A Capability Footprint v008 |
-| CYL-2 (B) | `[A] S97_CYL-2B_NationalNetwork_R5_MarketSpotlights` | `305:43` zooms + R3 (`330:49`) photo cards and video slots | about 66 s | CYL-2 National Network B Market Spotlights v008 |
-| CYL-3 | `[A] S98_CYL-3_AdvMfg_R7_FiveCategories` | S70 (`606:2`) drawings, S76 (`659:2`) video-centre idea | 48 s | CYL-3 Advanced Manufacturing v005 |
-| CYL-4 | `[A] S99_CYL-4_DesignEstimating_R7_PlanFrameModel` | S72 (`617:2`) plan artwork | 36 s | CYL-4 Design & Estimating v006 |
-| CYL-6 | `[A] S100_CYL-6_PeopleExpertise_R7_PanelsToFootage` | S04 R5 (`550:21`) angled panels | 42 s | CYL-6 People & Expertise v006 |
+| CYL-2 (A) | `[A] S96_CYL-2A_NationalNetwork_R5_CapabilityFootprint` | map look of the live v007 (`305:43`), data from Jack's reference | 48 s | CYL-2 National Network A Capability Footprint v009 |
+| CYL-2 (B) | `[A] S97_CYL-2B_NationalNetwork_R5_MarketSpotlights` | `305:43` zooms + R3 (`330:49`) photo cards and video slots | 72 s (66 s planned) | CYL-2 National Network B Market Spotlights v009 |
+| CYL-3 | `[A] S98_CYL-3_AdvMfg_R7_FiveCategories` | S70 (`606:2`) drawings, S76 (`659:2`) video-centre idea | 48 s | CYL-3 Advanced Manufacturing v006 |
+| CYL-4 | `[A] S99_CYL-4_DesignEstimating_R7_PlanFrameModel` | S72 (`617:2`) plan artwork | 36 s | CYL-4 Design & Estimating v007 |
+| CYL-6 | `[A] S100_CYL-6_PeopleExpertise_R7_PanelsToFootage` | S04 R5 (`550:21`) angled panels | 42 s | CYL-6 People & Expertise v007 |
 
-Shared build rules: 2303×864 frame, two identical halves (1151.5 each) unless a script says otherwise, seam-safe; Dark Navy or blueprint Builder Blue ground, no white fields; no text or key content below y 734 (bottom 15 %); slow, eased motion, borders lead entrances, nothing vanishes abruptly, no slash transitions; Montserrat stands in for Brother 1816 (`_STANDIN` layers), Roboto Condensed for drawing annotations; brand palette only; Lottie-safe effects; every asset is a named slot (`VID_##…`, `IMG_##…`) so BFS footage drops in one for one.
+Shared build rules: 2303×864 frame, two identical halves (1151.5 each) unless a script says otherwise, seam-safe; Dark Navy or blueprint Builder Blue ground, no white fields; no text or key content below y 734 (bottom 15 %); slow, eased motion, borders lead entrances, nothing vanishes abruptly, no slash transitions; all type is Brother 1816, set as vector outlines from the glyph library (since round 2, 21 Dec: no Montserrat or Roboto Condensed stand-ins and no TEXT nodes in any of the five frames); quiet continuous background motion in every scene (round 2); brand palette only; Lottie-safe effects; every asset is a named slot (`VID_##…`, `IMG_##…`) so BFS footage drops in one for one.
 
 ## 2. Scripts
 
@@ -89,12 +89,12 @@ Jack: likes the angled panels; drop the job titles; a broader mix of candid phot
 
 | Time | Beat | Slots / on screen |
 |---|---|---|
-| 0–8 s | Four angled panels, candid photos, no titles | `IMG_01`–`IMG_04` |
+| 0–8 s | Four angled panels arrive one by one (round 2), candid photos, no titles | `IMG_01`–`IMG_04` |
 | 8–15 | Panels open into full-screen footage | `VID_01` (left half), `VID_02` (right half) |
-| 15–22 | A second set of four angled panels | `IMG_05`–`IMG_08` |
+| 15–22 | A second set of four angled panels, in and out one by one over the dimmed footage (round 2) | `IMG_05`–`IMG_08` |
 | 22–34 | Full-screen footage with the quote and attribution (on screen 10 s) | `VID_03`, `VID_04` · “They’re supplying more than materials. They’re supplying knowledge and a relationship.” · Greg Karels \| Urban Constructors |
 | 34–40 | Closing headline over footage | `VID_05` · **EXPERTISE BEYOND THE PRODUCT.** |
-| 40–42 | Back to the first panels (loop) | |
+| 40–42 | Back to the bare ground and rules (loop; round 2) | |
 
 Totals: 8 photos, 5 video clips, 1 quote, 1 closing headline (Jack: 6–8 photos, 4–6 clips).
 
@@ -279,9 +279,9 @@ Totals: 8 photos, 5 video clips, 1 quote, 1 closing headline (Jack: 6–8 photos
 >
 > Keep this sequence independent of the map treatment to provide visual variety throughout the cylinder experience.
 
-## 4. Build record
+## 4. Build record (round 1, 21 Dec; superseded by round 2 in section 6)
 
-Nothing here is live: no Frame.io upload, no Sheet change, no Drive copy. Renders are local on DEK-55993 (`D:\MotionPipeline\renders\BFSNE27_Tracker\<ID theme>\`), with small previews and contact sheets in `D:\MotionPipeline\renders\BFSNE27_JM20DEC_review\`.
+Round 1 versions (v008 / v008 / v005 / v006 / v006) stay on disk as they were. Renders are local on DEK-55993 (`D:\MotionPipeline\renders\BFSNE27_Tracker\<ID theme>\`), with small previews and contact sheets in `D:\MotionPipeline\renders\BFSNE27_JM20DEC_review\`.
 
 | Frame | Node | Built | Preflight | Local render |
 |---|---|---|---|---|
@@ -309,5 +309,45 @@ CYL-6 as built: 0–8 s `IMG_01`–`04` angled panels; 8–15 s footage `VID_01`
 4. CYL-4: the three takeoff quantities and their real numbers; who supplies the 3D structural rendering.
 5. CYL-4 to HALL-3: Jack wants the room-by-room plan with footage moved to HALL-3 Breadth of Offering. Not started.
 6. CYL-6: is the angled footage opening acceptable (N28, no slash transitions), or should each panel widen on its own?
-7. Type: CYL-2 A uses outlined Brother 1816; the other four use Montserrat as the stand-in. Which way should all five go?
+7. ~~Type: CYL-2 A uses outlined Brother 1816; the other four use Montserrat as the stand-in. Which way should all five go?~~ Answered by Isaiah 21 Dec: Brother 1816 on all five, done in round 2.
 8. Review copies on the Content Board: not added yet (each row's TO REVIEW band holds three at most, so adding these means dropping older copies).
+
+## 6. Round 2 (21 Dec): Isaiah's notes, review page, Drive copies
+
+Isaiah's notes on the round 1 drafts (21 Dec):
+1. Brother 1816 on every video, no Montserrat stand-ins.
+2. The CYL-6 opening sits still too long: bring each slot in one by one.
+3. Add simple overall movement with squares, lines and the existing background assets in every scene, so there is a feeling of continuous motion without it being distracting.
+4. Keep the six test markets on CYL-2 B until BFS approves which ones.
+5. Re-render, put the copies on Drive, and make a separate page for Ian with what changed (Jack's notes and these notes), what to look for, and a second render of each piece with real pictures already in the file beside the draft.
+
+| Frame | Node | Round 2 | Preflight (Agent A's run on the final state, MASTER_WIDTH 4606) | Render |
+|---|---|---|---|---|
+| S96 CYL-2 A | `740:1178` | 20 slot labels to Brother outlines (58 type outlines in all, 0 TEXT); 40 `Amb_` nodes per half (14 squares, 7 grid lines + 7 chases, slot edge chases); dot grid, map fill and base ticks breathe | READY: 0 BLOCK, 0 WARN, 70 INFO (pivot); 400 nodes, 0 duplicate names | `CYL-2 National Network A Capability Footprint v009.mp4`, 4606×1728, 30 fps, 1441 frames, 48.03 s |
+| S97 CYL-2 B | `738:2061` | 74 text nodes per half to Brother outlines (0 TEXT); identifiers 124 → 130, slogan 88 → 94, chips resized; 46 `L_Amb_` / `R_Amb_` nodes per half (12 squares, 6 lines + 6 chases, 2 edge chases, 18 card-border chases); map pushes in 7.0 → 7.43 on each city hold; dot grid drifts | READY: 0 BLOCK, 0 WARN, 38 INFO (pivot); 786 nodes; duplicate names only the inherited `L_FarDot` / `R_FarDot` ×108 | `CYL-2 National Network B Market Spotlights v009.mp4`, 4606×1728, 30 fps, 2161 frames, 72.03 s |
+| S98 CYL-3 | `737:6107` | 118 text nodes to Brother outlines (Roboto-origin labels re-fitted, tabs and outlines resized); groups `Amb_Under` (12 squares, 6 chases per half) and `Amb_Over` (6 sheet-border chases per half); grid and glows breathe | READY: 0 BLOCK, 0 WARN, 34 INFO (pivot); 790 nodes, 0 duplicate names | `CYL-3 Advanced Manufacturing v006.mp4`, 4606×1728, 30 fps, 1441 frames, 48.03 s |
+| S99 CYL-4 | `737:1528` | 28 text layers to Brother outlines, headline at 86; 12 squares + 8 line chases per half (`Amb_L_` / `Amb_R_`); grid breathes, glows and atmosphere squares drift | READY: 0 BLOCK, 0 WARN, 6 INFO (pivot); 697 nodes, 0 duplicate names | `CYL-4 Design & Estimating v007.mp4`, 4606×1728, 30 fps, 36.03 s |
+| S100 CYL-6 | `738:2` | Opening rebuilt (below); 44 Brother outline vectors, 0 TEXT; 24 `Amb_` nodes (14 squares along the angle, 6 chases beside the rules, 2 ground bands; depth lines and dividers breathe); scrim under quote and headline 0.55 → 0.72 | READY: 0 BLOCK, 0 WARN, 19 INFO (pivot); 219 nodes, 0 duplicate names | `CYL-6 People & Expertise v007.mp4`, 4606×1728, 30 fps, 1261 frames, 42.03 s |
+
+CYL-6 opening as rebuilt: frame 0 is bare ground and rules. `IMG_01`–`04` arrive at 0.2, 1.0, 1.8 and 2.6 s, each sliding 130 px along the panel angle over 1.4 s and fading in over 0.9 s, label 0.6 s later. After landing each slot drifts along the angle at 3 px/s and its picture area pushes in to 106 % until the footage wipe covers it (8–11.5 s). `IMG_05`–`08` arrive the same way at 15.0, 15.8, 16.6 and 17.4 s and leave one by one at 21.0–22.35 s, over the dimmed footage field (the field no longer closes and reopens). 40–41.9 s closes to bare ground. Known: the chase heads in this piece travel 90–120 px/s (the others stay under 40 px/s); the footage wipe crosses the `IMG_01`–`04` placeholder labels mid-word; with empty slots 12–14.2, 24–34 and 35.9–39.6 s are near-still except for the edge motion.
+
+Outline tool: `glyph2.mjs` (scratch tool, not in the repo) wrote a second move-to for the implicit line-to after a move-to, which drops the first point of about half the glyphs. Fixed 21 Dec. Checked: the S96 outlines placed in round 1 were not affected (their paths had been repaired when built; all 58 match the fixed tool's output); S97, S98 and S100 were composed straight from the glyph file with the implicit line-to handled; S99 used the fixed tool. A, M, N, K, V, W were checked at 400 % or in the 2× render on all five.
+
+Review page for Ian: Figma page **★ JM 12/20 Review (for Ian)** (`752:2`). One row per piece: notes on the left (`Row1_Notes`–`Row5_Notes`: what changed from Jack's notes, what changed from Isaiah's notes, questions for Ian, file names), the draft as `[A] REVIEW COPY …` in the middle, and `[A] PHOTO MOCK …` on the right with the photo and video slots filled from pictures already in the file.
+
+| Row | Review copy | Photo mock | Pictures used (source node) |
+|---|---|---|---|
+| CYL-2 A | `766:2` | `766:3915` | nailer `319:47`, staged load `469:6441`, kitchen `428:68`, warehouse forklift `319:59`, wall panel `329:239` |
+| CYL-2 B | `763:5` | `763:6290` | all 26 slots per half filled from the same set (kitchen, factory automation, truck, wall panel, crew, nailer, staged load, fleet, forklifts, crane, house, worker) |
+| CYL-3 | `762:2` | `762:4933` | Trusses `469:6441`, Wall Panels `329:239`, EWP `425:61`, READY-FRAME® `319:47`, Doors & Millwork `428:68` |
+| CYL-4 | `763:12717` | `763:17071` | model slot: house aerial `319:53` (a site photo, not a 3D model) |
+| CYL-6 | `767:2` | `767:1114` | `329:218`, `432:561`, `319:48`, `303:46`, `319:49`, `428:68`, `319:47`, `329:447`; footage `319:59`, `329:239`, `319:58`, `425:61`, `319:53` + `469:6441` |
+
+The photo mocks are review mock-ups only: not preflighted, never to be rendered as masters, and the picture choices are not proposals.
+
+Drive (Isaiah's OK, 21 Dec: copied from DEK-55993 through Google Drive for desktop, so the files count against Isaiah's storage, not Ian's): `VividWorkspace_Delivery/BFSNE27_Review_JM20DEC (drafts, not live)/`, beside `BFSNE27_Tracker`, not inside it.
+- `drafts 4606x1728/`: the five renders in the table above.
+- `photo mock-ups 2304x864/`: `<clip name> photo mock-up.mp4` for each (2304×864, 30 fps, same lengths).
+File sizes on Drive match the local files byte for byte (size check, no `rclone check`: rclone has no remote on this machine). No share links were made. Nothing is on Frame.io, the Sheet or the Content Board.
+
+Still open after round 2: section 5 items 1–6 and 8, plus (a) the level of the background motion, (b) the faster chases on CYL-6, (c) whether the angled footage opening on CYL-6 reads as a slash transition.
