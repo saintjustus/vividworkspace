@@ -353,3 +353,225 @@ File sizes on Drive match the local files byte for byte (size check, no `rclone 
 Frame.io (21 Dec, Agent B, on Ian's ask): the five drafts (4606×1728, the same files as on Drive) are in their own folder `Cylinder - JM 12-20 drafts (not live)` (1d14d9ef-1af8-42d5-a9ff-270b6fc0e7e7) at the BFS National Event 2027 project root, not in Content Tracker. Public share, downloads off: https://f.io/I9fCiWW1 (share 151adb60-6c4e-43e3-b112-8996038bf616). File ids: CYL-2 A v009 8ef8b9c9…, CYL-2 B v009 3a798443…, CYL-3 v006 4ff50ac1…, CYL-4 v007 da1cb7ce…, CYL-6 v007 4bd91391…. The photo mock-ups were not uploaded. Later on 21 Dec Ian asked to take the slanted CYL-6 People & Expertise off: removed from the share and moved to the unshared `_Archive (not shared)` folder, so the link now holds four drafts.
 
 Still open after round 2: section 5 items 1–6 and 8, plus (a) the level of the background motion, (b) the faster chases on CYL-6, (c) whether the angled footage opening on CYL-6 reads as a slash transition.
+
+## 7. Jack's hallway notes, word for word (read 21 Dec)
+
+Same Sheet column (now headed "(old) V.1 - BFS Notes"; the new "(Current) V.2 - BFS Notes" column is empty on every row). Read 21 Dec 2026 by Agent A. Drafts built from these are in section 9.
+
+### HALL-1 Evolving Capabilities
+> JM | 12/20
+> ANTICIPATED ASSETS
+> 1 headline, 1 video and 2 photos.
+>
+> ON-SCREEN MESSAGING
+>
+> AS THE WAY YOU BUILD EVOLVES, SO DO WE.
+>
+> CREATIVE DIRECTION
+> Like the existing blueprint treatment and headline hierarchy. Would like to see the architectural drawings give way to immersive, full-screen manufacturing footage. Let the footage demonstrate how our capabilities are evolving. No additional messaging needed.
+
+### HALL-2 Builder Audiences
+> JM | 12/20
+> ANTICIPATED ASSETS
+> 4 audience sets, each consisting of 1 audience identifier, 1 headline, 1 video and 2 photos. Shared opening and closing. No customer quotes needed.
+>
+> ON-SCREEN MESSAGING
+>
+> Opening
+> THERE IS NO ONE WAY TO BUILD.
+>
+> PRODUCTION
+> Every Day Matters.
+>
+> CUSTOM
+> Your Name Goes on Every Detail.
+>
+> REPAIR & REMODEL
+> Your Time Belongs on the Job.
+>
+> MULTIFAMILY
+> One Project. Not a Hundred Orders.
+>
+> Closing
+> BFS logo + Built for How You Build™
+>
+> CREATIVE DIRECTION
+> Like the existing rotating card concept and alternating full-screen reveals. Would like to see the cards increased in size and each full-screen image and corresponding headline held slightly longer. Keep each audience treatment simple and visually distinct. No supporting copy or statistics needed.
+
+### HALL-3 Breadth of Offering
+> JM | 12/20
+> ANTICIPATED ASSETS
+> 1 headline, approximately 8–12 video clips and 4–6 supporting photos across the following categories:
+> - Structural Framing & Components
+> - Windows & Exterior Doors
+> - Building Envelope & Outdoor Living
+> - Interior Doors & Millwork
+> - Cabinetry
+> - Finished Homes
+>
+> ON-SCREEN MESSAGING
+> WE BRING MORE OF THE JOB TOGETHER.
+>
+> CREATIVE DIRECTION
+> Really like the existing floor plan treatment developed for CYL-4 and would like to explore repurposing it for this sequence. Revealing products and finished applications within individual spaces of a home could be an effective way to showcase the breadth of our offering and reinforce the headline.
+>
+> Please remove individual room labels (e.g., WC, Bedroom 2) and unnecessary architectural dimensions and annotations.
+>
+> Use the floor plan as a starting point, allowing individual video reveals to expand into immersive, full-screen footage that takes advantage of the scale of the hallway LED wall. Avoid keeping footage confined to individual rooms for extended periods.
+>
+> No need to follow a chronological construction sequence or give each category equal screen time. Prioritize visual impact and variety. No individual product labels or supporting copy needed.
+>
+> Please advise on the feasibility of adapting this treatment to the hallway LED dimensions.
+
+### HALL-4 National Scale & Local Expertise
+> JM | 12/20
+> ANTICIPATED ASSETS
+> 1 headline, approximately 4–6 video clips and 2–4 supporting photos featuring:
+> - BFS facilities and lumberyards
+> - Delivery fleets
+> - Aerial footage of operations
+> - BFS team members working with customers
+> - Local expertise and jobsite interactions
+>
+> ON-SCREEN MESSAGING
+> NATIONAL RESOURCES. LOCAL EXPERTISE.
+>
+> CREATIVE DIRECTION
+> Contrast expansive aerial footage of our facilities, lumberyards and delivery fleets with more intimate footage of our people working alongside builders. Convey both the scale of our organization and the personal relationships we have with our customers.
+>
+> Prioritize immersive, full-screen imagery with minimal graphic overlays. No additional messaging or statistics needed.
+>
+> Ian to share the first cut for review once ready.
+
+### HALL-5 Sponsor Recognition
+> JM | 12/20
+> ANTICIPATED ASSETS
+> 1 shared thank-you headline and approved sponsor logos organized by sponsorship tier. Tait Langston from BFS to confirm final sponsor roster and outstanding logo files.
+>
+> ON-SCREEN MESSAGING
+> THANK YOU TO OUR SPONSORS
+>
+> Retain individual sponsorship tier designations. Please hold on the “Outside Booth” designation pending confirmation from Events.
+>
+> CREATIVE DIRECTION
+> Like the existing clean, consistent treatment. Please keep all sponsorship tiers together in one continuous sequence on both walls to ensure suppliers can easily capture their recognition.
+>
+> Prioritize logo visibility, adequate hold times and consistent sizing within each tier. Please revisit the Bronze tier to ensure individual logos are sufficiently large and recognizable.
+>
+> BFS FOLLOW-UP
+> - The Forest City Trading Group (FCTG) logo
+> - All Weather Woods / Humboldt Sawmill logo
+> - Higher-resolution or vector Frameport logo
+> - Confirmation of correct Würth logo and business designation
+> - Confirmation of final sponsorship tiers and roster
+
+## 8. Jack's notes on the other rows, word for word (read 21 Dec; nothing built from these)
+
+Recorded so they are not lost. No one has asked Agent A to act on them.
+
+### CYL-1 Enterprise Capabilities
+> JM | 12/20
+> ANTICIPATED ASSETS
+> 6 capability sets, each consisting of 1 capability identifier, 1 video clip and up to 2 supporting photos. Shared closing headline and brand lockup.
+>
+> ON-SCREEN MESSAGING
+> - DESIGN & ESTIMATING
+> - LUMBER & BUILDING MATERIALS
+> - ADVANCED MANUFACTURING
+> - DELIVERY & LOGISTICS
+> - INSTALLED SERVICES
+> - DIGITAL SOLUTIONS
+>
+> Closing headline
+> OUR CAPABILITIES. YOUR COMPETITIVE ADVANTAGE.
+>
+> BFS logo + Built for How You Build™
+>
+> CREATIVE DIRECTION
+> Like the overall concept of connecting our capabilities. Would like to revisit the connecting line, as the current peaks and valleys could unintentionally suggest fluctuations in performance or service levels. Please explore an alternative treatment that communicates connectivity across our capabilities.
+>
+> This sequence should serve as an introduction to the breadth of what BFS offers. Prioritize the capability names and imagery, ensuring the longer identifiers remain legible. No supporting descriptions or statistics needed.
+
+### CYL-5 Delivery & Installed Services
+> JM | 12/20
+> ANTICIPATED ASSETS
+> - 1 headline
+> - 1 supporting statistic
+> - 2–3 delivery video clips
+> - 2–3 installation video clips
+> - 2–4 supporting photos total
+> - 1 optional attributed customer quote
+>
+> ON-SCREEN MESSAGING
+> WE DON'T STOP AT DELIVERY.
+>
+> 59 MARKETS
+> Offering installed services
+>
+> CREATIVE DIRECTION
+> Use delivery as the setup for introducing our installed services capabilities. Open with compelling footage of our fleet, materials being delivered and trucks arriving at jobsites.
+>
+> Introduce the headline as a transition into full-screen footage of our installation crews at work, followed by the supporting statistic.
+>
+> Prioritize visually compelling footage and allow installed services to be the focal point of the sequence. Keep supporting graphics and messaging to a minimum.
+
+### CYL-7 Digital Solutions
+> JM | 12/20
+> ANTICIPATED ASSETS
+> - 1 headline
+> - 3 to 4 high-resolution screen recordings, one per digital capability
+>
+> ON-SCREEN MESSAGING
+> MORE CONTROL OVER EVERY JOB.
+>
+> Product identifiers:
+> - myBLDR
+> - Digs
+> - Paradigm Vendo
+> - Fourth digital capability TBD
+>
+> CREATIVE DIRECTION
+> Would like to introduce the digital interfaces earlier in the sequence and increase their prominence. Allow each platform to occupy a larger portion of the screen, highlighting a visually engaging feature or interaction.
+>
+> Explore zooming into specific areas of each interface to emphasize functionality and improve visibility. Avoid relying on attendees being able to read individual interface elements.
+>
+> Keep each demonstration brief and easy to understand without audio. No additional supporting copy or statistics needed.
+>
+> Please allow flexibility to accommodate three or four digital capabilities, pending final asset selection.
+>
+> BFS FOLLOW-UP
+> Jack has requested high-resolution screen recordings for myBLDR, Digs and Paradigm Vendo. We're also exploring a fourth digital capability to feature.
+
+### HALO-1 Halo: Fleet Loop
+> JM | 12/20
+> ANTICIPATED ASSETS
+> - Builders FirstSource logo
+> - Built for How You Build™ brand lockup
+> - 1 BFS-branded delivery truck (side profile)
+> - 1 additional piece of equipment, preferably a forklift carrying trusses or packaged building materials
+>
+> ON-SCREEN MESSAGING
+> Builders FirstSource logo + Built for How You Build™
+>
+> No additional messaging or statistics needed.
+>
+> CREATIVE DIRECTION
+> Would like to prioritize the fleet loop concept for the overhead halo. Envision a continuous, seamless rotation of photographic cutouts of actual BFS-branded delivery trucks and equipment traveling around the perimeter, interspersed with prominent BFS logos and Built for How You Build™ lockups.
+>
+> Keep the movement relatively slow and the individual elements large and recognizable from a distance. Ensure BFS branding remains visible from multiple vantage points throughout the rotation.
+>
+> The halo should complement the activity on the cylinder below without competing for attention.
+>
+> Please confirm preferred file format, resolution and whether you'd like BFS to provide isolated images with transparent backgrounds or original photography for your team to prepare.
+
+### HALO-2 Halo: Stat Conveyor
+> JM | 12/20
+> STATUS
+> On hold.
+>
+> CREATIVE DIRECTION
+> We'd like to prioritize HALO-1 (Fleet Loop) as the primary treatment for the overhead halo.
+>
+> Given the amount of messaging and supporting statistics being incorporated into the Mission Control cylinder, we'd prefer to keep the overhead halo focused on prominent BFS branding and the movement of our fleet and equipment.
+>
+> Please hold further development of the Stat Conveyor for now. We can revisit once we've reviewed the fleet loop and how the two displays work together.
