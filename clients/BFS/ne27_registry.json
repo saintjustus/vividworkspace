@@ -1,7 +1,7 @@
 {
   "_about": "NE27 content tracker registry: machine-readable source of truth (audit 3.2). Human view: NE27_STATUS.md. Update this file with every state change, then run scripts/ne27-audit.mjs.",
-  "updated": "2026-12-18",
-  "updated_by": "Agent B",
+  "updated": "2026-12-21",
+  "updated_by": "Agent A",
   "id_map": {
     "H1": "HALL-1",
     "H2": "HALL-2",
@@ -731,7 +731,18 @@
           "name": "[A] S04_R6_MissionControl_R3"
         }
       ],
-      "candidates": [],
+      "candidates": [
+        {
+          "page": "40:4",
+          "id": "740:1178",
+          "name": "[A] S96_CYL-2A_NationalNetwork_R5_CapabilityFootprint"
+        },
+        {
+          "page": "40:4",
+          "id": "738:2061",
+          "name": "[A] S97_CYL-2B_NationalNetwork_R5_MarketSpotlights"
+        }
+      ],
       "board": {
         "section": "469:7333",
         "copies": [
@@ -792,7 +803,13 @@
           "name": "[B] S70_CYL-3C_AdvMfg_FourLines"
         }
       ],
-      "candidates": [],
+      "candidates": [
+        {
+          "page": "40:4",
+          "id": "737:6107",
+          "name": "[A] S98_CYL-3_AdvMfg_R7_FiveCategories"
+        }
+      ],
       "board": {
         "section": "469:11545",
         "copies": [
@@ -874,7 +891,13 @@
           "name": "[B] S72_CYL-4_DesignEstimating_Blueprint_R5_RealPlan"
         }
       ],
-      "candidates": [],
+      "candidates": [
+        {
+          "page": "40:4",
+          "id": "737:1528",
+          "name": "[A] S99_CYL-4_DesignEstimating_R7_PlanFrameModel"
+        }
+      ],
       "board": {
         "section": "469:12459",
         "copies": [
@@ -984,7 +1007,13 @@
           "name": "[B] S04_CYL-6_PeopleQuadrants_R5"
         }
       ],
-      "candidates": [],
+      "candidates": [
+        {
+          "page": "40:4",
+          "id": "738:2",
+          "name": "[A] S100_CYL-6_PeopleExpertise_R7_PanelsToFootage"
+        }
+      ],
       "board": {
         "section": "469:18218",
         "copies": [

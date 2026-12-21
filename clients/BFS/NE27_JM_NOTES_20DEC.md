@@ -285,6 +285,29 @@ Nothing here is live: no Frame.io upload, no Sheet change, no Drive copy. Render
 
 | Frame | Node | Built | Preflight | Local render |
 |---|---|---|---|---|
+| `[A] S96_CYL-2A_NationalNetwork_R5_CapabilityFootprint` | `740:1178` | 21 Dec, 48 s, two identical halves | READY: 0 BLOCK, 0 WARN, 90 INFO (70 pivot, 20 font) | `CYL-2 National Network A Capability Footprint v008.mp4`, 4606×1728, 30 fps, 48.03 s |
+| `[A] S97_CYL-2B_NationalNetwork_R5_MarketSpotlights` | `738:2061` | 21 Dec, 72 s, two identical halves | READY: 0 BLOCK, 0 WARN (INFO: font and pivot notes) | `CYL-2 National Network B Market Spotlights v008.mp4`, 4606×1728, 30 fps, 72.03 s |
 | `[A] S98_CYL-3_AdvMfg_R7_FiveCategories` | `737:6107` | 21 Dec, 48 s, two identical halves (`L_Half`, `R_Half`) | READY: 0 BLOCK, 0 WARN, 152 INFO (118 font, 34 pivot) | `CYL-3 Advanced Manufacturing v005.mp4`, Figma export, 4606×1728, 30 fps, 48.03 s |
+| `[A] S99_CYL-4_DesignEstimating_R7_PlanFrameModel` | `737:1528` | 21 Dec, 36 s, two identical halves | READY: 0 BLOCK, 0 WARN, 32 INFO (28 font, 4 pivot) | `CYL-4 Design & Estimating v006.mp4`, 4606×1728, 30 fps, 36.03 s |
+| `[A] S100_CYL-6_PeopleExpertise_R7_PanelsToFootage` | `738:2` | 21 Dec, 42 s | READY: 0 BLOCK, 0 WARN, 40 INFO (font) | `CYL-6 People & Expertise v006.mp4`, 4606×1728, 30 fps, 42.03 s |
 
 CYL-3 as built: headline 0–3 s and 45.2–48 s; categories at 3, 11, 19, 27 (10 s) and 37 s. In each, the identifier tab wipes on, the drawing traces on with its illustration label (dimension and callout text from S70 removed, dimension lines kept without numbers), then the drawing opens into the full-sheet `VID_0#_SLOT` with the stat at 200 px. Category 04: 23 labelled members (P, S, K, J, C, H, W tags) slide into a wall with a window opening; 39% LESS LABOR. then 25%+ FEWER FRAMING DAYS. Title block: BUILDERS FIRSTSOURCE • ADVANCED MANUFACTURING, sheet n / 05, the slogan. Stand-ins: Montserrat for Brother 1816, the READY-FRAME® drawing (BFS to send schematic vectors), all five video slots.
+
+CYL-2 A as built: map outline reveals west to east (rectangle mask; Figma refuses a trim on this outline), COAST TO COAST. stacked, then as a one-line header through the five 7 s capability moments (dimmed base ticks, lit sites with halos and rings, count at about 166 px cap height, identifier, `VID_CAP_01`–`05` slot for the last 3 s of each). 40–46 s: NATIONAL RESOURCES. LOCAL EXPERTISE. with 550 / 43 / 29K+. Sites are Jack's reference points projected with Albers USA and fitted to the cloned v007 outline, merged to 46 / 88 / 84 / 42 / 164 ticks (249 for all locations); on-screen counts are the reference's displayed figures. Alaska and Hawaii sites are left out (the map has no insets). The reference data holds 137 Components and 138 Millwork points while the app displays 150 and 137. Headline, count and stat type is outlined Brother 1816 from the file's glyph library; slot labels are Montserrat.
+
+CYL-2 B as built (72 s, not the planned 66 s): map home 0–3 s; DALLAS, TX 3–14.3 (2 video, 3 photo, four chips); ORLANDO, FL 14.4–25.4 (3 video, 1 photo, to full-screen footage); DENVER, CO 25.4–37.1 (opens from footage, 2 video, 2 photo, quote slot); SALT LAKE CITY, UT 37.2–48.5 (2 video, 3 photo); ATLANTA, GA 48.6–59.8 (4 full-screen video); CHARLOTTE, NC 59.8–68.7 (2 video, 2 photo); map home with the slogan to 72 s. All six market names, the chip choices and the quote ("CUSTOMER QUOTE PLACEHOLDER", "Name | Company") are stand-ins; all 26 asset slots are empty placeholders.
+
+CYL-4 as built: 0–8 s the S72 plan with walls, doors and windows only (a south wall and four south windows were added, because the S72 plan ran off the bottom of the frame); 8–18 s the plan dims to 30 % and a perimeter, two bearing lines, 36 truss lines and one girder draw on, with chips `XX` ROOF TRUSSES, `X,XXX LF` WALL PLATE, `XXX` WALL PANELS at 11.6, 13.4 and 15.2 s; 18–27 s `VID_01_3D_Structural_Model_SLOT` with a vector axonometric wireframe as the stand-in; 27–33 s SOLVE IT ON PAPER. NOT ON THE JOBSITE. and 1,170+ Truss and component designers; clear by 34.6 s. No floor joists are drawn (single-storey plan). The framing layout is illustrative, not engineered.
+
+CYL-6 as built: 0–8 s `IMG_01`–`04` angled panels; 8–15 s footage `VID_01` / `VID_02` opens from each half's centre rule along the panel angle over 3.5 s; 15–22 s `IMG_05`–`08`; 22–34 s `VID_03` / `VID_04` with the quote fully on 24.0–34.1 s; 34–40 s `VID_05` with EXPERTISE BEYOND THE PRODUCT. fully on 35.8–39.5 s; 40–42 s back to the opening panels. Panels, rules and ground were redrawn as vectors to match 550:21 (not cloned). The opening is one footage field per half, not each panel widening on its own.
+
+## 5. Open questions (21 Dec)
+
+1. CYL-2: one clip or two? It is built as two frames (A capability footprint, B market spotlights), as Jack's note sets out two sequences.
+2. CYL-2 B: which six markets, and in what order? Is 72 s acceptable?
+3. CYL-2 A: verified capability counts and site data from Tait Langston; Alaska and Hawaii insets or not; two capabilities share Safety Green.
+4. CYL-4: the three takeoff quantities and their real numbers; who supplies the 3D structural rendering.
+5. CYL-4 to HALL-3: Jack wants the room-by-room plan with footage moved to HALL-3 Breadth of Offering. Not started.
+6. CYL-6: is the angled footage opening acceptable (N28, no slash transitions), or should each panel widen on its own?
+7. Type: CYL-2 A uses outlined Brother 1816; the other four use Montserrat as the stand-in. Which way should all five go?
+8. Review copies on the Content Board: not added yet (each row's TO REVIEW band holds three at most, so adding these means dropping older copies).
