@@ -657,3 +657,34 @@ Photo mock renders (review only, never masters; the HALL-3 mock would BLOCK in p
 ### Still open after round 3
 
 The numbered questions for Ian are in each row's notes on page `793:5`. Section 5 items and Jack's follow-up list for HALL-5 (FCTG logo, All Weather Woods / Humboldt Sawmill logo, Frameport vector, Würth designation, final tiers, Outside Booth designation) are unchanged. Jack's notes on CYL-1, CYL-5, CYL-7, HALO-1 and HALO-2 (section 8) are recorded and not acted on.
+
+## 10. Round 3 revision (21 Dec): Isaiah's notes on the round 3 drafts (in progress)
+
+Isaiah's notes, word for word: "Notes for revision. There are some artifacting on the line animations that are making the lines bolden quickly over time making it look like there appearing and disappearing. Particularly on the a frame point outs on hal-1 and the border framing on cyl-6. Verify if its a figma artificial an animation error or something that was keyframed and fix it. What is the last slide of sponsors with no tier at the end of slide is that purposeful? For the Hal-2 carousel make sure the cards aren't obstructing one another in the animation or keeps transparency. The center card should always be on the foreground. Make it a 3d animation so they revolve around a point and don't need to disappear. Make the switch between the choices (production, custom multifamily, etc) more seamless with should be one side does one and the other side does the same one next. Making it look like it the scenes transition around the cylinder. (.i.e one side does production, production moves to the other side. and then previous side transitions into custom) Add background motion to the hallway scenes."
+
+Later the same day: "Correction don't do background animations for the sponsor content".
+
+Isaiah's answers to Agent A's questions:
+1. HALL-2 revolve: built in Figma (cards on a ring, front/back swap at the sides, no transparency, centre card always on top, cards stay facing forward), not true 3D in code or Figma 3D transforms.
+2. HALL-2 relay: West leads; the whole scene relays (cards, full-screen picture, headline).
+3. HALL-5 last slide (the 11 Outside Booth sponsors with the tier words hidden per Jack's hold): keep it, flagged for Ian.
+4. Background motion: clearly visible on HALL-1 to HALL-4; none on HALL-5 (his correction).
+
+### The line flicker: what it is
+
+Checked on the keyframes and on the renders frame by frame (crop around one line, peak contrast and width per frame):
+- **HALL-1 (S103):** no keyframes on stroke weight or opacity of the truss and dimension lines. The lines are 1.1–1.5 px hairlines inside groups that keep scaling slowly while the drawing is at rest (`W_Z1_Mid_TrussDetail` 1.00 → 1.04 over 15.6–21 s; `W_Z1_Mid_HouseElevation` and `W_Z0_Far_Sheet` 1.00 → 1.05 / 1.02 over 0–12.6 s; `W_Amb_Paper` too). Each line creeps across pixel boundaries and the renderer draws it as one sharp pixel, then two soft ones: measured on v005, a truss extension line flips between peak contrast 127 and 203 and width 1 and 2 px every 3–6 frames. An animation cause (the slow push-in on hairlines) showing as a render artifact; not a Figma fault, not keyframed thickness.
+- **CYL-6 (S102):** two keyframed causes. `Wide_L/R_Outline_Chase` is a 3 px stroke travelling over the 2 px footage border, so the border thickens where it passes. `Q1…Q4_Card_Outline_Hulu` (2 px) drift 6 px / 5 px over 11 s against their cards; the 2× render itself is steady (width 3–5 px, contrast 108–116), so this one shows when the clip is viewed below full size.
+
+### The no-creep rule (applied to all drafts in this revision)
+
+1. A layer with a thin hard edge (stroke ≤ 4 px, thin rectangles, small dots and outlines) never moves slowly for a sustained time. It holds still at whole-pixel positions or moves fast (about 2 px per frame or more at 1×) in a short eased move. A straight line sliding along its own length is fine.
+2. Lines get their life from trim path (draw-on, chases) and opacity. A highlight along a line or border has the same stroke weight as that line: brighter, never thicker.
+3. Slow continuous drift goes only on soft things: fill-only shapes with soft or blurred edges, large soft gradients and light bands, pictures inside static masks.
+4. Check by measurement on the render, at full size and scaled to about 1536 px wide: the peak contrast of a line during a hold stays near constant.
+
+Agent A's audit of the other cylinder drafts found the same class in milder form: S101 (4 px swap light on the card border, slowly drifting small squares), S97 (the map rig with 0.86 px state borders drifts and pushes in slowly; the dot grid drifts one pixel every 2 s). S96 and S99: only brief moves and tiny low-contrast squares; measured, not changed unless the numbers say so.
+
+### In progress (results go in this section when the builds report)
+
+HALL-1 S103 (no-creep fix, background motion), CYL-6 S102 (border fix), HALL-2 new frame S108 `R10_RevolveRelay` (revolve, West-to-South relay, background motion), HALL-3 S105 (plan holds still and travels in fast moves, background motion), HALL-4 S106 (audit, background motion), HALL-5 S107 (no change; audit only), CYL-3 S101 and CYL-2 B S97 (no-creep fixes). Next new frame after S108 is S109.
