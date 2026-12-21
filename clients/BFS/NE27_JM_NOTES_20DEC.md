@@ -1,10 +1,10 @@
-# NE27 cylinder: Jack's notes of 20 Dec (JM | 12/20) and the rework scripts
+# NE27: Jack's notes of 20 Dec (JM | 12/20) and the rework scripts (cylinder, then hallway)
 
 Source: the tracker Sheet, column **BFS Notes**, rows CYL-2, CYL-3, CYL-4 and CYL-6, read 20 Dec 2026 by Agent A (Isaiah's ask: new edits and renders from these notes, following Jack's structure and asset counts, his on-screen messaging as the main copy, scripts that stay close to the current concepts unless Jack says otherwise).
 
 Jack was looking at the live tracker clips: CYL-2 v007, CYL-3 v004 (S70), CYL-4 v005 (S72), CYL-6 v005 (S04 R5).
 
-**Nothing here is live.** New Figma frame copies only; sources untouched; no Frame.io or Sheet change, and nothing in the live `BFSNE27_Tracker` Drive folders, until Ian or Isaiah says so (`NE27_STATUS.md`, rules). On Isaiah's ask (21 Dec) the review copies are in their own Drive folder and on a Figma review page for Ian: see section 6.
+**Nothing here is live.** New Figma frame copies only; sources untouched; no Frame.io or Sheet change, and nothing in the live `BFSNE27_Tracker` Drive folders, until Ian or Isaiah says so (`NE27_STATUS.md`, rules). On Isaiah's ask (21 Dec) the review copies are in their own Drive folder and on a Figma review page for Ian: see section 6. **Round 3 (section 9) supersedes the CYL-3 and CYL-6 drafts below (S98, S100) with S101 and S102 on the in-review layouts, and adds the five hallway drafts S103–S107 from the notes in section 7.**
 
 ## 1. New frames (page NE27 Expo Cylinder, x 24400)
 
@@ -575,3 +575,85 @@ Recorded so they are not lost. No one has asked Agent A to act on them.
 > Given the amount of messaging and supporting statistics being incorporated into the Mission Control cylinder, we'd prefer to keep the overhead halo focused on prominent BFS branding and the movement of our fleet and equipment.
 >
 > Please hold further development of the Stat Conveyor for now. We can revisit once we've reviewed the fleet loop and how the two displays work together.
+
+## 9. Round 3 (21 Dec): in-review layouts for CYL-3 and CYL-6, the five hallway drafts, new review page
+
+Isaiah's notes (21 Dec), word for word: "For cyl-3 reference the 4 card layout in the in review content piece and the same for cyl -6 instead of the slanted cards reference the in-review layout color way and gradients. Also do the new hallway notes jack outlined. Always reference the in-review option on the content board as that's the most updated version."
+
+Standing rule from this: **a rework starts from the version in the To Review band of the Content Board** (the Confirmed concept only where nothing is in review), not from the live tracker clip.
+
+Isaiah's answers to Agent A's questions (21 Dec):
+1. CYL-3: four cards on screen as in S76; the five categories rotate through them one swap at a time; one card at a time opens bigger for footage and stat.
+2. HALL-4: build a footage slot template with the headline NATIONAL RESOURCES. LOCAL EXPERTISE.; Ian or BFS drop the footage in later.
+3. HALL-5: on a copy of S95; S95 and the live clip stay untouched.
+4. Review: "do an entirely new JM1220 review page with all included assets for this round, even the previous cylinder ones you did."
+
+Starting points taken from the Content Board: CYL-3 `[B] S76` (659:2), CYL-6 `[B] S78` (666:2), HALL-2 `[B] S91` (670:6400), HALL-3 the plan of CYL-4 `[B] S77` (662:7203) with the headline position of `[B] S92`, HALL-4 `[B] S93` (670:10562). HALL-1 and HALL-5 have nothing in review, so they start from the Confirmed S54 (503:2) and S95 (701:4491). All sources were only read and cloned from; none was edited.
+
+### New frames
+
+Cylinder frames are on page NE27 Expo Cylinder at x 27100; hallway frames on page NE27 Hallway Combined at x 44700. Preflight numbers are Agent A's own run of the `figma/preflight.js` v2 logic on the final state of each frame (MASTER_WIDTH 4606 cylinder, 12096 hallway). No frame has a visible TEXT node: all type is Brother 1816 outlines. Renders are Figma exports (30 fps), local on DEK-55993 under `D:\MotionPipeline\renders\BFSNE27_Tracker\<ID theme>\`.
+
+| Row | Frame | Node | Length | Preflight | Render |
+|---|---|---|---|---|---|
+| CYL-3 | `[A] S101_CYL-3_AdvMfg_R8_FourCards_FiveRotate` | `797:15943` | 68 s | READY: 0 BLOCK, 0 WARN, 0 INFO; 553 nodes, 0 duplicate names | `CYL-3 Advanced Manufacturing v007.mp4`, 4606×1728, 2041 frames |
+| CYL-6 | `[A] S102_CYL-6_PeopleExpertise_R8_FrostedQuadrants` | `797:3534` | 44 s | READY: 0 BLOCK, 23 WARN (all raster image fills, stand-in pictures), 48 INFO; 136 nodes | `CYL-6 People & Expertise v008.mp4`, 4606×1728, 1321 frames |
+| HALL-1 | `[A] S103_HALL-1_EvolvingCapabilities_R9_DrawingsToFootage` | `795:28611` | 31.5 s | READY: 0 BLOCK, 3 WARN (animated layer blur on `W_IMG_01_Slot`, `S_IMG_02_Slot`, `S_VID_01_Window`, inherited from S54), 9 INFO; 294 nodes | `HALL-1 Evolving Capabilities v005.mp4`, 4032×1024, 946 frames |
+| HALL-2 | `[A] S104_HALL-2_BuilderAudiences_R9_LargerCards` | `797:13382` | 48 s | READY: 0 BLOCK, 24 WARN (16 raster image fills; 8 animated layer blur on the `W_Mid_Card_*` / `S_Mid_Card_*` cards, inherited from S91), 30 INFO; 207 nodes | `HALL-2 Builder Audiences v005.mp4`, 4032×1024, 1441 frames |
+| HALL-3 | `[A] S105_HALL-3_BreadthOfOffering_R11_FloorPlanReveals` | `797:5` | 60 s | READY: 0 BLOCK, 0 WARN, 30 INFO (pivot); 982 nodes | `HALL-3 Breadth of Offering v001.mp4`, 4032×1024, 1801 frames |
+| HALL-4 | `[A] S106_HALL-4_NationalLocal_R11_FootageTemplate` | `797:11792` | 40 s | READY: 0 BLOCK, 0 WARN, 31 INFO (pivot); 237 nodes | `HALL-4 National Scale & Local Expertise v001.mp4`, 4032×1024, 1201 frames |
+| HALL-5 | `[A] S107_HALL-5_Sponsors_AllTiers_R14_BronzeLarger` | `796:2` | 72 s | READY: 0 BLOCK, 318 WARN (all raster logo fills), 384 INFO (66 default layer names and 3 duplicate-name groups inherited from S95); 455 visible nodes | `HALL-5 Sponsor Recognition v003.mp4`, 4032×1024, 2161 frames |
+
+The version numbers continue each row's local folder; they are draft exports, not tracker versions. HALL-3 and HALL-4 start at v001 because their local folders were new on DEK-55993.
+
+### What each draft does
+
+- **CYL-3 (S101).** Four sheets across the wrap in the S76 anatomy and colours (identifier tab, footage slot, drawing, stat chip, title block). The five categories rotate one swap at a time (every 3 s, 5 s for READY-FRAME®), each swap led by a light running round the card border; every (card, category) pair occurs once in the 68 s loop. The newly arrived category is featured for 3 s with a tall 520×576 slot and the large stat, then settles to the compact card. READY-FRAME® shows "39% LESS LABOR." then "25%+ FEWER FRAMING DAYS." and its precut members slide in. The slogan is no longer a white panel: MORE PRECISION. LESS WORK ON SITE. is a Dark Navy strip across the bottom of the compact footage (Content Board note of 21 Dec, `NE27_BOARD_NOTES.md`). Slots `VID_01`–`VID_05` are placeholders. Supersedes S98.
+- **CYL-6 (S102).** Clone of S78: four frosted quadrants, charcoal ground, rounded cards with the green outline. Job-title chips removed. 8 photo slots (two sets of four) and 5 footage slots. Cards arrive one by one every 0.7 s; three cards open to full-quadrant footage; the second photo set slides up inside the cards; then footage opens two quadrants wide on each half for the quote (Greg Karels | Urban Constructors, fully on for over 10 s) and the closing EXPERTISE BEYOND THE PRODUCT. The small quadrant header now reads EXPERTISE / BEYOND THE PRODUCT. (it was PEOPLE & THEIR EXPERTISE): Agent A's choice, question 1 on the page. Supersedes the slanted S100.
+- **HALL-1 (S103).** S54's blueprint drawings give way to footage: IMG_01 on West (6.4–13 s), IMG_02 on South (9.8–14.6 s), a footage window on South at 15 s that grows to both walls by 21 s and holds about 8 s. Only message: AS THE WAY YOU BUILD EVOLVES, SO DO WE. (on the drawing and again over the footage). MORE PRECISION. LESS WORK ON SITE. and 47 dimension and spec labels removed. Loop ends on bare paper.
+- **HALL-2 (S104).** S91 with larger cards (West front card 500×684 → 650×889, South 300×413 → 450×619), each full-screen picture fully on for 6.3 s (was 4.5 s), each headline readable for about 4 s (was about 2 s), MULTIFAMILY as one word, one accent colour per audience. 39 s → 48 s. Headlines stay in capitals (Jack typed title case).
+- **HALL-3 (S105).** Jack's CYL-4 floor plan moved to the hallway: the S77 plan without labels, panning slowly; a room outline draws, footage opens inside it and fills a wall within about a second. 10 video and 5 photo slots over the six categories (Structural Framing 3, Windows & Exterior Doors 3, Finished Homes 3, Building Envelope & Outdoor Living 2, Interior Doors & Millwork 2, Cabinetry 2; category in the layer name only). Three both-wall moments. WE BRING MORE OF THE JOB TOGETHER. over the last footage, held through the loop point. Answer to Jack's feasibility question: yes; the plan is vector and scales to 12096×3072; the limit is the footage, which a 4K clip covers at about 1.9× enlargement on West, 1.4× on South and 3.2× across both walls.
+- **HALL-4 (S106).** Footage template for Ian's first cut: 5 video and 3 photo slots named by content (`VID_01_Aerial_Facility`, `VID_02_Fleet`, `VID_03_Aerial_Yard`, `VID_04_Team_With_Builder`, `VID_05_Jobsite`, `IMG_01_Reviewing_Plans`, `IMG_02_Local_Yard_Team`, `IMG_03_Delivery_Handoff`). NATIONAL RESOURCES. sits with the wide footage, LOCAL EXPERTISE. with the close footage, the full line on both walls from 26 s. No statistics. The headline keeps the in-review Builder Blue box.
+- **HALL-5 (S107).** Copy of S95. Bronze logos larger (West box 205×66 → about 245×79, South 171×55 → about 188×61), on three slides of 27 (was two of 41 and 40), each fully on for 6.2 s (was 4.4 s). The words OUTSIDE BOOTH are hidden, not deleted; its 11 sponsors keep their own slide with no tier word. 161 sponsors per wall before and after. 60 s → 72 s. The header no longer fades in at 0 s, so the loop does not jump.
+
+### Review page for Ian
+
+Figma page **★ JM 12/20 Review · Round 3 (for Ian)** (`793:5`): all ten JM 12/20 pieces on one page, hallway rows first, then cylinder. Per row: notes and numbered questions on the left, `[A] REVIEW COPY …` in the middle, `[A] PHOTO MOCK …` on the right where the draft has empty slots. The round 2 page `752:2` is renamed "… · round 2, see Round 3 page" and keeps its originals.
+
+| Row | Review copy | Photo mock | Notes |
+|---|---|---|---|
+| HALL-1 | `797:23117` | `797:25665` | `801:3656` |
+| HALL-2 | `803:2` | none (slots already carry stand-in pictures) | `803:2078` |
+| HALL-3 | `804:5` | `804:4058` | `807:17898` |
+| HALL-4 | `801:423` | `801:2039` | `801:3655` |
+| HALL-5 | `801:3657` | none (logos only) | `801:8681` |
+| CYL-2 A (round 2, unchanged) | `795:5` | `795:3918` | `795:7891` |
+| CYL-2 B (round 2, unchanged) | `795:7892` | `795:14177` | `795:20604` |
+| CYL-3 | `807:5` | `807:8396` | `809:5` |
+| CYL-4 (round 2, unchanged) | `795:20605` | `795:24959` | `795:28601` |
+| CYL-6 | `807:16787` | none (slots already carry stand-in pictures) | `807:17897` |
+
+Photo mock renders (review only, never masters; the HALL-3 mock would BLOCK in preflight) are local in `D:\MotionPipeline\renders\BFSNE27_JM20DEC_review\round3\`: HALL-1 v005, HALL-3 v001, HALL-4 v001 (2016×512) and CYL-3 v007 (2304×864), each named `<clip name> photo mock-up.mp4`.
+
+**Where the round 3 files are:** local on DEK-55993 only. Not on Drive (Isaiah's Drive OK covered the round 2 copies), not on Frame.io, not on the Sheet, not in the live `BFSNE27_Tracker` Drive folders, not on the Content Board. The Frame.io review link f.io/I9fCiWW1 still holds the round 2 CYL-2 A, CYL-2 B, CYL-3 v006 and CYL-4 v007; CYL-3 v006 is the superseded one-category layout.
+
+### Checked, and not checked
+
+- Each render and each photo mock was checked by Agent A on contact sheets (stills across the whole loop), plus close crops for HALL-5 Bronze and CYL-3 type. None was watched at speed, so easing and pace are judged from stills.
+- Loop points: first frame against last frame SSIM 0.9987–0.9998 on CYL-3, CYL-6, HALL-2, HALL-3, HALL-4; HALL-1 identical.
+- Not run: V3 (no Lottie export this round), a cylinder wrap preview, preflight on the photo mocks.
+
+### Stand-ins and choices that may be overruled
+
+- All footage and photo slots are placeholders or stand-in pictures already in the file; slot names and the split of slots over categories are working guesses (HALL-3, HALL-4).
+- CYL-3: 68 s (the target was 50–60 s); tall featured crop; the slogan strip shows on up to three cards at once; all stats except READY-FRAME® still await BFS verification; the READY-FRAME® drawing is ours.
+- CYL-6: header as slogan; only three of four quadrants get a footage pull; quote and headline appear twice (once per half), not four times.
+- HALL-1: the headline appears twice; the sheet title block still reads BUILDERS FIRSTSOURCE · COMPONENT DESIGN; the truss drawing crosses the West door zone at 15–19 s as in S54.
+- HALL-2: capitals kept; Accent Blue on the Repair & Remodel identifier is weak over a bright picture.
+- HALL-3: rooms open by position on the wall, not by category (only Cabinetry opens from the kitchen); 60 s; Dark Navy gradient behind the headline.
+- HALL-4: headline box against Jack's "minimal overlays"; the close windows are full height, so the Forum doors cut into footage (no type there).
+- HALL-5: the Outside Booth slide has no tier word (alternative: fold its 11 logos into Bronze, four slides of 23); Bronze is now 94–96% of the Silver box width; South Bronze grew only 10% because more would match Silver.
+
+### Still open after round 3
+
+The numbered questions for Ian are in each row's notes on page `793:5`. Section 5 items and Jack's follow-up list for HALL-5 (FCTG logo, All Weather Woods / Humboldt Sawmill logo, Frameport vector, Würth designation, final tiers, Outside Booth designation) are unchanged. Jack's notes on CYL-1, CYL-5, CYL-7, HALO-1 and HALO-2 (section 8) are recorded and not acted on.

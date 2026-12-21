@@ -26,3 +26,12 @@ No new notes in any box.
 | CYL-4 | "Need to find and use a reference file of an actual blue print to make this realistic. It doesn’t make sense there’s no doors or hallways and that all rooms are just squares, ,and that a pantry is as big as a dining room. Following the technique earlier to copy the blueprint styling of the house frame, do the same to copy the blueprint style of actual blueprints for the text type and drawing style. " | **Done**: this is the note behind `[B] S72_CYL-4_DesignEstimating_Blueprint_R5_RealPlan` (617:2): a real plan with halls, doors and real room sizes, in real blueprint type and line style. Ian confirmed S72 on 17 Dec (CYL-4 v005 live). Box cleared |
 
 All other boxes empty.
+
+## Ingested 21 Dec 2026 (Agent A), with the JM 12/20 round 3 work
+
+| Theme | Note (verbatim) | Status |
+|---|---|---|
+| CYL-3 | "Rework the Slogan Header: it should not be full white and it should not take over the whole quadrant." | **Done in draft, awaiting review**: `[A] S101_CYL-3_AdvMfg_R8_FourCards_FiveRotate` (797:15943) has no white panel; MORE PRECISION. LESS WORK ON SITE. is a Dark Navy strip across the bottom of the footage on each card. On the review page ★ JM 12/20 Review · Round 3 (793:5), not on the tracker or the Content Board. The in-review S76 itself is unchanged. Box cleared |
+| HALL-3 | "Update the map look" | **Open**: written against the map versions of HALL-3 (S66, S92). Not acted on: Jack's 20 Dec note moves HALL-3 to the floor-plan treatment (draft `[A] S105`, 797:5, no map). If the map version stays in play, this note still stands. Box cleared |
+
+All other boxes held the placeholder. The HALL-1 box (470:2) has no `Notes_Text` layer (label, help line and rule only), so there is nowhere to type a note for HALL-1; not changed, flagged to Ian.
