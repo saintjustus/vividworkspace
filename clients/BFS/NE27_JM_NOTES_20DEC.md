@@ -664,6 +664,8 @@ Isaiah's notes, word for word: "Notes for revision. There are some artifacting o
 
 Later the same day: "Correction don't do background animations for the sponsor content".
 
+After seeing the first HALL-1 and HALL-4 passes: "Can you lessen the bg animation over all its too dense. Also make it where it doesn't show up when images are fullscreen. I don't like the blue banding on the white Hal-2 make it more subtle". Agent A's reading (stated to Isaiah): background motion is sparse (4–5 soft squares per wall at most, one faint light band), it lives on the ground behind cards and slots and never on top of a picture, nothing ambient shows while a picture or footage covers a wall, and light bands on white or light ground are very faint. He wrote Hal-2; the blue bands on white paper are on HALL-1, so it is applied to both.
+
 Isaiah's answers to Agent A's questions:
 1. HALL-2 revolve: built in Figma (cards on a ring, front/back swap at the sides, no transparency, centre card always on top, cards stay facing forward), not true 3D in code or Figma 3D transforms.
 2. HALL-2 relay: West leads; the whole scene relays (cards, full-screen picture, headline).
