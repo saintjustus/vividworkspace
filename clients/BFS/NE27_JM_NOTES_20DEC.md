@@ -711,3 +711,32 @@ Choices that may be overruled: HALL-1 and HALL-4 may now be on the quiet side; H
 Not done: no V3, no Lottie export, nothing watched at speed by Agent A (stills, contact sheets and measurements only); HALL-2 has no photo mock (its draft already carries stand-in photos). Nothing on Drive, Frame.io, the Sheet, the live tracker folders or the Content Board. In-review S78 (CYL-6, B's) carries the same outline drift and is untouched.
 
 Next new frame after S108 is S109.
+
+## 11. Round 4 (22 Dec): Ian's comments on the Round 3 review page
+
+Ian left eleven Figma comments on page `793:5` on 22 Dec (06:56–07:18 UTC), each pinned to a review copy. Word for word, with the copy each is pinned to:
+
+| Piece | Pinned to | Ian's comment |
+|---|---|---|
+| HALL-1 | `797:23117` (two pins, one on the seam at x 2432 with the time only) | "20.1s Wipe on seam is not consistent" |
+| HALL-2 | `839:2` | "45.6s Do not slide left image to right. Both sides should rotate cards at the same time and go full screen on their own sides at the same time, but always on different cards" |
+| HALL-3 | `804:5` | "12.5s No comment until we get assets. This may be a scrapped content theme" |
+| HALL-4 | `801:423` | "28.0s New vesion for 'National Scale' should be the 'National Network' resized/scaled to this display. Create first pass to match for now, until we recieve locations + assets" |
+| HALL-5 | `801:3657` | "This is nearly perfect, hold off on revisions for now but DO create a new version of these sponsorship slides that fit the resolution of any one of the GS screens" |
+| CYL-2 A | `795:5` | "10.1s Map can be larger and reach equil distance to the bottom as the top (bottom safeguard boundaries are exaggerated here) and the larger numbers can be smaller if needed to make room. Make the video placeholders appear right after the number reveal for each scene and make the placeholders larger. Extend the duration of each number pop-up scene to reach 9 seconds each." |
+| CYL-2 A | `795:5` (second pin, no time) | "Throughout the clip, zoom into the following 5 Cities + 1 Region (along with their markets featured): Market / Featured capabilities. Dallas, TX: Doors, millwork, cabinetry and installation. Charlotte, NC: Wall panel manufacturing. Atlanta, GA: Window manufacturing. Houston, TX: Custom builder solutions, product selection and expertise. Pine Grove, PA: Modular construction, with limited geographic availability. Los Angeles, CA: Repair & Remodel and customer partnership. Pacific Northwest: Trusses, structural framing, multifamily and delivery. Includes: the following cities with all 5 city dots appearing simultaneously: Portland, OR; Manzanita, OR; Wilsonville, OR; Ridgefield, WA; Idaho Falls, ID" |
+| CYL-2 B | `795:7892` | "5.5s Comments on speed, full screen or not but we don't have to adjust too much until we get assets." |
+| CYL-3 | `807:5` | "13.8s Only 1 of the 5 stat changes should go to full screen for each quadrant, the other stat changes should transistion in the bottom boxes where they're not holding, while the video placeholder landscapes are held for the other 4 of the 5 stat changes. Landscape placeholders can also be nearly the width of the quadrant frame (increase their size slightly)" |
+| CYL-4 | `795:20605` | "17.7s Hide the floor plan when transitioning to structual layout" |
+| CYL-6 | — | no comment |
+
+Isaiah (22 Dec), word for word: "Ian has provided notes for the Jm notes board build another round of each scene according to his notes, use opus 5.6 subagents for each scene."
+
+Isaiah's answers to Agent A's questions (22 Dec):
+1. The market list is pinned on CYL-2 A but goes **into CYL-2 B**: B's six test markets are replaced by Ian's six cities plus the Pacific Northwest region (he wrote "5 cities + 1 region" and listed six cities; all six are built). CYL-2 A gets only the layout and timing note.
+2. The new HALL-4 is built from **the new CYL-2 A** (map and number scenes), re-laid out for the two walls. S106 (footage template) is kept.
+3. Review: a **new Round 4 page**; the Round 3 page and Ian's pins stay as they are.
+
+Agent A's reading of the rest: HALL-1, one continuous footage wipe across the corner (the render shows two plates with a changing gap at the seam, 19.7–20.8 s); HALL-2, no West-to-South relay, both rings turn together and each fills its own wall, the walls never on the same audience; CYL-4, the floor plan is still faintly visible under the studs in the structural scene and fades out fully; HALL-3, CYL-6 and the hallway HALL-5 are not rebuilt; the GS sponsor version is 3456×1920 (one of the five GS screens).
+
+Round 4 builds are clones of the commented drafts, one frame each (the commented drafts are not edited): S109 HALL-1, S110 HALL-2, S111 HALL-4, S112 HALL-5 GS screen, S113 CYL-2 A, S114 CYL-2 B, S115 CYL-3, S116 CYL-4. Status: **in progress** (results to follow in this section).
