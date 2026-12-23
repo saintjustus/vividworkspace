@@ -334,28 +334,30 @@
         ]
       },
       "clip": {
-        "version": "v004",
-        "frameio_file_id": "f9b875f3-c9c4-403e-937c-4ad0a188168c",
-        "bytes": 6473998,
+        "version": "v006",
+        "frameio_file_id": "f8b7d128-8a6f-4420-b224-f1e46329f5fc",
+        "bytes": 9174664,
         "share_id": "5af930d6-4453-43a6-8ab4-a60eb0ae719e",
         "link": "https://f.io/WoNCNsim",
-        "file_name": "HALL-1 Evolving Capabilities v004.mp4",
-        "local": "MotionPipeline/renders/BFSNE27_Tracker/HALL-1 Evolving Capabilities/",
-        "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/HALL-1 Evolving Capabilities/",
+        "file_name": "HALL-1 Evolving Capabilities v006.mp4",
+        "local": "MotionPipeline/renders/BFSNE27_TrackerUpload_22DEC/",
         "source": {
-          "kind": "figma",
-          "frame": "503:2",
-          "made": "2026-12-17",
-          "how": "Figma export_video 4032x1024 30 fps",
-          "verified": "2026-12-17: Figma export_video compared with the live clip by eye (Agent B)",
-          "fp": "288f565b2209f8bd",
-          "fp_on": "2026-12-17"
+          "kind": "isaiah-export",
+          "file": "Ian-R6-HALL-1-Photos.mp4 (stand-in photo version, Ian picked it; video-slot version kept in the review folder)",
+          "made": "2026-12-23",
+          "how": "Isaiah's Round 6 export (Drive VividWorkspace_Delivery/Round 6), re-encoded H.264 CRF 18 on DESKTOP-0KMSU9O"
         }
       },
       "archived_clips": [
         {
           "version": "v003",
           "frameio_file_id": "6e6ad39c"
+        },
+        {
+          "version": "v004",
+          "frameio_file_id": "f9b875f3-c9c4-403e-937c-4ad0a188168c",
+          "file_name": "HALL-1 Evolving Capabilities v004.mp4",
+          "archived": "2026-12-23"
         }
       ],
       "parked": [
@@ -391,29 +393,30 @@
         ]
       },
       "clip": {
-        "version": "v004",
-        "frameio_file_id": "58540a2c-4890-4993-99a3-3dfbe38053f2",
-        "bytes": 15822516,
+        "version": "v006",
+        "frameio_file_id": "4a866ca1-67f5-4f60-9f73-8f2cc98f861d",
+        "bytes": 54736195,
         "share_id": "2496ba96-587a-41fc-8b9d-20b2c8ab17fb",
         "link": "https://f.io/Hw9B5uoq",
-        "note": "Renumbered from v001 on 17 Dec so versions only go up (v003 is archived). Local and Drive backups hold the 144,689,022-byte high-bitrate export of the same render; Frame.io holds a 15.8 MB encode.",
-        "file_name": "HALL-2 Builder Audiences v004.mp4",
-        "local": "MotionPipeline/renders/BFSNE27_Tracker/HALL-2 Builder Audiences/",
-        "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/HALL-2 Builder Audiences/",
+        "file_name": "HALL-2 Builder Audiences v006.mp4",
+        "local": "MotionPipeline/renders/BFSNE27_TrackerUpload_22DEC/",
         "source": {
-          "kind": "figma",
-          "frame": "475:2",
-          "made": "2026-12-17",
-          "how": "Figma export_video 4032x1024 30 fps (slowed to 39 s)",
-          "verified": "2026-12-17: Figma export_video compared with the live clip by eye (Agent B)",
-          "fp": "a18dd97b4b47f3a1",
-          "fp_on": "2026-12-17"
+          "kind": "isaiah-export",
+          "file": "Ian-R6-HALL-2.mp4",
+          "made": "2026-12-23",
+          "how": "Isaiah's Round 6 export (Drive VividWorkspace_Delivery/Round 6), re-encoded H.264 CRF 18 on DESKTOP-0KMSU9O"
         }
       },
       "archived_clips": [
         {
           "version": "v003",
           "frameio_file_id": "c4c059dc"
+        },
+        {
+          "version": "v004",
+          "frameio_file_id": "58540a2c-4890-4993-99a3-3dfbe38053f2",
+          "file_name": "HALL-2 Builder Audiences v004.mp4",
+          "archived": "2026-12-23"
         }
       ],
       "parked": [
@@ -532,7 +535,38 @@
           "532:8"
         ]
       },
-      "clip": null,
+      "clip": {
+        "version": "v005",
+        "frameio_file_id": "1d8124fb-35dc-4897-ba3c-790d44388a54",
+        "bytes": 7690401,
+        "share_id": "07c8e0cd-60d6-4b51-8ca8-b988652500c3",
+        "link": "https://f.io/NBxzSvho",
+        "file_name": "HALL-4 National Scale & Local Expertise A v005.mp4",
+        "local": "MotionPipeline/renders/BFSNE27_TrackerUpload_22DEC/",
+        "source": {
+          "kind": "isaiah-export",
+          "file": "Ian-R6-HALL-4A.mp4",
+          "made": "2026-12-23",
+          "how": "Isaiah's Round 6 export (Drive VividWorkspace_Delivery/Round 6), re-encoded H.264 CRF 18 on DESKTOP-0KMSU9O"
+        },
+        "label": "A",
+        "b": {
+          "version": "v005",
+          "frameio_file_id": "c63ae2d5-be97-433a-ad9f-70c9e39f8326",
+          "bytes": 27600697,
+          "share_id": "a20854f7-0803-420e-b043-4d2412a15239",
+          "link": "https://f.io/h9HzPDPD",
+          "file_name": "HALL-4 National Scale & Local Expertise B v005.mp4",
+          "local": "MotionPipeline/renders/BFSNE27_TrackerUpload_22DEC/",
+          "source": {
+            "kind": "isaiah-export",
+            "file": "Ian-R6-HALL-4B.mp4",
+            "made": "2026-12-23",
+            "how": "Isaiah's Round 6 export (Drive VividWorkspace_Delivery/Round 6), re-encoded H.264 CRF 18 on DESKTOP-0KMSU9O"
+          },
+          "label": "B"
+        }
+      },
       "archived_clips": [],
       "parked": [
         "432:99",
@@ -591,29 +625,30 @@
         "note": "18 Dec: S95 confirmed (Ian); To review band back to the empty slot (S90, S67 and the old S95 copies removed)"
       },
       "clip": {
-        "version": "v002",
-        "frameio_file_id": "38c2ef77-c842-4a55-a7e1-5d86f5df651f",
-        "bytes": 6443451,
+        "version": "v003",
+        "frameio_file_id": "905bd686-1261-489b-b4ec-048f240f49ed",
+        "bytes": 6742719,
         "share_id": "8bf79ef3-5b40-43e4-a3ed-60eb5d90d820",
         "link": "https://f.io/nkwgvkGc",
-        "file_name": "HALL-5 Sponsor Recognition v002.mp4",
-        "local": "MotionPipeline/renders/BFSNE27_Tracker/HALL-5 Sponsor Recognition/",
-        "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/HALL-5 Sponsor Recognition/",
+        "file_name": "HALL-5 Sponsor Recognition v003.mp4",
+        "local": "MotionPipeline/renders/BFSNE27_TrackerUpload_22DEC/",
         "source": {
-          "kind": "figma",
-          "frame": "701:4491",
-          "made": "2026-12-18",
-          "how": "Figma export_video 4032x1024 30 fps, 60 s, re-encoded WIP H.264 (x264 crf 22)",
-          "pushed": "2026-12-18 on Ian's instruction ('move to confirmed and export out a copy to the Frame.IO + content tracker')",
-          "verified": "2026-12-18: frames of this export checked by eye (Agent B)",
-          "fp": "fff662fbe321cafd",
-          "fp_on": "2026-12-18"
+          "kind": "isaiah-export",
+          "file": "Figma S107 export (same as Ian-R6-HALL-5.mp4)",
+          "made": "2026-12-23",
+          "how": "Isaiah's Round 6 export (Drive VividWorkspace_Delivery/Round 6), re-encoded H.264 CRF 18 on DESKTOP-0KMSU9O"
         }
       },
       "archived_clips": [
         {
           "version": "v001",
           "frameio_file_id": "8916a2e4-b86f-4199-b49e-bc11a56bbb81"
+        },
+        {
+          "version": "v002",
+          "frameio_file_id": "38c2ef77-c842-4a55-a7e1-5d86f5df651f",
+          "file_name": "HALL-5 Sponsor Recognition v002.mp4",
+          "archived": "2026-12-23"
         }
       ],
       "parked": [
@@ -750,28 +785,45 @@
         ]
       },
       "clip": {
-        "version": "v007",
-        "frameio_file_id": "be3dcacd-32dc-4d70-ad7d-d95362aecad6",
-        "bytes": 17875743,
+        "version": "v008",
+        "frameio_file_id": "8a41b282-4900-497a-b087-25e9800fb72e",
+        "bytes": 4277027,
         "share_id": "f3e3a30f-bd44-4349-9f63-f85d5f358257",
         "link": "https://f.io/SjG1qwQm",
-        "file_name": "CYL-2 National Network v007.mp4",
-        "local": "MotionPipeline/renders/BFSNE27_Tracker/CYL-2 National Network/",
-        "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/CYL-2 National Network/",
+        "file_name": "CYL-2 National Network A v008.mp4",
+        "local": "MotionPipeline/renders/BFSNE27_TrackerUpload_22DEC/",
         "source": {
-          "kind": "remotion-2.5d",
-          "frame": "305:43",
-          "frame_name": "[A] S04_R6_MissionControl (parked 15 Dec, superseded by R3)",
-          "code": "render/25d/BFSNE27CYL_S04_MissionControl3D.js",
-          "commit": "5e4193a",
-          "made": "2026-12-14",
-          "how": "2.5D renderer (render/25d.jsx) from the scene dump of 305:43, 30 s",
-          "verified": "2026-12-17: clip is the 2.5D render of the R6 frame, not of the Confirmed R3 (330:49); flagged as drift",
-          "fp": "956c7b1a25ca57d4",
-          "fp_on": "2026-12-17"
+          "kind": "isaiah-export",
+          "file": "Figma S113 export (same as R6-CYL-2A.mp4)",
+          "made": "2026-12-23",
+          "how": "Isaiah's Round 6 export (Drive VividWorkspace_Delivery/Round 6), re-encoded H.264 CRF 18 on DESKTOP-0KMSU9O"
+        },
+        "label": "A",
+        "b": {
+          "version": "v009",
+          "frameio_file_id": "a0de9042-dfbd-432d-bcb5-9f7da7c20a45",
+          "bytes": 18124493,
+          "share_id": "5bc81ee2-772a-4abf-9440-d10555782a05",
+          "link": "https://f.io/uHh-Ktey",
+          "file_name": "CYL-2 National Network B v009.mp4",
+          "local": "MotionPipeline/renders/BFSNE27_TrackerUpload_22DEC/",
+          "source": {
+            "kind": "isaiah-export",
+            "file": "Ian-R6-CYL-2B.mp4",
+            "made": "2026-12-23",
+            "how": "Isaiah's Round 6 export (Drive VividWorkspace_Delivery/Round 6), re-encoded H.264 CRF 18 on DESKTOP-0KMSU9O"
+          },
+          "label": "B"
         }
       },
-      "archived_clips": [],
+      "archived_clips": [
+        {
+          "version": "v007",
+          "frameio_file_id": "be3dcacd-32dc-4d70-ad7d-d95362aecad6",
+          "file_name": "CYL-2 National Network v007.mp4",
+          "archived": "2026-12-23"
+        }
+      ],
       "parked": [
         "256:32",
         "330:49"
@@ -817,29 +869,26 @@
         ]
       },
       "clip": {
-        "version": "v004",
-        "frameio_file_id": "503150e3-fe1e-4713-b72b-114bc83cc168",
-        "bytes": 5069793,
+        "version": "v006",
+        "frameio_file_id": "92e19e05-4385-4762-9012-f5aba589ce72",
+        "bytes": 6495468,
         "share_id": "861e9f4b-db8d-49ba-89d5-e48d77f01856",
         "link": "https://f.io/H6NHKvDV",
+        "file_name": "CYL-3 Advanced Manufacturing v006.mp4",
+        "local": "MotionPipeline/renders/BFSNE27_TrackerUpload_22DEC/",
+        "source": {
+          "kind": "isaiah-export",
+          "file": "Ian-R6-CYL-3.mp4",
+          "made": "2026-12-23",
+          "how": "Isaiah's Round 6 export (Drive VividWorkspace_Delivery/Round 6), re-encoded H.264 CRF 18 on DESKTOP-0KMSU9O"
+        },
         "other_shares": [
           {
             "share_id": "8d0c16c3-b796-4678-bdd1-cea788e12d71",
             "link": "https://f.io/gY8QUsSg",
             "note": "old link, now shows v004"
           }
-        ],
-        "file_name": "CYL-3 Advanced Manufacturing v004.mp4",
-        "local": "MotionPipeline/renders/BFSNE27_Tracker/CYL-3 Advanced Manufacturing/",
-        "source": {
-          "kind": "figma",
-          "frame": "606:2",
-          "made": "2026-12-17",
-          "how": "Figma export_video 2x (4606x1728, 30 fps, 35 s), re-encoded H.264 CRF 23 WIP",
-          "verified": "2026-12-17: contact sheet of the export checked by Agent B",
-          "fp": "2e3ff9415e4b8db3",
-          "fp_on": "2026-12-17"
-        }
+        ]
       },
       "archived_clips": [
         {
@@ -851,6 +900,12 @@
           "frameio_file_id": "492dbf6d-bc77-4968-b1b5-60d8296bf478",
           "file_name": "CYL-3 Advanced Manufacturing v003.mp4",
           "archived": "2026-12-17"
+        },
+        {
+          "version": "v004",
+          "frameio_file_id": "503150e3-fe1e-4713-b72b-114bc83cc168",
+          "file_name": "CYL-3 Advanced Manufacturing v004.mp4",
+          "archived": "2026-12-23"
         }
       ],
       "parked": [],
@@ -905,21 +960,18 @@
         ]
       },
       "clip": {
-        "version": "v005",
-        "frameio_file_id": "f14853ec-81b8-42c0-8319-8b10e8cd3d86",
-        "bytes": 14643255,
+        "version": "v007",
+        "frameio_file_id": "62ccd82f-f38d-422a-aa39-9d37d4f47aac",
+        "bytes": 5928579,
         "share_id": "40ff7c9b-4a75-411f-a4ac-ff9ffed66bc7",
         "link": "https://f.io/xxk69KTt",
-        "file_name": "CYL-4 Design & Estimating v005.mp4",
-        "local": "MotionPipeline/renders/BFSNE27_Tracker/CYL-4 Design & Estimating/",
+        "file_name": "CYL-4 Design & Estimating v007.mp4",
+        "local": "MotionPipeline/renders/BFSNE27_TrackerUpload_22DEC/",
         "source": {
-          "kind": "figma",
-          "frame": "617:2",
-          "made": "2026-12-17",
-          "how": "Figma export_video 2x (4606x1728, 30 fps, 30 s), re-encoded H.264 CRF 23 WIP",
-          "verified": "2026-12-17: contact sheet of the export checked by Agent B",
-          "fp": "439b70abbe3956ed",
-          "fp_on": "2026-12-17"
+          "kind": "isaiah-export",
+          "file": "Ian-R6-CYL-4.mp4",
+          "made": "2026-12-23",
+          "how": "Isaiah's Round 6 export (Drive VividWorkspace_Delivery/Round 6), re-encoded H.264 CRF 18 on DESKTOP-0KMSU9O"
         }
       },
       "archived_clips": [
@@ -928,6 +980,12 @@
           "frameio_file_id": "7479f7cc-fe9c-456f-a638-2df6b29b6cd7",
           "file_name": "CYL-4 Design & Estimating v004.mp4",
           "archived": "2026-12-17"
+        },
+        {
+          "version": "v005",
+          "frameio_file_id": "f14853ec-81b8-42c0-8319-8b10e8cd3d86",
+          "file_name": "CYL-4 Design & Estimating v005.mp4",
+          "archived": "2026-12-23"
         }
       ],
       "parked": [],
@@ -1021,29 +1079,30 @@
         ]
       },
       "clip": {
-        "version": "v005",
-        "frameio_file_id": "54ec7891-f75b-44e6-864a-5a1187fd54f2",
-        "bytes": 7684693,
+        "version": "v009",
+        "frameio_file_id": "5dfa259a-76ab-4c33-bfd7-baddd9f4397f",
+        "bytes": 24825598,
         "share_id": "5e91085c-24b7-4943-bcc5-029de1ab8ab9",
         "link": "https://f.io/7r-UhKfz",
-        "note": "Intro slash transition removed 17 Dec; outro slash transition still in",
-        "file_name": "CYL-6 People & Expertise v005.mp4",
-        "local": "MotionPipeline/renders/BFSNE27_Tracker/CYL-6 People & Expertise/",
-        "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/CYL-6 People & Expertise/",
+        "file_name": "CYL-6 People & Expertise v009.mp4",
+        "local": "MotionPipeline/renders/BFSNE27_TrackerUpload_22DEC/",
         "source": {
-          "kind": "figma",
-          "frame": "550:21",
-          "made": "2026-12-17",
-          "how": "Figma export_video 4606x1728 30 fps (R5, intro removed)",
-          "verified": "2026-12-17: made from the current frame (Agent B)",
-          "fp": "145eb3998de17f07",
-          "fp_on": "2026-12-17"
+          "kind": "isaiah-export",
+          "file": "Ian-R6-CYL-6.mp4",
+          "made": "2026-12-23",
+          "how": "Isaiah's Round 6 export (Drive VividWorkspace_Delivery/Round 6), re-encoded H.264 CRF 18 on DESKTOP-0KMSU9O"
         }
       },
       "archived_clips": [
         {
           "version": "v004",
           "frameio_file_id": "14915c2d"
+        },
+        {
+          "version": "v005",
+          "frameio_file_id": "54ec7891-f75b-44e6-864a-5a1187fd54f2",
+          "file_name": "CYL-6 People & Expertise v005.mp4",
+          "archived": "2026-12-23"
         }
       ],
       "parked": [
@@ -1084,25 +1143,28 @@
         ]
       },
       "clip": {
-        "version": "v004",
-        "frameio_file_id": "e5744bed-f60c-48d0-b6bc-03c8ca7e230d",
-        "bytes": 1551085,
+        "version": "v005",
+        "frameio_file_id": "3f263a16-0b45-4978-af49-ed099ea60adb",
+        "bytes": 1007339,
         "share_id": "47c0d1c1-5393-4cb7-918b-e42ccd55b75f",
         "link": "https://f.io/kyerGqee",
-        "file_name": "CYL-7 Digital Solutions v004.mp4",
-        "local": "MotionPipeline/renders/BFSNE27_Tracker/CYL-7 Digital Solutions/",
-        "drive": "vivid-drive:VividWorkspace_Delivery/BFSNE27_Tracker/CYL-7 Digital Solutions/",
+        "file_name": "CYL-7 Digital Solutions v005.mp4",
+        "local": "MotionPipeline/renders/BFSNE27_TrackerUpload_22DEC/",
         "source": {
-          "kind": "figma",
-          "frame": "252:2396",
-          "made": "2026-12-11",
-          "how": "vivid exporter + Remotion (pipeline.mjs, IDEA S05 v004)",
-          "verified": "2026-12-17: Figma export_video compared with the live clip by eye (Agent B)",
-          "fp": "f99691897fc0413b",
-          "fp_on": "2026-12-17"
+          "kind": "isaiah-export",
+          "file": "Ian-R6-CYL-7.mp4",
+          "made": "2026-12-23",
+          "how": "Isaiah's Round 6 export (Drive VividWorkspace_Delivery/Round 6), re-encoded H.264 CRF 18 on DESKTOP-0KMSU9O"
         }
       },
-      "archived_clips": [],
+      "archived_clips": [
+        {
+          "version": "v004",
+          "frameio_file_id": "e5744bed-f60c-48d0-b6bc-03c8ca7e230d",
+          "file_name": "CYL-7 Digital Solutions v004.mp4",
+          "archived": "2026-12-23"
+        }
+      ],
       "parked": [],
       "display": "Digital Solutions",
       "r6_drafts": [
