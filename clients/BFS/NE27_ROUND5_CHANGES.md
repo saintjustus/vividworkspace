@@ -56,3 +56,20 @@ Ian: once the revisions above are done today, Agent B uploads the current versio
 | HALL-2 | S110 |
 | HALL-1 | S109 |
 | HALL-5 | S107 (Round 3); not the GS Sponsor Dinner Loop |
+
+## 5. BFS Visual Direction & Asset Guide (Ian, 22 Dec): use it for this round
+
+> "Add to the push for isaiah to use that document along with the pictures within it for the next round of revisions. If it's pertaining to a file in the tracker that's currently Red, then just make note for us."
+
+- The guide: `VividWorkspace_Delivery/NE27_Hallway, Cylinder & Halo_Visual Direction & Asset Guide_WIP 1230pm_12.22.26.pdf` (Drive delivery folder root, 7 pages, a work in progress from BFS). It assigns roles (Ian: motion graphics; Pedro: video; Carney: artwork and cutouts; Jack: creative direction and photography) and gives each row reference photos, a shot list and the on-screen copy. So far it covers HALL-1, HALL-2, HALL-3 and HALL-4 only; no cylinder or Halo pages yet.
+- Its photos, named by row and slot: `VividWorkspace_Delivery/BFSNE27_Client/Visual Guide 12.22 photos (low-res, from the PDF)/` (20 files). They are 300–400 px wide copies from inside the PDF: use them as labelled stand-ins in the slots and as composition references, not as finals. The full-resolution files named in the guide (for example `MT2026_BFS_Charlotte_Day-1_1441.jpg`) are not on our Drive yet; Jack is to deliver them.
+- Lead rule from the guide: video first (movement shows how BFS builds); stills guide the eye or hold a moment; each photo has matching footage; asset counts are a starting point.
+
+| Row | What the guide asks of Ian (summary) | Draft to change |
+|---|---|---|
+| HALL-1 | Video 01 wall panel manufacturing (photo 1); Photo 01 employee fastening frame (photo 2); Video 02 truss manufacturing (photo 3); full-screen video, crane lifting a truss (photo 4), 5–6 s, wide with room for the headline upper left. Opening AS THE WAY YOU BUILD EVOLVES, SO DO WE.; closing MORE PRECISION. LESS WORK ON SITE. | S109: now 1 video + 2 photos, becomes 3 videos + 1 photo. The closing line is CYL-3's headline: build it as written, flag to Ian (may be a BFS copy slip) |
+| HALL-2 | Each rotating card leads with photo 1 (a BFHYB hero from Brand Design V6), pairs with photo 2, then reveals the video full screen with the headline. Enlarge the cards; hold each reveal long enough to read. Same pace for all four; close with the brand lockup | S110: per audience the card shows the hero, then the supporting photo, then the full-screen video; four headlines and the opening/closing as now |
+| HALL-3 | NO LONGER IN USE | **Red on the tracker: note only, no build** |
+| HALL-4 | Open briefly with the CYL-2 national footprint map; go to immersive full-screen facility and fleet footage; move from national scale to people with builders; headline in two stages, NATIONAL RESOURCES. (opening) then LOCAL EXPERTISE. (closing), both held together at the close; no statistics or extra messaging; 4–6 clips. Marked "TEMPLATE IN PROGRESS WITH IAN" | HALL-4 A (section 3) follows this exactly. HALL-4 B is Ian's own variant and stays as specified |
+
+Red rows on the tracker (22 Dec): HALL-3 (no longer in use), CYL-5 (hold / no longer in use), CYL-1 ("TBD review with BFS, runtime constraints"). The guide only touches HALL-3 among these: note only.
