@@ -2,6 +2,8 @@
 
 Drafted by Agent B, 17 Dec 2026. Ian sends it himself and fills in the To line.
 
+**27 Dec 2026: questions 2, 3 (output), 5 (codec) and 6 are already answered by ESP's spec PDF of 4 Dec (see `NE27_GS_BRIEF.md`). Drop them before sending.**
+
 ---
 
 **Subject:** BFS National Convention 2027: GS video specs for backplates and bumpers

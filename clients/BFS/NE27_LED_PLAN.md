@@ -30,15 +30,17 @@ Production notes:
 ### 1b. Expo cylinder ("Mission Control", 360°, ground-supported)
 | Item | Value |
 |---|---|
-| Resolution | **TBD.** Placeholder **3840 × 1080** (double-wide) |
+| Resolution | **4608 × 1728 on the vendor's pixel map** (24 × 9 tiles of 192 px; `BFS-Ground Cylinder-4608x1728.png`, Elite, 7 Dec). Harry Shaub's email text says 4606 × 1728 and all our files so far are 4606: **2 px short, confirm with Harry before masters** (found 27 Dec) |
+| Playback | Elite Multimedia, Resolume. Prefers **DXV3 in .mov**, but converts everything itself, so any high-quality native output is fine (Harry: "uncompressed", no low-bitrate MP4). 8-bit is his normal start; **30 fps suggested** ("Maybe we start at 30fps"), variable supported. Seamless 360 confirmed 7 Dec |
 | Duration | 5 min total; section timings TBD (examples first) |
-| Rules | Seamless wrap (content may cross x = 0/3840). Nobody sees all of it at once, so make content **two-sided / loosely mirrored**. **Bottom safe zone**: keep text boxes and key content out of the lowest ~15 %. **No large white fields** (blinding); brand colours, mostly Dark Navy / Builder Blue backgrounds. Flanked by 4 portrait screens (no content from us), so some looks split into **4 quadrants** |
+| Rules | Seamless wrap (content may cross x = 0/3840). Nobody sees all of it at once, so make content **two-sided / loosely mirrored**. **Bottom safe zone**: keep text boxes and key content out of the lowest ~15 %. **No large white fields** (blinding); brand colours, mostly Dark Navy / Builder Blue backgrounds. Flanked by 4 double-sided banner stands = 8 × Panasonic 86EQ2 86" UHD TVs, not on the media server, played from flash drives (Brian Helming, 7 Dec; no content from us unless asked), so some looks split into **4 quadrants** |
 | Anchor | U.S. map: zoom into a market, reveal footage + stats in info windows, go full-screen with a bold headline, return to the map. Vary composition and scale |
 
 ### 1c. Expo header ring (hanging LED circle above the booth)
 | Item | Value |
 |---|---|
-| Resolution | **TBD** (layout from the booth render). Same seam rules as the cylinder |
+| Resolution | **10752 × 384** (Elite email and pixel map, 7 Dec). Seamless 360 confirmed. Same seam rules as the cylinder |
+| Playback | Same as the cylinder (Elite, Resolume, DXV3 .mov preferred, 8-bit, 30 fps suggested) |
 | Duration | 5 min |
 | Content | Logos and slogans, mostly slow, with eye-catching swipes, slides and spins. White or off-white (Limestone) backgrounds are allowed here |
 

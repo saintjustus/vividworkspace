@@ -85,7 +85,8 @@ Proxies and frame sheets are in Drive `06_NE27_General_Session/02_previous_years
 ## Reminders for Ian (open)
 - **Comedy and awards assets:** Comedy Club flyer from Courtney, Comedy Night logo, award category names and awards logo. Ask when round 1 is final.
 - **Alpha:** which files need it. Covered in the ESP email.
-- **Specs from ESP:** canvas vs per-screen files, codec, fps, alpha, audio. The tracker also lists the backplate as "TBD if full canvas or 16:9 files".
+- **Specs from ESP: received 4 Dec 2026** (`BFS27_GS.ContentDeliverySpecs.pdf`, attached to Courtney's email "BFS27: General Session Content Creative Items"; missed until 27 Dec). All files: **QuickTime .mov, ProRes 422, 59.94p**. Full canvas **17280 × 1920**; DJ booth **1536 × 384** (its own file and output); normal single-screen videos **1920 × 1080** (scaled up slightly to 3456 × 1920). Our rounds so far are 30 fps, so finals need a native 59.94p render.
+- **Still open with ESP:** alpha (ProRes 422 has none), audio, colour range, bumper intro + loop as one or two files, stills / freeze, whether the session backplate is full canvas or 16:9 per screen (tracker v1 says TBD), delivery method, lock date.
 - **Brother 1816 font:** resolved 17 Dec. Real TTFs from Ian are in the Drive typography folder, and the glyph library is rebuilt with the full character set, so code-built 3D type can use the real font.
 - The run of show is filed but ignored until the templates are locked; it only supplies names.
 
