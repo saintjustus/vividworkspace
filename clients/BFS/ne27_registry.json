@@ -1,7 +1,7 @@
 {
   "_about": "NE27 content tracker registry: machine-readable source of truth (audit 3.2). Human view: NE27_STATUS.md. Update this file with every state change, then run scripts/ne27-audit.mjs.",
-  "updated": "2026-12-21",
-  "updated_by": "Agent A",
+  "updated": "2026-12-28",
+  "updated_by": "Agent B",
   "id_map": {
     "H1": "HALL-1",
     "H2": "HALL-2",
@@ -1182,9 +1182,9 @@
       "id": "HALO-1",
       "old_id": "HALO-1",
       "area": "Expo Halo",
-      "theme": "Halo: Fleet Loop",
+      "theme": "Halo-GS Loop, Blue + White",
       "concept": "In review",
-      "sheet_status": "In progress",
+      "sheet_status": "Needs Review",
       "owner": "Agent A (Isaiah)",
       "confirmed": [],
       "candidates": [
@@ -1200,10 +1200,26 @@
           "469:23147"
         ]
       },
-      "clip": null,
+      "clip": {
+        "version": "v002",
+        "frameio_file_id": "b4647e8b-65da-4d8d-a293-b669959db01b",
+        "frameio_folder_id": "ec3542cb-103b-46a5-9088-9c751557b612",
+        "bytes": 15705930,
+        "share_id": "97de3408-2822-4444-bf5e-3cbf2c154713",
+        "link": "https://f.io/cI00Zt0x",
+        "file_name": "HALO-1 Halo-GS Loop, Blue + White v002.mp4",
+        "local": "MotionPipeline/renders/BFSNE27_Tracker/HALO-1 Halo-GS Loop, Blue + White/",
+        "source": {
+          "kind": "isaiah-export",
+          "file": "Halo-A-S143-v002.mp4",
+          "made": "2026-12-28",
+          "how": "Agent A's code build (Halo A, Kinetic Type), Drive Round 8 - Full Chapters folder 14; copied as is"
+        }
+      },
       "archived_clips": [],
       "parked": [],
-      "display": "Fleet Loop"
+      "display": "Halo-GS Loop, Blue + White",
+      "previous_theme": "Halo: Fleet Loop"
     },
     {
       "id": "HALO-2",
