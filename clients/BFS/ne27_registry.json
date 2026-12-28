@@ -81,18 +81,18 @@
     "row_of": {
       "HALL-1": 2,
       "HALL-2": 3,
-      "HALL-3": 15,
+      "HALL-3": 14,
       "HALL-4": 4,
       "HALL-5": 5,
-      "CYL-1": 6,
-      "CYL-2": 7,
-      "CYL-3": 8,
-      "CYL-4": 9,
-      "CYL-5": 16,
-      "CYL-6": 10,
-      "CYL-7": 11,
-      "HALO-1": 12,
-      "GS-1": 13
+      "CYL-1": 16,
+      "CYL-2": 6,
+      "CYL-3": 7,
+      "CYL-4": 8,
+      "CYL-5": 15,
+      "CYL-6": 9,
+      "CYL-7": 10,
+      "HALO-1": 11,
+      "GS-1": 12
     },
     "columns": {
       "id": "A",
@@ -679,7 +679,7 @@
       "old_id": "C1",
       "area": "Expo Cylinder",
       "theme": "Enterprise Capabilities",
-      "concept": "In review",
+      "concept": "Cut (Ian, 28 Dec 2026)",
       "sheet_status": "Awaiting Assets",
       "owner": "Agent B",
       "confirmed": [
