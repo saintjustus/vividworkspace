@@ -81,18 +81,18 @@
     "row_of": {
       "HALL-1": 2,
       "HALL-2": 3,
-      "HALL-3": 14,
+      "HALL-3": 15,
       "HALL-4": 4,
       "HALL-5": 5,
       "CYL-1": 6,
       "CYL-2": 7,
       "CYL-3": 8,
       "CYL-4": 9,
-      "CYL-5": 15,
+      "CYL-5": 16,
       "CYL-6": 10,
       "CYL-7": 11,
       "HALO-1": 12,
-      "HALO-2": 13
+      "GS-1": 13
     },
     "columns": {
       "id": "A",
