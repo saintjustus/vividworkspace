@@ -30,7 +30,7 @@ Production notes:
 ### 1b. Expo cylinder ("Mission Control", 360°, ground-supported)
 | Item | Value |
 |---|---|
-| Resolution | **4608 × 1728 on the vendor's pixel map** (24 × 9 tiles of 192 px; `BFS-Ground Cylinder-4608x1728.png`, Elite, 7 Dec). Harry Shaub's email text says 4606 × 1728 and all our files so far are 4606: **2 px short, confirm with Harry before masters** (found 27 Dec) |
+| Resolution | **4608 × 1728 on the vendor's pixel map** (24 × 9 tiles of 192 px; `BFS-Ground Cylinder-4608x1728.png`, Elite, 7 Dec). **Confirmed 28 Dec by Harry Shaub (Elite); the 4606 in the 7 Dec email was a typo.** Our frames were laid out for 4606 (2303 × 864 in Figma). Proposed, waiting on A's check and Ian/Isaiah: no rebuild, redraw at 4608 wide at the render step |
 | Playback | Elite Multimedia, Resolume. Prefers **DXV3 in .mov**, but converts everything itself, so any high-quality native output is fine (Harry: "uncompressed", no low-bitrate MP4). 8-bit is his normal start; **30 fps suggested** ("Maybe we start at 30fps"), variable supported. Seamless 360 confirmed 7 Dec |
 | Duration | 5 min total; section timings TBD (examples first) |
 | Rules | Seamless wrap (content may cross x = 0/3840). Nobody sees all of it at once, so make content **two-sided / loosely mirrored**. **Bottom safe zone**: keep text boxes and key content out of the lowest ~15 %. **No large white fields** (blinding); brand colours, mostly Dark Navy / Builder Blue backgrounds. Flanked by 4 double-sided banner stands = 8 × Panasonic 86EQ2 86" UHD TVs, not on the media server, played from flash drives (Brian Helming, 7 Dec; no content from us unless asked), so some looks split into **4 quadrants** |
