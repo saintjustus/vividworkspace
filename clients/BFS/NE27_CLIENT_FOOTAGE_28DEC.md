@@ -36,6 +36,13 @@ Corrected later on 28 Dec with the client's own placements. Assessment only (Age
 - **HALL-5:** approved apart from the last group's heading; Jack is confirming "EQUIPMENT & FLEET SPONSORS" or "OUTDOOR SPONSORS" with Tait and Peter Hanzis.
 - **GS-1:** version 09 (Comedy 2.5D) preferred; brick wall to deep blue with subtle blue lighting; BFS logo as an illuminated sign mounted on the wall, using the official logo artwork. References (neon logo, navy brick wall mockup) are in the HALO-1 upload folder because GS-1 has no upload link.
 
+### Later client notes, read 8:48 PM on 28 Dec
+- **CYL-1:** cut again; the client withdrew the request to bring it back.
+- **CYL-2 A (map by capability), clips now named:** Components CYL-3_01_Roof-Truss-Assembly_Villa-Rica-GA; Millwork CYL-3_04_Door-Assembly_Dallas-TX; EWP CYL-3_03_EWP-Saw_Atlanta-Area-GA; Installed Services CYL-1_05_Door-Install-Close_Virginia; READY-FRAME footage forthcoming from Pedro. Tait sends location numbers and details on 29 Dec. The fewer, larger canvases note sits under Video B.
+- **CYL-3:** keep the blueprint look and all **five** capability illustrations (READY-FRAME included; Ian's ESP note of 21 Dec says four quadrants without it: conflict, Ian to decide). Sentence case for stat descriptors, no periods. READY-FRAME stats: 20%* Fewer framing days, 39%* Less labor, with the Construction Instruction case study footnote. Use both clips per capability, alternating each time the canvas returns. READY-FRAME footage pending from Pedro.
+- **CYL-4: on hold** until Jack has the 3D structural model assets. Moves away from the floor plan and structural layout stages to the model itself. Stats: 1,000+ Component designers; Approximately 155,000 Material takeoffs annually. New closing headline: SOLVE IT BEFORE YOU BUILD IT.
+- **CYL-6:** keep the layout, animation, transitions and testimonial as they are; add select CYL-6 video clips next to the existing photos (Ian's ESP note of 21 Dec asks for straight instead of slanted: conflict, Ian to decide). The earlier ordered clip list is gone from the cell.
+
 ### Missing assets by theme (28 Dec, 7 PM)
 | Theme | Missing | Who or status |
 |---|---|---|
