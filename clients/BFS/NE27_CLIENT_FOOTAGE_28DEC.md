@@ -1,6 +1,6 @@
 # NE27 client footage of 28 Dec: which clip goes where, and how it fits our timing
 
-Assessment only (Agent B, 28 Dec 2026, asked by Ian). Nothing was placed in Figma, the tracker, Frame.io or Drive.
+Corrected later on 28 Dec with the client's own placements. Assessment only (Agent B, 28 Dec 2026, asked by Ian). Nothing was placed in Figma, the tracker, Frame.io or Drive.
 
 **Source:** BFS Dropbox folder forwarded by Jack on 28 Dec: 169 video clips, no photos. 70 clips are named by tracker row (folder "Footage v5"); 78 are facility aerials; 21 are longer loose selects.
 **Saved locally (DESKTOP-0KMSU9O only):** the 52 clips for rows still in use, sorted by row, in `MotionPipeline/clients_src/BFSNE27_footage_v5_28DEC/`. Not saved: CYL-1 (11, row cut), CYL-5 (7, row on hold), aerials, loose selects.
@@ -23,15 +23,15 @@ Slot times include the move in and out.
 | | South window 2 | about 4.5 s | photo slot, none sent | none |
 | | South window 3 | 4.6 s | fits | 03 Roof Truss |
 | | Full wall | 11.1 s | **3.1 s short** | 04 Crane Close + Wide (15.9 s together) |
-| HALL-2 Builder Audiences | 4 stages, one full screen per wall | 8.9 s (6.2 s held) | **0.9 s short** | Custom 3, Production 2, Multi-Family 2, Repair & Remodel **1** |
-| HALL-4 A National Footprint, CYL-2 A Capability Footprint | 5 capability windows | 7.6 s | fits, 0.4 s spare | none named for these windows; HALL-4 has 6 general clips |
-| HALL-4 B, CYL-2 B Market Spotlights | 17 market video slots | 2.6–4.0 s | fits, about half or less is used | Dallas 5, Atlanta 3, Houston 2, Los Angeles 2, Pacific NW 4, **Charlotte 0, Pine Grove 0** (4 Pine Grove aerials exist) |
+| HALL-2 Builder Audiences | 4 stages, one full screen per wall | 8.9 s (6.2 s held) | **0.9 s short** | Custom 3, Production 2, Multi-Family 2, Repair & Remodel 1 plus CYL-6_05 (see placements above) |
+| HALL-4 A National Footprint, CYL-2 A Capability Footprint | 5 capability windows | 7.6 s | fits, 0.4 s spare | none named for these windows; HALL-4 has its own five-clip list (above) |
+| HALL-4 B, CYL-2 B Market Spotlights | 17 market video slots | 2.6–4.0 s | fits, about half or less is used | Dallas 5, Atlanta 3, Houston 2, Los Angeles 2, Pacific NW 4, **Charlotte 0 (pending)**, Pine Grove 3 (added after this listing) |
 | CYL-3 Advanced Manufacturing | product card | 9–14.5 s | **1–6.5 s short** | 2 per product (15.9 s together); none for READY-FRAME |
 | CYL-6 People & Expertise | 3 single-panel videos | 5.0 s | fits | 9 clips |
 | | Quote footage | 15.9 s | **7.9 s short** | 1 (Hands-On Plan) |
 | | Closing headline footage | 8.0 s | just fits | from the same 9 |
 
-Nothing sent for CYL-4 (3D model), CYL-7 (app recordings) or photos for any row.
+No photos sent for any row. CYL-4 and CYL-7 assets are managed separately by BFS.
 
 ## Points for the timing notes
 1. Working limit: about 7.5 s on screen per clip, transitions included. Longer needs a second clip or a longer trim from BFS.

@@ -65,7 +65,7 @@ Concept = where the design is (In progress · In review · Confirmed). Assets = 
 | HALO-2 (row 15 blank on the Sheet when checked 28 Dec; clip and link still live) | Halo: Stat Conveyor | `[B] S04_Halo_StatConveyor` (259:314, NE27 Expo Halo) | Confirmed | Waiting on validated stats and photos | HALO-2 Stat Conveyor v001 | f.io/O06QLzHN | Awaiting Assets |
 | GS-1 | General Session Screens + DJ Booth (added 28 Dec, Ian) | Code-built GS shots, Round 8 plus the Round 7 walk-ons (`mograph/shots/BFSNE27GS_*`) | In review | no upload folder | GS-1 General Session (folder: GS Bumpers, GS Awards, GS Booth, GS Comedy; 31 files) | f.io/3Plfha7e | Needs Review |
 
-**Client footage of 28 Dec:** 52 clips for live rows checked against our slots, nearly all trimmed to exactly 7.97 s; clip-to-slot table and timing points in `NE27_CLIENT_FOOTAGE_28DEC.md`. Nothing placed yet by Agent B.
+**Client footage of 28 Dec:** BFS names the clip for each slot in tracker column J ("(Current) V.2 - BFS Notes"); follow those placements. Placement table, timing fit (nearly all clips are exactly 7.97 s) and how page 1094:2 compares: `NE27_CLIENT_FOOTAGE_28DEC.md`. Nothing placed by Agent B.
 
 ## Figma pages: where to look (cleaned 17 Dec 2026)
 Working pages hold **only the current design for each theme plus what is under review now**. Everything older is on **🗄 Parked (not in use)**, never deleted.
