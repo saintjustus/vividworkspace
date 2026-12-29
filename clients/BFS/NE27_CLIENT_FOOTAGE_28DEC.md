@@ -3,8 +3,33 @@
 Corrected later on 28 Dec with the client's own placements. Assessment only (Agent B, 28 Dec 2026, asked by Ian). Nothing was placed in Figma, the tracker, Frame.io or Drive.
 
 **Source:** BFS Dropbox folder forwarded by Jack on 28 Dec: 169 video clips, no photos. 70 clips are named by tracker row (folder "Footage v5"); 78 are facility aerials; 21 are longer loose selects.
-**Saved locally (DESKTOP-0KMSU9O only):** the 52 clips for rows still in use, sorted by row, in `MotionPipeline/clients_src/BFSNE27_footage_v5_28DEC/`. Not saved: CYL-1 (11, row cut), CYL-5 (7, row on hold), aerials, loose selects.
+**Saved locally (DESKTOP-0KMSU9O only):** the 52 clips for live rows, the 21 loose selects, the 11 CYL-1 spares and CYL-5_02 Neighborhood-Delivery Atlanta, in `MotionPipeline/clients_src/BFSNE27_footage_v5_28DEC/`. Not saved: the 78 aerials (length and one frame read only) and the other 6 CYL-5 clips.
 **Link care:** Dropbox disabled the link for a short time on 28 Dec after many reads at once. Download few clips at a time.
+
+## Clip audit (Ian, 28 Dec): 172 clips known
+169 in the Dropbox folder plus 3 Pine Grove clips that only Agent A has. Every clip, link, length and suggested use: the spreadsheet "NE27 client clip audit" (sent to Ian; on DESKTOP-0KMSU9O in `MotionPipeline/contact_sheets`).
+
+| Group | Clips | Use |
+|---|---|---|
+| Placed by BFS on the tracker, live rows | 44 | HALL-1 4, HALL-2 7, CYL-2 markets 16 (HALL-4 uses the same), CYL-2 closing montage options 4, CYL-3 8, CYL-6 5 |
+| Freed from HALL-4 | 5 | Inside the map looks |
+| Labelled for a live row, not placed | 7 | First choice for back to back; HALL-2 Production Crew-On-Exterior shows other brands |
+| Labelled for CYL-1 (11) or CYL-5 (6) | 17 | CYL-1 clips are free to reuse; CYL-5 stays out |
+| No placement: loose clips | 21 | 4 are longer originals (below); the rest are extenders |
+| No placement: facility aerials | 78 | 43 match a CYL-2 / HALL-4 market (Dallas 3, Houston 7, Atlanta 13, Pine Grove 4, Los Angeles 4, Pacific NW 12, Charlotte 0); 35 do not |
+
+**Back to back (Ian's rule):** two different clips may share one placeholder to reach the length the content needs. Never use the same clip twice in one piece. The clips on the Round 6 review board are placeholders until the video placement is settled.
+**Longer originals (frame comparison):** never pair a short clip with its own original.
+
+| Named clip (7.97 s) | Original | Starts at |
+|---|---|---|
+| CYL-3_02 Sheathing-Wall-Panel Tullahoma 01 | Tullahoma_Panels_02, 124.7 s | 54.5 s |
+| CYL-2 Pacific-NW MultiFamily-Wide-Aerial | Multifamily_07, 23.4 s | 15.0 s |
+| HALL-2 MultiFamily_Framing-Crew | Multifamily_05, 19.7 s | 0 s |
+| HALL-2 MultiFamily_Apartments | Multifamily_02, 13.8 s | 0 s |
+
+**Suggested pairs, for Ian to rule on:** HALL-1 wall panel + Tullahoma_Panels_03; HALL-2 Production Crew-Raising-Wall + Production_02 (stand-in until BFS sends the second clip); HALL-2 Remodel + Installation_02; HALL-2 Custom + Installation_03; CYL-3 Doors + CYL-1_05 Door-Install (2); CYL-6 quote + CYL-1_06 Tablet-On-Site; CYL-6 closing + CYL-1_06 Tablet-Review; markets + the matching aerials; A map look Installed Services window + Installation_04 and 06.
+**Gaps:** Charlotte (nothing in the folder), the second HALL-2 Production clip, READY-FRAME window in the A map look, spare EWP clips.
 
 ## Client's own placements (tracker column J, "(Current) V.2 - BFS Notes", read 28 Dec) - follow these first
 The first version of this file matched clips by file name and slot only. BFS names the clips per row in column J; where the two differ, column J wins. Clip names below drop the row prefix and ".mp4".
@@ -13,17 +38,16 @@ The first version of this file matched clips by file name and slot only. BFS nam
 |---|---|---|---|
 | HALL-1 Evolving Capabilities | 1 Wall-Panel-Down-Line, 2 Roof-Truss-Assembly Utah, 3 Crane-Truss-Lift-Close, 4 Crane-Truss-Lift-Wide (must be the ending) | West window, South window, full wall 11.1 s | Order matches; full wall takes 3 then 4 |
 | HALL-2 Builder Audiences | Production: Crew-Raising-Wall, second clip pending (Build-to-Rent, Yardly shoot). Custom: Builder-And-BFS-Walkthrough, Builder-Conversation. Repair & Remodel: Walkthrough-Pointing, then CYL-6_05_Walkthrough. Multifamily: Apartments, Framing-Crew | Two full screens per audience, 8.9 s each. Production W 3.4-12.3, S 24.2-33.1; Custom W 13.8-22.7, S 34.6-43.5; Remodel S 3.4-12.3, W 24.2-33.1; Multifamily S 13.8-22.7, W 34.6-43.5 | One clip per full screen, 0.9 s short each (Custom walkthrough 6.30 s: 2.6 s short) |
-| HALL-4 National Scale & Local Expertise | Facility-Aerial Caldwell, Lumber-Yard-Aerial Atlanta, Delivery-Fleet Woodland, Truck-On-Road Caldwell, Team-And-Builder-On-Site Salt Lake | Neither the A nor the B layout has a five-clip run like this | **Open: see below** |
+| HALL-4 National Scale & Local Expertise | Facility-Aerial Caldwell, Lumber-Yard-Aerial Atlanta, Delivery-Fleet Woodland, Truck-On-Road Caldwell, Team-And-Builder-On-Site Salt Lake | Same as the CYL-2 A and B map looks, on the hallway size | **Decided (Ian, 28 Dec):** HALL-4 follows CYL-2 National Network. The five clips are not a separate sequence; use them inside the map looks |
 | CYL-2 B Market Spotlights | Dallas: Door-Line-Overhead, Custom-Door-Shop, Cabinet-Shop-Wide. Los Angeles: Plan-Review, Walkthrough. Houston: Specialist-And-Builder 01, 02. Atlanta: Window-Assembly-Wide, Frame-Fitting_02. Pine Grove: Factory-Wide, Finished-Module, Finished-Module-Outside. Charlotte: pending. Pacific NW: Jobsite-Delivery, Framing-Crew, Truss-Lift, MultiFamily-Wide-Aerial | Video slots per half: Dallas 2, LA 2, Houston 2, Atlanta 2, Pine Grove 4, Pacific NW 2; 2.6-4.0 s each | LA, Houston, Atlanta exact; Dallas one slot short, Pacific NW two short, Pine Grove one over |
 | CYL-2 closing montage | Options: CYL-6_08_Delivery-Driver (6.01 s), Dallas_Cabinet-Shop, CYL-6_02_Door-Demonstration, CYL-5_02_Neighborhood-Delivery Atlanta | No montage in the current frames | New section needed |
 | CYL-3 Advanced Manufacturing | Primary / complementary: Trusses Utah / Villa Rica; Wall Panels Tullahoma 01 / 02; EWP Saw / Handling; Doors & Millwork Door-Assembly / Door-Build-Nail-Gun. Four products, no READY-FRAME (same as Ian's 21 Dec note) | Cards 9-14.5 s | Primary 1-6.5 s short, so the complementary clip is needed |
 | CYL-6 People & Expertise | 1 Plan-Review, 2 Door-Selection, 3 Window-Demonstration, 4 Quote_Hands-On-Plan, 5 Jobsite-Discussion | Panel videos 4.8-9.8, 8.0-13.0, 15.4-20.4; quote 20.8-36.8; closing 35.3-43.9 | One clip per slot; only the quote is short (about 8 s) |
 | CYL-4, CYL-7 | Assets managed separately by BFS; follow the existing brief | | Not missing from this folder |
-| CYL-5 (our row is on hold) | BFS still named five clips, with more weight on Installed Services | none | Ask before treating the row as dead |
+| CYL-5 | BFS still named five clips | none | **Out (Ian, 28 Dec).** CYL-5_02 Neighborhood-Delivery Atlanta is still used, as a CYL-2 closing montage option |
 
 **Sent but not placed by BFS (7):** HALL-2 Production Crew-On-Exterior, HALL-2 Custom Window-Sample, HALL-4_04 Plan-Review, CYL-2 Atlanta Frame-Fitting_01, CYL-2 Dallas-Slot Door-Install, CYL-6_01 Customer-Conversation, CYL-6_08 Customer-Pickup. Treat as spares.
-**Not in the folder when Agent B listed it, so not on DESKTOP-0KMSU9O:** the three CYL-2 Pine Grove clips (Agent A has them). CYL-5_02 Neighborhood-Delivery Atlanta was in the folder but not downloaded; the montage needs it.
-**HALL-4 conflict:** the five-clip list reads as one full-screen sequence, while the tracker's theme cell says the row waits for the expo map scene. Ian to decide.
+**Not in the Dropbox folder (re-listed 28 Dec):** the three CYL-2 Pine Grove clips. Agent A has them; Agent B asked for a copy on Drive.
 
 ### Stills on Figma page 1094:2 (Agent A) against these placements, read 28 Dec
 - HALL-1: does not follow it. Truck-photo finale (BFS 1503) instead of the crane clips; truss still is the CYL-3 Villa Rica clip, not HALL-1 Utah.
@@ -51,7 +75,7 @@ Slot times include the move in and out.
 | | South window 3 | 4.6 s | fits | 03 Roof Truss |
 | | Full wall | 11.1 s | **3.1 s short** | 04 Crane Close + Wide (15.9 s together) |
 | HALL-2 Builder Audiences | 4 stages, one full screen per wall | 8.9 s (6.2 s held) | **0.9 s short** | Custom 3, Production 2, Multi-Family 2, Repair & Remodel 1 plus CYL-6_05 (see placements above) |
-| HALL-4 A National Footprint, CYL-2 A Capability Footprint | 5 capability windows | 7.6 s | fits, 0.4 s spare | none named for these windows; HALL-4 has its own five-clip list (above) |
+| HALL-4 A National Footprint, CYL-2 A Capability Footprint | 5 capability windows | 7.6 s | fits, 0.4 s spare | none named for these windows; suggested clips in the audit above |
 | HALL-4 B, CYL-2 B Market Spotlights | 17 market video slots | 2.6–4.0 s | fits, about half or less is used | Dallas 5, Atlanta 3, Houston 2, Los Angeles 2, Pacific NW 4, **Charlotte 0 (pending)**, Pine Grove 3 (added after this listing) |
 | CYL-3 Advanced Manufacturing | product card | 9–14.5 s | **1–6.5 s short** | 2 per product (15.9 s together); none for READY-FRAME |
 | CYL-6 People & Expertise | 3 single-panel videos | 5.0 s | fits | 9 clips |
