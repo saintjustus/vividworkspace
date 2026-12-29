@@ -30,6 +30,12 @@ Corrected later on 28 Dec with the client's own placements. Assessment only (Age
 
 **Same shot in a longer file (fact only, not an assignment):** CYL-3 Wall Panel Tullahoma 01 = Tullahoma_Panels_02 from 54.5 s; CYL-2 Pacific-NW MultiFamily-Wide-Aerial = Multifamily_07 from 15.0 s; HALL-2 MultiFamily_Framing-Crew = Multifamily_05 from 0 s; HALL-2 MultiFamily_Apartments = Multifamily_02 from 0 s.
 
+### Client notes added to the tracker on the evening of 28 Dec (read 8 PM; these replace older placements where they differ)
+- **CYL-2 (column J rewritten):** video before still photography; change the number, size and proportions of the canvases to suit; placeholders don't all need filling; fewer, larger video canvases instead of several narrow ones. Clips: Dallas 5 (Custom-Door-Shop, Door-Line-Overhead, Cabinet-Shop-Wide, Cabinet-Shop, Dallas-Slot Door-Install), Los Angeles 2, Houston 2, Atlanta "3" but only 2 named (Window-Assembly-Wide, Frame-Fitting_02), Pine Grove 3, Charlotte about 3 (forthcoming), Pacific Northwest 4. The closing montage list is gone from the cell. HALL-4 follows CYL-2, so this applies there too.
+- **HALL-2:** still pending from Pedro: Build-to-Rent footage (Yardly shoot) and Remodeling footage (LA or Raleigh).
+- **HALL-5:** approved apart from the last group's heading; Jack is confirming "EQUIPMENT & FLEET SPONSORS" or "OUTDOOR SPONSORS" with Tait and Peter Hanzis.
+- **GS-1:** version 09 (Comedy 2.5D) preferred; brick wall to deep blue with subtle blue lighting; BFS logo as an illuminated sign mounted on the wall, using the official logo artwork. References (neon logo, navy brick wall mockup) are in the HALO-1 upload folder because GS-1 has no upload link.
+
 ### Missing assets by theme (28 Dec, 7 PM)
 | Theme | Missing | Who or status |
 |---|---|---|

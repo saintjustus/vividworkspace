@@ -81,18 +81,18 @@
     "row_of": {
       "HALL-1": 2,
       "HALL-2": 3,
-      "HALL-3": 14,
+      "HALL-3": 15,
       "HALL-4": 4,
       "HALL-5": 5,
-      "CYL-1": 16,
-      "CYL-2": 6,
-      "CYL-3": 7,
-      "CYL-4": 8,
-      "CYL-5": 15,
-      "CYL-6": 9,
-      "CYL-7": 10,
-      "HALO-1": 11,
-      "GS-1": 12
+      "CYL-1": 6,
+      "CYL-2": 7,
+      "CYL-3": 8,
+      "CYL-4": 9,
+      "CYL-5": 16,
+      "CYL-6": 10,
+      "CYL-7": 11,
+      "HALO-1": 12,
+      "GS-1": 13
     },
     "columns": {
       "id": "A",
@@ -679,7 +679,7 @@
       "old_id": "C1",
       "area": "Expo Cylinder",
       "theme": "Enterprise Capabilities",
-      "concept": "Cut (Ian, 28 Dec 2026)",
+      "concept": "TBD, after finalizing all other files (Ian, 28 Dec 2026)",
       "sheet_status": "Awaiting Assets",
       "owner": "Agent B",
       "confirmed": [
@@ -716,6 +716,16 @@
           "469:6417",
           "552:5"
         ]
+      },
+      "review_clip": {
+        "version": "v005",
+        "file_name": "CYL-1 Enterprise Capabilities v005.mp4",
+        "where": "client upload folder of the row (BFSNE27_Client/Uploads/CYL-1 Enterprise Capabilities), linked in tracker column D",
+        "drive_id": "1bdcDwErHwyXOfPnqcYVSw4GQl9pQEspQ",
+        "local": "MotionPipeline/renders/BFSNE27_Tracker/CYL-1 Enterprise Capabilities/",
+        "bytes": 63425700,
+        "source": {"kind": "figma", "frame": "656:4001", "made": "2026-12-28", "how": "Figma export_video 4608x1728 30 fps, re-encoded H.264, 40 s"},
+        "note": "Flat line. Old headline and two empty photo slots still in it. Not on Frame.io"
       },
       "clip": {
         "version": "v004",
