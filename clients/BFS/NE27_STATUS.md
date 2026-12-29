@@ -18,6 +18,13 @@ Rows are named **HALL-1 to HALL-5** (Hallway LED wall), **CYL-1 to CYL-7** (Expo
 
 **R6 rework after the client call (17 Dec, Agent B, nothing pushed):** new frame copies only, sources untouched; preflight READY (0 BLOCK) on all 11; full list and divergences in `NE27_REWORK_R6_NOTES.md` (Build record). Callouts: HALL-5 S90 (653:2) gradient border; CYL-1 S74 (656:4001) flat line, header in the strip; CYL-2 S75 (667:2) market map, Southeast zoom (old [A] S04 R6 R3 parked); CYL-3 S76 (659:2) video centre + scanning headers; CYL-4 S77 (662:7203) Primary landscape, Study removed, 40 s loop; CYL-6 S78 (666:2) frosted quadrants; CYL-7 S79 (664:2) four quadrants. Style-only copies: HALL-2 S91 (670:6400), HALL-3 S92 (670:7984), HALL-4 S93 (670:10562), HALO-2 S94 (670:12835). **On the Content Board 17 Dec** as the newest TO REVIEW slot of each row (review copies 678:2 HALL-2, 678:1588 HALL-3, 678:4168 HALL-4, 678:6443 HALL-5, 678:10934 CYL-1, 678:14973 CYL-2, 678:27766 CYL-3, 678:31094 CYL-4, 678:43623 CYL-6, 678:44040 CYL-7, 678:46518 HALO-2); oldest copies dropped to keep max 3: HALL-3 S53, HALL-4 S58, HALL-5 S62. 🚨 CRITICAL: Brother 1816 font files still missing (`BROTHER_1816_FONT_ACTION.md`).
 
+**❗ Before cylinder finals are delivered (Ian, 28 Dec), required:** "ensure that before we deliver finals that the non-quadranted cylinder scenes will need to be rotated seamlessly".
+- [ ] CYL-2 A Capability Footprint (halves)
+- [ ] CYL-2 B Market Spotlights (halves)
+- [ ] CYL-4 Design & Estimating (halves; on hold by the client)
+- CYL-3, CYL-6 and CYL-7 are quadranted, so this doesn't apply. CYL-1 and CYL-5 are out. Any new cylinder scene without quadrants joins the list.
+- Not started. **Confirm with Ian before building:** a continuous slow rotation around the cylinder, or a fixed turn of the picture. Either way the wrap edge has to stay invisible and the loop has to close. Check it before V5.
+
 **Cylinder split lines, checked 28 Dec (Agent B, at Ian's request; nothing changed yet):** the split and quadranted themes do NOT all split on the same pixel. Frame px (2303 wide) and the matching LED px (4608 wide):
 
 | Theme (Round 6 frame) | Layout | Lines, frame px | Centre on the LED |
