@@ -62,8 +62,8 @@ Corrected later on 28 Dec with the client's own placements. Assessment only (Age
 | CYL-4 Design & Estimating | Structural framing layout or material takeoff, with real quantities | BFS is managing these separately |
 | CYL-4 Design & Estimating | 3D structural model, rendering or screen recording | BFS is managing these separately |
 | CYL-6 People & Expertise | No missing clips: all 5 are in hand. Photos for the photo cards. | None sent (6 to 8 were planned on 20 Dec). BFS now plans very little still photography. |
-| CYL-7 Digital Solutions | Screen recordings of myBLDR, Digs and Paradigm Vendo | Jack and Pedro |
-| CYL-7 Digital Solutions | Fourth digital capability: yes or no, and its recording | BFS to decide |
+| CYL-7 Digital Solutions | Received 28-29 Dec (myBLDR, Digs 2027, Paradigm Vendo). Still open: which part of the Digs 2027 video to use | Jack |
+| CYL-7 Digital Solutions | Settled 29 Dec: three technologies, no fourth; the space goes to the 33,000+ myBLDR statistic | Nothing needed |
 | HALO-1 Halo-GS Loop | Nothing missing | Logo and type only |
 | GS-1 General Session | Presenter names for the walk-ons (a sample name is showing) | BFS or ESP |
 
