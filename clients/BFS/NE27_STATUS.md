@@ -13,6 +13,10 @@ Machine-readable list of every row, frame, clip and link: `clients/BFS/ne27_regi
 - [ ] GS Sponsor Dinner Loop (912:51688), Outside Booth slide
 - [ ] Added to `ne27_sponsor_logo_map.json`; counts become Outside Booth 12, total 162
 
+**30 Dec, reconciliation and note rules (Ian):** Isaiah's agent's reconciliation is acked with exceptions (log 20261230T220143Z-B). No ranking between Ian's, Isaiah's and Jack's notes: consider all, and a conflict goes to both Ian and Isaiah. Jack's notes are built only after Ian or Isaiah approves them, unless one of them says to use Jack's notes for that round. Settled: HALL-1 Evolving Capabilities loses only the small South slogan at 28.6 s; CYL-3 READY-FRAME uses two shots, 04 Cutting-Strap then 08 Labeled-Studs; GS Comedy unchanged. Open: READY-FRAME colour version (Ian picks after seeing both); HALL-4 map look A door buffer (feedback 20261230T220145Z-B). GS Kinetic 10 proofs (Main Bumper, Name Bumper, logo card, name card) are in Isaiah's Frame.io project "JM R6 Internal", not on the tracker; the five backplates are not started.
+- [ ] Hidden door guides on every hallway frame of page ★ [A] JM • Round 6 / Revisions 05 (1263:8); the HALL-4A frames have none
+- [ ] HALL-2 Builder Audiences: MULTI-FAMILY with a hyphen everywhere (tracker K3); v06 proof still reads MULTIFAMILY
+
 ## Row IDs (Ian, 17 Dec 2026)
 Rows are named **HALL-1 to HALL-5** (Hallway LED wall), **CYL-1 to CYL-7** (Expo cylinder) and **HALO-1, HALO-2** (flown Halo), and every visible name carries the theme too: `CYL-3 Advanced Manufacturing v003.mp4`. The old IDs H1–H5 and C1–C7 map one to one (H1 → HALL-1, C3 → CYL-3). Older docs, logs and the Review Board archive still use the old IDs; they weren't rewritten. Figma frame names keep their shot number and add the row: `[B] S08_CYL-3_HouseFrame_BlueprintAssembly`.
 
