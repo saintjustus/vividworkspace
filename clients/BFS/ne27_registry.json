@@ -97,9 +97,9 @@
     "columns": {
       "id": "A",
       "video": "D",
-      "status": "G",
-      "bfs_notes": "H",
-      "esp_notes": "I"
+      "status": "H",
+      "bfs_notes": "K",
+      "esp_notes": "L"
     },
     "last_updated_column": {
       "added": "2026-12-17",
