@@ -39,4 +39,7 @@ Totals: 12 solo title bumpers (9 with a title in the copy, 3 name only) and 2 gr
 - During the slow-down (about 5:15 to 5:16): add more thin moving rectangles along the horizontal lines, more saturated, at various speeds; still slowed down with the name or slogan hold, but some moving faster so the scene keeps more movement.
 - The large blue rectangles along the horizontal lines on screens 1 and 5 at full opacity.
 
-Open with Ian: whether the solo bumpers show the title with the name (as the copy column reads) or the name only (Ian's pick for the Name Bumper centre card on 29 Dec).
+**Settled (Ian, 1 Jan 2027):**
+- Group rows 7 and 8: the screen reads AWARDS and STRATEGY IN ACTION only, no names on screen, in the GS Main Bumper look with the segment title in place of the slogan.
+- Solo rows: big sweeping text = name and title (replaces the 29 Dec “name only”); screens 2 + 4 = name with the title under it; centre = Red Marker name card (name, divider, title). Rows with no title in the copy column are name only everywhere.
+- Names and titles must be readable. Ian’s main concern is titles that are too small: size the title for reading first, never shrink a long title to fit.
